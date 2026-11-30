@@ -1,9 +1,9 @@
 {
   "obras": [
     {
-      "slug": "hospital-santo-andre",
-      "titulo": "Hospital de Santo André",
-      "local": "Leiria",
+      "slug": "hospital-regiao-centro",
+      "titulo": "Hospital na região Centro",
+      "local": "Região Centro",
       "pais": "Portugal",
       "setor": "Saúde",
       "ano": "2026",
@@ -131,7 +131,7 @@
     },
     {
       "titulo": "Unidade de engarrafamento",
-      "local": "Centro",
+      "local": "Região Centro",
       "pais": "Portugal",
       "setor": "Indústria alimentar",
       "ano": "2026",

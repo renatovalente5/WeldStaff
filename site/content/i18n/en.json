@@ -204,15 +204,14 @@
       "Aço": "Steel"
     },
     "locais": {
-      "Leiria": "Leiria",
       "Arouca": "Arouca",
       "Bélgica": "Belgium",
       "Portugal": "Portugal",
-      "Centro": "Central Portugal"
+      "Região Centro": "Central Portugal"
     },
     "obras": {
-      "hospital-santo-andre": {
-        "titulo": "Hospital de Santo André",
+      "hospital-regiao-centro": {
+        "titulo": "Hospital in central Portugal",
         "resumo": "HVAC piping in the hospital's plant rooms, installed and welded next to the air handling units.",
         "texto": "A WeldStaff team installs and welds the pipework that connects the hospital's air handling units, in the plant rooms beneath the building. Work at height, among ducts and existing pipes, with the hospital running above.",
         "trabalhos": [

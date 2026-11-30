@@ -111,7 +111,9 @@ def capa(nome, d, origens):
     Paisagem: corta uma faixa 16:9 de cada vídeo ao alto (y = posição da faixa, 0 = topo, 1 = fundo); retrato: o vídeo inteiro."""
     w, h, dur, tr = d['w'], d['h'], float(d['dur']), float(d['transicao'])
     seg = d['segmentos']
-    h_ = hashlib.sha256((VERSAO + json.dumps(d, sort_keys=True)).encode())
+    # As legendas não mudam a imagem: ficam fora do resumo, para se trocar o texto sem refazer o vídeo
+    sem_legendas = {**d, 'segmentos': [{k: v for k, v in s.items() if k != 'legenda'} for s in seg]}
+    h_ = hashlib.sha256((VERSAO + json.dumps(sem_legendas, sort_keys=True)).encode())
     for s in seg:
         with open(origens[s['video']], 'rb') as f:
             h_.update(f.read())
@@ -184,7 +186,8 @@ def principal():
     for d in [*man['videos'].values(), *man['capas'].values()]:
         vivos |= {d['mp4']} | {f'{d["poster"]}.{f}' for f in ('avif', 'webp', 'jpg')}
     for f in os.listdir(CACHE):
-        if f not in vivos:
+        # As imagens de partilha das obras são do producao.mjs (que apaga as de obras que já não existem)
+        if f not in vivos and not f.startswith('partilha-'):
             os.remove(os.path.join(CACHE, f))
     json.dump(man, open(os.path.join(CACHE, 'manifesto.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     total = sum(d['bytes'] for d in man['videos'].values())

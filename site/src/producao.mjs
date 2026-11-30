@@ -5,7 +5,7 @@
 // As moradas são as que o Google já conhece (português na raiz, /en, /fr, /es; /careers, /contactos e as legais) e
 // as novas (/obras, /obras/<obra>, /servicos). Cada página sai em <rota>/index.html e em <rota>.html, para que
 // /rota responda 200 no GitHub Pages sem saltar para /rota/. As legais ficam fora do Google (noindex, fora do sitemap).
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { RAIZ, SITE, OBRAS, OUTRAS, MEDIA, MANIFESTO, esc, juntar, foto, fotoUrl, video, icone, logo } from './comum.mjs';
@@ -32,7 +32,7 @@ function lingua(l) {
     const t = l === 'pt' ? o : { ...o, ...d.obras[o.slug] };
     return { ...o, titulo: t.titulo, resumo: t.resumo, texto: t.texto, trabalhos: t.trabalhos,
       local: tr('locais', o.local), pais: tr('paises', o.pais), setor: tr('setores', o.setor), estado: o.estado ? tr('estados', o.estado) : '',
-      materiais: o.materiais.map((m) => tr('materiais', m)), chavePais: o.pais, chaveSetor: o.setor };
+      materiais: o.materiais.map((m) => tr('materiais', m)), chaveLocal: o.local, chavePais: o.pais, chaveSetor: o.setor };
   });
   const outras = OUTRAS.map((o, i) => ({ ...o, ...(l === 'pt' ? {} : d.outras[i]), local: tr('locais', o.local), pais: tr('paises', o.pais) }));
   const servicos = SITE.servicos.map((s) => ({ ...s, ...(l === 'pt' ? {} : d.servicos[s.id]) }));
@@ -59,7 +59,9 @@ const V = { css: resumo('assets/css/base.css', 'assets/css/d.css'), js: resumo('
 const sobretitulo = (t) => `<p class="sobretitulo">${esc(t)}</p>`;
 const etiqueta = (t) => `<span class="etiqueta">${esc(t)}</span>`;
 const seta = (t = 18) => icone('seta', t);
-const lugar = (o) => (o.local === o.pais ? o.pais : `${o.local}, ${o.pais}`);
+// Um local que já diz o país («Central Portugal», «Centre du Portugal») não leva «, Portugal» atrás
+const lugar = (o) => (o.local === o.pais || o.local.includes(o.pais) ? o.local : `${o.local}, ${o.pais}`);
+const REGIOES = new Set(['Região Centro']);   // locais que são regiões e não localidades (no JSON-LD: addressRegion)
 const telefone = (D) => `<a href="tel:${SITE.contactos.telefoneLink}">${esc(SITE.contactos.telefone)}</a> <span class="chamada">${esc(D.legal.rodape.chamada)}</span>`;
 const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="${r.nome}">${icone(r.nome.toLowerCase(), 20)}</a></li>`)}</ul>`;
 
@@ -281,7 +283,7 @@ function obras(D) {
 <section class="seccao seccao--branca seccao--colada"><div class="dentro">
   <div class="filtros" data-filtros="grelha">${grupo('pais', T.pais, T.todosPaises, paises, D.nomePais)}${grupo('setor', T.setor, T.todosSetores, setores, D.nomeSetor)}<p class="filtros__conta" data-contagem="grelha" data-um="${esc(T.conta1)}" data-varios="${esc(T.contaN)}" aria-live="polite">${esc(conta(D.obras.length))}</p></div>
   <div class="grelha-obras" id="grelha">${juntar(D.obras, (o) => cartaoObra(D, o, { grande: true, sizes: '(min-width: 900px) 30vw, 92vw', filtros: true }))}</div>
-  <div class="outras">${sobretitulo(T.tambem)}<ul>${juntar(D.outras, (o) => `<li><b>${esc(o.titulo)}</b><span>${esc(o.texto)}</span><span class="outras__lugar">${esc(o.local === o.pais ? o.pais : `${o.local}, ${o.pais}`)} · ${o.ano}</span></li>`)}</ul></div>
+  <div class="outras">${sobretitulo(T.tambem)}<ul>${juntar(D.outras, (o) => `<li><b>${esc(o.titulo)}</b><span>${esc(o.texto)}</span><span class="outras__lugar">${esc(lugar(o))} · ${o.ano}</span></li>`)}</ul></div>
 </div></section>`;
   return pagina(D, { caminho: '/obras', atual: 'obras', titulo: T.titulo, descricao: T.descricao, corpo,
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.obras, '/obras']])] });
@@ -316,7 +318,7 @@ function obra(D, o, i) {
   return pagina(D, { caminho, atual: 'obras', titulo: `${o.titulo} · ${D.ui.comum.nav.obras} · WeldStaff`, descricao: o.resumo, corpo, lupa: true, tipo: 'article', imagem, imagemAlt: D.alt(o.capa),
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.obras, '/obras'], [o.titulo, caminho]]),
       { '@type': 'Article', headline: o.titulo, description: o.resumo, image: [imagem], inLanguage: D.ui.lingua.html, url: absoluta(D.l, caminho),
-        contentLocation: { '@type': 'Place', name: lugar(o), address: { '@type': 'PostalAddress', ...(o.local !== o.pais ? { addressLocality: o.local } : {}), addressCountry: o.chavePais === 'Bélgica' ? 'BE' : 'PT' } },
+        contentLocation: { '@type': 'Place', name: lugar(o), address: { '@type': 'PostalAddress', ...(REGIOES.has(o.chaveLocal) ? { addressRegion: o.local } : o.local !== o.pais ? { addressLocality: o.local } : {}), addressCountry: o.chavePais === 'Bélgica' ? 'BE' : 'PT' } },
         author: { '@type': 'Organization', name: 'WeldStaff', url: `${DOMINIO}/` }, publisher: { '@type': 'Organization', name: 'WeldStaff', logo: { '@type': 'ImageObject', url: ORGANIZACAO.logo } } }] });
 }
 
@@ -414,6 +416,8 @@ for slug, origem, foco in json.loads(sys.argv[1]):
         h = int(im.width / alvo); y = int((im.height - h) * foco[1]); im = im.crop((0, y, im.width, y + h))
     im.resize((1200, 630), Image.LANCZOS).save(sys.argv[2] + 'partilha-' + slug + '.jpg', 'JPEG', quality=82, optimize=True, progressive=True)
 `, JSON.stringify(porFazer.map((o) => [o.slug, capaDe(o), (MEDIA.fotos[o.capa].foco || '50% 50%').split(' ').map((x) => parseFloat(x) / 100)])), RAIZ + 'web/media/']);
+// As de obras que já não existem (ou que mudaram de endereço) saem
+for (const f of readdirSync(RAIZ + 'web/media')) if (/^partilha-.+\.jpg$/.test(f) && !OBRAS.some((o) => f === `partilha-${o.slug}.jpg`)) rmSync(RAIZ + 'web/media/' + f);
 
 // ── A saída ──
 rmSync(SAIDA, { recursive: true, force: true });
@@ -426,8 +430,11 @@ cpSync(RAIZ + 'publico/weldstaff-simbolo-512.png', SAIDA + 'assets/marca/weldsta
 for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'favicon-512.png', 'f363101b1f43316221e322a2e3089d45.txt', 'CNAME']) cpSync(RAIZ + 'publico/' + f, SAIDA + f);
 writeFileSync(SAIDA + '.nojekyll', '');
 
+const escritas = new Set();
 const escrever = (l, caminho, html) => {
   const r = rota(l, caminho);
+  if (escritas.has(r)) throw new Error(`${r}: duas páginas na mesma morada (um reencaminhamento por cima de uma página?)`);
+  escritas.add(r);
   const dir = SAIDA + (r === '/' ? '' : r.slice(1) + '/');
   mkdirSync(dir, { recursive: true });
   writeFileSync(dir + 'index.html', html);
@@ -443,6 +450,32 @@ for (const l of LINGUAS) {
 }
 writeFileSync(SAIDA + '404.html', naoExiste());
 
+// Moradas antigas que passaram a outras. É história, não conteúdo: uma morada que já existiu nunca sai daqui.
+// O stub não diz nada além do reencaminhamento (noindex, canónico na morada nova); o JS lê a morada da ligação #go,
+// para haver uma cópia só para conferir com a do refresh.
+const REENCAMINHAR = {
+  '/obras/hospital-santo-andre': '/obras/hospital-regiao-centro',   // 30 nov 2026: o nome do hospital saiu até o Jorge confirmar
+};
+const stub = (l, destino) => `<!doctype html>
+<html lang="${L[l].ui.lingua.html}">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="redirect-stub">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeldStaff</title>
+<link rel="canonical" href="${DOMINIO}${destino}">
+<meta http-equiv="refresh" content="0; url=${destino}">
+</head>
+<body>
+<p><a id="go" href="${destino}">weldstaff.pt${destino}</a></p>
+<script>location.replace(document.getElementById('go').href)</script>
+</body>
+</html>
+`;
+let stubs = 0;
+for (const l of LINGUAS) for (const [de, para] of Object.entries(REENCAMINHAR)) { escrever(l, de, stub(l, rota(l, para))); stubs++; }
+
 // O sitemap só com as páginas que vão para o Google, cada uma com as alternativas nas outras línguas
 const dia = HOJE.toISOString().slice(0, 10);
 writeFileSync(SAIDA + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -450,4 +483,4 @@ writeFileSync(SAIDA + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${juntar(LINGUAS, (l) => juntar(INDEXAVEIS, (c) => `<url><loc>${absoluta(l, c)}</loc><lastmod>${dia}</lastmod>${juntar(LINGUAS, (x) => `<xhtml:link rel="alternate" hreflang="${L[x].ui.lingua.hreflang}" href="${absoluta(x, c)}"/>`)}<xhtml:link rel="alternate" hreflang="x-default" href="${absoluta('pt', c)}"/></url>\n`))}</urlset>
 `);
 writeFileSync(SAIDA + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${DOMINIO}/sitemap.xml\n`);
-console.log(`produção${DEV ? ' (dev)' : ''}: ${n} páginas em ${LINGUAS.length} línguas, ${INDEXAVEIS.length * LINGUAS.length} no sitemap → ${SAIDA}`);
+console.log(`produção${DEV ? ' (dev)' : ''}: ${n} páginas em ${LINGUAS.length} línguas, ${INDEXAVEIS.length * LINGUAS.length} no sitemap, ${stubs} reencaminhamentos → ${SAIDA}`);

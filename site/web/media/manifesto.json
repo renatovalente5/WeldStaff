@@ -366,8 +366,8 @@
  },
  "capas": {
   "capa-computador": {
-   "mp4": "capa-computador-72160a538b.mp4",
-   "poster": "capa-computador-72160a538b-poster",
+   "mp4": "capa-computador-85594e3625.mp4",
+   "poster": "capa-computador-85594e3625-poster",
    "w": 1920,
    "h": 1080,
    "bytes": 2871624,
@@ -380,8 +380,8 @@
    ]
   },
   "capa-retrato": {
-   "mp4": "capa-retrato-983a5a3bd4.mp4",
-   "poster": "capa-retrato-983a5a3bd4-poster",
+   "mp4": "capa-retrato-da7977ff80.mp4",
+   "poster": "capa-retrato-da7977ff80-poster",
    "w": 480,
    "h": 854,
    "bytes": 1966247,
@@ -393,9 +393,9 @@
     12.6
    ],
    "legendas": [
-    "Centrais técnicas do Hospital de Santo André · Leiria",
+    "Centrais técnicas de um hospital · Região Centro",
     "Soldadura TIG em inox · Bélgica",
-    "Tubagens do Hospital de Santo André · Leiria",
+    "Tubagens de um hospital · Região Centro",
     "Flange em aço carbono · Bélgica"
    ]
   }

@@ -204,15 +204,14 @@
       "Aço": "Acier"
     },
     "locais": {
-      "Leiria": "Leiria",
       "Arouca": "Arouca",
       "Bélgica": "Belgique",
       "Portugal": "Portugal",
-      "Centro": "Centre du Portugal"
+      "Região Centro": "Centre du Portugal"
     },
     "obras": {
-      "hospital-santo-andre": {
-        "titulo": "Hospital de Santo André",
+      "hospital-regiao-centro": {
+        "titulo": "Hôpital dans le centre du Portugal",
         "resumo": "Tuyauteries CVC dans les locaux techniques de l'hôpital, montées et soudées au pied des centrales de traitement d'air.",
         "texto": "Une équipe WeldStaff monte et soude les tuyauteries qui raccordent les centrales de traitement d'air de l'hôpital, dans les locaux techniques sous le bâtiment. Travail en hauteur, entre gaines et tuyauteries existantes, avec l'hôpital en activité au-dessus.",
         "trabalhos": [

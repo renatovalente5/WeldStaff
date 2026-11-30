@@ -175,7 +175,7 @@
           "video": "hospital-v2",
           "inicio": 2.0,
           "y": 0.38,
-          "legenda": "Centrais técnicas do Hospital de Santo André · Leiria"
+          "legenda": "Centrais técnicas de um hospital · Região Centro"
         },
         {
           "video": "tubagem-v1",
@@ -187,7 +187,7 @@
           "video": "hospital-v1",
           "inicio": 8.0,
           "y": 0.3,
-          "legenda": "Tubagens do Hospital de Santo André · Leiria"
+          "legenda": "Tubagens de um hospital · Região Centro"
         },
         {
           "video": "tubagem-v2",

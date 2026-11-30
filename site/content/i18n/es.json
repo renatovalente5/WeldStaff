@@ -204,15 +204,14 @@
       "Aço": "Acero"
     },
     "locais": {
-      "Leiria": "Leiria",
       "Arouca": "Arouca",
       "Bélgica": "Bélgica",
       "Portugal": "Portugal",
-      "Centro": "Centro de Portugal"
+      "Região Centro": "Centro de Portugal"
     },
     "obras": {
-      "hospital-santo-andre": {
-        "titulo": "Hospital de Santo André",
+      "hospital-regiao-centro": {
+        "titulo": "Hospital en el centro de Portugal",
         "resumo": "Tuberías de climatización en las salas técnicas del hospital, montadas y soldadas junto a las unidades de tratamiento de aire.",
         "texto": "Un equipo de WeldStaff monta y suelda las tuberías que conectan las unidades de tratamiento de aire del hospital, en las salas técnicas bajo el edificio. Trabajo en altura, entre conductos y tuberías existentes, con el hospital en funcionamiento encima.",
         "trabalhos": [

@@ -34,7 +34,8 @@ node site/src/producao.mjs && node site/scripts/verificar.mjs
 
 O `verificar.mjs` confere que cada morada do sitemap diz o mesmo que ele (língua, canónico, `og:url`,
 `og:locale` e alternativas), que as legais e a 404 têm `noindex` e estão fora do sitemap, que cada
-página tem um só `<h1>` e imagens com `alt`, e que todas as ligações internas levam a uma página.
+página tem um só `<h1>` e imagens com `alt`, que todas as ligações internas levam a uma página, e
+que cada reencaminhamento leva a uma página do sitemap.
 
 ## Como é publicado
 
@@ -79,6 +80,11 @@ O português fica na raiz (`/careers`), as outras línguas têm prefixo (`/en/ca
 Uma página nova entra no `producao.mjs` (em `INDEXAVEIS`, se for para o Google, e na lista de páginas
 do ciclo das línguas) e os textos dela nos 4 ficheiros de `site/content/i18n/`.
 
+Uma página que muda de endereço (uma obra com outro nome, por exemplo) deixa a morada antiga em
+`REENCAMINHAR`, no `producao.mjs`: sai uma página mínima com `noindex` que leva à nova, nas 4 línguas.
+É história: uma morada que já existiu nunca sai dali. O `producao.mjs` recusa pôr um reencaminhamento
+por cima de uma página.
+
 ### Fotografias e vídeos
 
 - **Sem caras.** O repositório é público: nenhuma fotografia nem vídeo em que se reconheça alguém. Uma
@@ -91,7 +97,8 @@ do ciclo das línguas) e os textos dela nos 4 ficheiros de `site/content/i18n/`.
   (1920×1080); no telemóvel, ao alto, uma montagem das obras (480×854).
 - **As imagens de partilha** das obras (`partilha-<obra>.jpg`, 1200×630) são feitas pelo
   `producao.mjs` a partir da fotografia da capa de cada obra, quando faltam ou quando a fotografia é
-  mais recente, e ficam em `site/web/media/` para o CI as encontrar.
+  mais recente, e ficam em `site/web/media/` para o CI as encontrar. O `media.py` não lhes toca; as
+  de obras que já não existem saem no `producao.mjs` seguinte.
 
 ### Formulários
 
