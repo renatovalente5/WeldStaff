@@ -295,7 +295,7 @@ function servicos(D) {
 
 function carreiras(D) {
   const T = D.ui.carreiras, n = D.vagas.length;
-  const corpo = `${capaFoto(D, 'trabalho-11', T.sobre, esc(T.h1), T.frase, { foco: '50% 4%' })}
+  const corpo = `${capaFoto(D, 'trabalho-08', T.sobre, esc(T.h1), T.frase, { foco: '50% 45%' })}
 <section class="seccao"><div class="dentro">${traco}<h2>${esc(T.escolha)}</h2><p class="vagas__conta">${esc(trocar(T.abertas, { n }))}</p>
   <ul class="vagas">${juntar(D.vagas, (v) => `<li><a class="vaga" href="#candidatura" data-vaga="${v.id}"><span class="vaga__nome">${esc(v.nome)}</span><span class="vaga__texto">${esc(v.texto)}</span><span class="etiquetas">${juntar(v.etiquetas, etiqueta)}</span>${seta(22)}</a></li>`)}</ul>
 </div></section>

@@ -68,10 +68,6 @@
       "alt": "Cordão de soldadura num tubo de aço",
       "foco": "50% 50%"
     },
-    "trabalho-11": {
-      "alt": "Soldador de máscara a soldar um tubo por baixo, com a tocha TIG",
-      "foco": "50% 20%"
-    },
     "trabalho-12": {
       "alt": "Soldador deitado a soldar por baixo de uma parede de tubos",
       "foco": "35% 45%"
@@ -139,7 +135,6 @@
     }
   },
   "galeria": [
-    "trabalho-11",
     "trabalho-01",
     "trabalho-02",
     "trabalho-03",
@@ -153,7 +148,7 @@
     "trabalho-10"
   ],
   "inicio": [
-    "trabalho-11",
+    "trabalho-07",
     "trabalho-02",
     "trabalho-06",
     "trabalho-01",
