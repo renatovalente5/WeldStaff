@@ -52,74 +52,50 @@
       "alt": "Tubagem vertical com válvulas junto a uma unidade de tratamento de ar",
       "foco": "50% 50%"
     },
-    "tubagem-01": {
-      "alt": "Cordão de soldadura TIG num tubo de inox, com as cores do aquecimento",
-      "foco": "50% 45%"
-    },
-    "tubagem-02": {
-      "alt": "Soldadura TIG a unir dois tubos de inox",
+    "trabalho-01": {
+      "alt": "Tubagens amarelas instaladas no teto de uma sala técnica",
       "foco": "50% 40%"
     },
-    "tubagem-03": {
-      "alt": "Flange soldada a um tubo de aço carbono",
-      "foco": "55% 45%"
-    },
-    "tubagem-04": {
-      "alt": "Curva de aço carbono soldada, em cima do cavalete",
-      "foco": "50% 40%"
-    },
-    "tubagem-05": {
-      "alt": "Soldador de máscara e luvas a soldar com TIG",
-      "foco": "50% 35%"
-    },
-    "tubagem-06": {
-      "alt": "Soldador sentado a soldar com TIG, com a luz da máscara acesa",
-      "foco": "50% 35%"
-    },
-    "tubagem-07": {
-      "alt": "Interior de um tubo, com a raiz da soldadura à vista",
+    "trabalho-02": {
+      "alt": "Soldadura de um tubo de grande diâmetro a uma flange",
       "foco": "50% 50%"
     },
-    "caldeira-01": {
-      "alt": "Interior de uma caldeira industrial, com as paredes de tubos iluminadas",
+    "trabalho-03": {
+      "alt": "Soldador a rebarbar uma flange, entre faíscas",
+      "foco": "50% 45%"
+    },
+    "trabalho-04": {
+      "alt": "Silos de inox vistos de baixo, contra o céu",
+      "foco": "50% 50%"
+    },
+    "trabalho-05": {
+      "alt": "Cordão de soldadura numa flange de grande diâmetro",
+      "foco": "50% 50%"
+    },
+    "trabalho-06": {
+      "alt": "Soldador a trabalhar entre os tubos de uma caldeira",
+      "foco": "72% 50%"
+    },
+    "trabalho-07": {
+      "alt": "Soldadura de topo entre um tubo e uma flange",
+      "foco": "50% 50%"
+    },
+    "trabalho-08": {
+      "alt": "Soldador a soldar por baixo de uma estrutura de tubos",
+      "foco": "50% 50%"
+    },
+    "trabalho-09": {
+      "alt": "Tubo de inox soldado e marcado, com acessórios ao lado",
       "foco": "50% 55%"
     },
-    "caldeira-02": {
-      "alt": "Fundo de uma caldeira industrial com os tubos curvados",
-      "foco": "50% 55%"
-    },
-    "caldeira-03": {
-      "alt": "Equipa a trabalhar no interior de uma caldeira, entre cabos e tubos",
-      "foco": "50% 45%"
-    },
-    "caldeira-04": {
-      "alt": "Soldador agachado a trabalhar na parede de tubos de uma caldeira",
-      "foco": "40% 50%"
-    },
-    "caldeira-05": {
-      "alt": "Soldador deitado a soldar por baixo de um tubo, em espaço apertado",
-      "foco": "50% 45%"
-    },
-    "caldeira-06": {
-      "alt": "Parede de tubos de uma caldeira com as soldaduras marcadas",
-      "foco": "50% 40%"
-    },
-    "caldeira-07": {
-      "alt": "Pormenor de tubos soldados na parede de uma caldeira",
-      "foco": "50% 50%"
-    },
-    "caldeira-08": {
-      "alt": "Fila de tubos novos soldados na parede de uma caldeira",
-      "foco": "50% 50%"
-    },
-    "caldeira-09": {
-      "alt": "Tubo a passar por uma abertura circular na caldeira",
+    "trabalho-10": {
+      "alt": "Cordão de soldadura num tubo de aço",
       "foco": "50% 50%"
     }
   },
   "videos": {
     "hospital-v1": {
-      "alt": "A tubagem montada pela WeldStaff na central técnica do hospital",
+      "alt": "A tubagem montada pela WeldStaff numa central técnica",
       "inicio": 8,
       "dur": 9
     },
@@ -127,26 +103,6 @@
       "alt": "As unidades de tratamento de ar com as tubagens acabadas",
       "inicio": 0,
       "dur": 10
-    },
-    "tubagem-v1": {
-      "alt": "Tampo de inox soldado com TIG, a rodar à frente da câmara",
-      "inicio": 0,
-      "dur": 9
-    },
-    "tubagem-v2": {
-      "alt": "Soldadura de uma flange a um tubo de aço carbono, em várias passagens",
-      "inicio": 0,
-      "dur": 9
-    },
-    "tubagem-v3": {
-      "alt": "Flange soldada e marcada, na oficina",
-      "inicio": 0,
-      "dur": 6
-    },
-    "tubagem-v4": {
-      "alt": "Pormenor de uma soldadura em várias passagens",
-      "inicio": 0,
-      "dur": 3.3
     }
   },
   "capas": {
@@ -175,27 +131,52 @@
           "video": "hospital-v2",
           "inicio": 2.0,
           "y": 0.38,
-          "legenda": "Centrais técnicas de um hospital · Região Centro"
-        },
-        {
-          "video": "tubagem-v1",
-          "inicio": 0.4,
-          "y": 0.42,
-          "legenda": "Soldadura TIG em inox · Bélgica"
+          "legenda": ""
         },
         {
           "video": "hospital-v1",
           "inicio": 8.0,
           "y": 0.3,
-          "legenda": "Tubagens de um hospital · Região Centro"
+          "legenda": ""
         },
         {
-          "video": "tubagem-v2",
-          "inicio": 0.2,
-          "y": 0.45,
-          "legenda": "Flange em aço carbono · Bélgica"
+          "video": "hospital-v2",
+          "inicio": 12.0,
+          "y": 0.4,
+          "legenda": ""
+        },
+        {
+          "video": "hospital-v1",
+          "inicio": 15.0,
+          "y": 0.35,
+          "legenda": ""
         }
       ]
     }
-  }
+  },
+  "galeria": [
+    "trabalho-01",
+    "trabalho-02",
+    "trabalho-03",
+    "hospital-01",
+    "trabalho-04",
+    "trabalho-05",
+    "trabalho-06",
+    "video:hospital-v1",
+    "trabalho-07",
+    "trabalho-08",
+    "hospital-13",
+    "trabalho-09",
+    "hospital-07",
+    "trabalho-10",
+    "hospital-05"
+  ],
+  "inicio": [
+    "trabalho-01",
+    "trabalho-02",
+    "trabalho-03",
+    "trabalho-04",
+    "trabalho-05",
+    "trabalho-06"
+  ]
 }

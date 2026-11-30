@@ -47,7 +47,7 @@
   "inicio": {
     "titulo": "WeldStaff · Welders, pipefitters and industrial piping projects",
     "descricao": "Welders, pipefitters and steel fabricators for your project, and industrial welding and piping work in Portugal and across Europe.",
-    "sobre": "Industrial welding and piping",
+    "sobre": "Over 20 years of experience",
     "h1": "Welding. Piping. Teams.",
     "frase": "For your project, in Portugal and across Europe.",
     "introTexto": "We reinforce your project with welders, pipefitters and steel fabricators, or carry out the work with a WeldStaff team and foreman.",
@@ -67,10 +67,10 @@
   },
   "obras": {
     "titulo": "Projects · WeldStaff",
-    "descricao": "WeldStaff welding and piping projects: hospitals, factories and boilers in Portugal and Belgium.",
+    "descricao": "Welding and piping work by the WeldStaff team, in photos of finished jobs.",
     "sobre": "Projects",
     "h1": "Our projects",
-    "frase": "Hospitals, factories and boilers in Portugal and Belgium, with photos taken by the people who were there.",
+    "frase": "Welding and piping by our team, with over 20 years in the trade.",
     "pais": "Country",
     "setor": "Sector",
     "todosPaises": "All countries",
@@ -119,7 +119,11 @@
     ]
   },
   "contactos": {
-    "rotulos": { "telefone": "Phone", "email": "Email", "morada": "Address" },
+    "rotulos": {
+      "telefone": "Phone",
+      "email": "Email",
+      "morada": "Address"
+    },
     "titulo": "Contact · WeldStaff",
     "descricao": "Request a team of welders and pipefitters or a quote for your project. WeldStaff phone, email and address.",
     "sobre": "Contact",
@@ -187,78 +191,6 @@
     "mesAno": "{mes} {ano}"
   },
   "dados": {
-    "paises": {
-      "Portugal": "Portugal",
-      "Bélgica": "Belgium"
-    },
-    "setores": {
-      "Saúde": "Healthcare",
-      "Indústria": "Industry",
-      "Energia": "Energy",
-      "Indústria alimentar": "Food industry"
-    },
-    "estados": {
-      "Em curso": "Ongoing"
-    },
-    "materiais": {
-      "Aço carbono": "Carbon steel",
-      "Inox": "Stainless steel",
-      "Aço": "Steel"
-    },
-    "locais": {
-      "Arouca": "Arouca",
-      "Bélgica": "Belgium",
-      "Portugal": "Portugal",
-      "Região Centro": "Central Portugal"
-    },
-    "obras": {
-      "hospital-regiao-centro": {
-        "titulo": "Hospital in central Portugal",
-        "resumo": "HVAC piping in the hospital's plant rooms, installed and welded next to the air handling units.",
-        "texto": "A WeldStaff team installs and welds the pipework that connects the hospital's air handling units, in the plant rooms beneath the building. Work at height, among ducts and existing pipes, with the hospital running above.",
-        "trabalhos": [
-          "Installation and welding of steel pipework",
-          "Connections to the air handling units",
-          "Valves, strainers, pressure gauges and thermometers",
-          "Supports and ceiling penetrations"
-        ]
-      },
-      "tubagem-inox-belgica": {
-        "titulo": "Stainless and carbon steel piping",
-        "resumo": "Pipes, bends, flanges and end caps welded in stainless and carbon steel for an industrial plant.",
-        "texto": "WeldStaff welders and pipefitters working with an industrial piping company in Belgium. Stainless joints are TIG welded; carbon steel joints, with flanges, in several passes. The client inspects the welds visually and by radiography.",
-        "trabalhos": [
-          "TIG welding of stainless steel",
-          "Carbon steel flanges and bends",
-          "Multi-pass welds",
-          "Visual and radiographic inspection by the client"
-        ]
-      },
-      "caldeira-industrial-belgica": {
-        "titulo": "Industrial boiler",
-        "resumo": "Repair of the tube walls inside an industrial boiler, in a confined space.",
-        "texto": "Inside the boiler, the team cuts out worn sections and welds new tubes into the walls, with lighting and access set up for the job. Precision work in a tight, hot and hard-to-reach space.",
-        "trabalhos": [
-          "Cutting and replacing tubes",
-          "Welding tubes into the boiler walls",
-          "Confined-space work"
-        ]
-      }
-    },
-    "outras": [
-      {
-        "titulo": "Stainless steel equipment",
-        "texto": "Reinforcing the welding team of a stainless steel equipment factory."
-      },
-      {
-        "titulo": "Piping and supports",
-        "texto": "Piping, welding and support installation on an industrial site."
-      },
-      {
-        "titulo": "Bottling plant",
-        "texto": "Process piping on a bottling line."
-      }
-    ],
     "servicos": {
       "reforco": {
         "nome": "Team reinforcement",
@@ -377,29 +309,19 @@
     "hospital-11": "Technician wearing ear defenders in front of the pipework being installed",
     "hospital-13": "New and old pipes side by side in the plant room",
     "hospital-14": "Vertical pipework with valves next to an air handling unit",
-    "tubagem-01": "TIG weld bead on a stainless steel pipe, with heat tint colours",
-    "tubagem-02": "TIG weld joining two stainless steel pipes",
-    "tubagem-03": "Flange welded to a carbon steel pipe",
-    "tubagem-04": "Welded carbon steel bend on a pipe stand",
-    "tubagem-05": "Welder in mask and gloves TIG welding",
-    "tubagem-06": "Seated welder TIG welding, with the mask light on",
-    "tubagem-07": "Inside a pipe, with the weld root visible",
-    "caldeira-01": "Inside an industrial boiler, with the tube walls lit up",
-    "caldeira-02": "Bottom of an industrial boiler with the bent tubes",
-    "caldeira-03": "Team working inside a boiler, among cables and tubes",
-    "caldeira-04": "Welder crouching to work on a boiler tube wall",
-    "caldeira-05": "Welder lying down to weld under a tube, in a tight space",
-    "caldeira-06": "Boiler tube wall with the welds marked",
-    "caldeira-07": "Close-up of welded tubes in a boiler wall",
-    "caldeira-08": "Row of new tubes welded into a boiler wall",
-    "caldeira-09": "Tube passing through a round opening in the boiler"
+    "trabalho-01": "Yellow pipework installed along the ceiling of a plant room",
+    "trabalho-02": "Weld joining a large-diameter pipe to a flange",
+    "trabalho-03": "Welder grinding a flange among sparks",
+    "trabalho-04": "Stainless steel silos seen from below against the sky",
+    "trabalho-05": "Weld bead on a large-diameter flange",
+    "trabalho-06": "Welder working among the tubes of a boiler",
+    "trabalho-07": "Butt weld between a pipe and a flange",
+    "trabalho-08": "Welder welding underneath a pipe structure",
+    "trabalho-09": "Welded and marked stainless steel pipe, with fittings alongside",
+    "trabalho-10": "Weld bead on a steel pipe"
   },
   "videos": {
-    "hospital-v1": "The pipework installed by WeldStaff in the hospital plant room",
-    "hospital-v2": "The air handling units with the finished pipework",
-    "tubagem-v1": "Stainless steel end cap TIG welded, turning in front of the camera",
-    "tubagem-v2": "Multi-pass welding of a flange to a carbon steel pipe",
-    "tubagem-v3": "Welded and marked flange in the workshop",
-    "tubagem-v4": "Close-up of a multi-pass weld"
+    "hospital-v1": "Pipework installed by WeldStaff in a plant room",
+    "hospital-v2": "The air handling units with the finished pipework"
   }
 }

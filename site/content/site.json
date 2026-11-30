@@ -48,20 +48,12 @@
     {
       "valor": "+20",
       "texto": "anos de experiência da equipa"
-    },
-    {
-      "valor": "2",
-      "texto": "países com obras em 2026"
     }
   ],
   "processos": [
     "TIG",
     "MIG/MAG",
     "Elétrodo"
-  ],
-  "paises": [
-    "Portugal",
-    "Bélgica"
   ],
   "perfis": [
     {
@@ -101,19 +93,19 @@
       "id": "execucao",
       "nome": "Execução de trabalhos",
       "texto": "Montagem de tubagem, soldadura e suportes, com equipa e encarregado da WeldStaff.",
-      "foto": "caldeira-04"
+      "foto": "trabalho-01"
     },
     {
       "id": "recrutamento",
       "nome": "Recrutamento",
       "texto": "Escolhemos e testamos profissionais certificados para as vagas da sua empresa.",
-      "foto": "tubagem-06"
+      "foto": "trabalho-06"
     },
     {
       "id": "equipamentos",
       "nome": "Equipamentos e consumíveis",
       "texto": "Máquinas de soldar, proteções e consumíveis para a sua oficina ou obra.",
-      "foto": "tubagem-03"
+      "foto": "trabalho-09"
     }
   ],
   "garantias": [

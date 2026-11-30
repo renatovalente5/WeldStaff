@@ -6,7 +6,7 @@ export const RAIZ = new URL('..', import.meta.url).pathname;
 const ler = (f) => JSON.parse(readFileSync(RAIZ + f, 'utf8'));
 
 export const SITE = ler('content/site.json');
-export const { obras: OBRAS, outras: OUTRAS } = ler('content/obras.json');
+// (As obras com ficha saíram a 30 nov 2026: o que se mostra está em media.json, na «galeria» e no «inicio».)
 export const MEDIA = ler('content/media.json');
 export const MANIFESTO = ler('web/media/manifesto.json');
 export const ANO = new Date().getFullYear();

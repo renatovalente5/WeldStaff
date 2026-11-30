@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { RAIZ, SITE, OBRAS, OUTRAS, MEDIA, MANIFESTO, esc, juntar, foto, fotoUrl, video, icone, logo } from './comum.mjs';
+import { RAIZ, SITE, MEDIA, MANIFESTO, esc, juntar, foto, fotoUrl, video, icone, logo } from './comum.mjs';
 
 const DEV = process.argv.includes('--dev');
 const DOMINIO = 'https://weldstaff.pt';
@@ -29,27 +29,20 @@ function lingua(l) {
   const legal = ler(`content/legal/${l}.json`);
   const d = ui.dados ?? {};
   const tr = (mapa, v) => (l === 'pt' ? v : (d[mapa]?.[v] ?? v));
-  const obras = OBRAS.map((o) => {
-    const t = l === 'pt' ? o : { ...o, ...d.obras[o.slug] };
-    return { ...o, titulo: t.titulo, resumo: t.resumo, texto: t.texto, trabalhos: t.trabalhos,
-      local: tr('locais', o.local), pais: tr('paises', o.pais), setor: tr('setores', o.setor), estado: o.estado ? tr('estados', o.estado) : '',
-      materiais: o.materiais.map((m) => tr('materiais', m)), chaveLocal: o.local, chavePais: o.pais, chaveSetor: o.setor };
-  });
-  const outras = OUTRAS.map((o, i) => ({ ...o, ...(l === 'pt' ? {} : d.outras[i]), local: tr('locais', o.local), pais: tr('paises', o.pais) }));
   const servicos = SITE.servicos.map((s) => ({ ...s, ...(l === 'pt' ? {} : d.servicos[s.id]) }));
   const perfis = SITE.perfis.map((p) => ({ ...p, ...(l === 'pt' ? {} : d.perfis[p.id]) }));
   const garantias = SITE.garantias.map((g, i) => ({ ...g, ...(l === 'pt' ? {} : d.garantias[i]) }));
   const vagas = SITE.vagas.map((v) => ({ ...v, nomePt: v.nome, ...(l === 'pt' ? {} : d.vagas[v.id]) }));
   const alt = (nome) => (l === 'pt' ? MEDIA.fotos[nome].alt : ui.alts[nome]);
   const altVideo = (nome) => (l === 'pt' ? MEDIA.videos[nome].alt : ui.videos[nome]);
-  return { l, ui, legal, obras, outras, servicos, perfis, garantias, vagas, alt, altVideo, nomePais: (p) => tr('paises', p), nomeSetor: (s) => tr('setores', s) };
+  return { l, ui, legal, servicos, perfis, garantias, vagas, alt, altVideo };
 }
 const L = Object.fromEntries(LINGUAS.map((l) => [l, lingua(l)]));
 
 // ── Moradas ──
 const rota = (l, caminho = '/') => { const p = L[l].ui.lingua.prefixo; return caminho === '/' ? (p || '/') : `${p}${caminho}`; };
 const absoluta = (l, caminho) => DOMINIO + rota(l, caminho);
-const INDEXAVEIS = ['/', '/obras', ...OBRAS.map((o) => `/obras/${o.slug}`), '/servicos', '/careers', '/contactos'];
+const INDEXAVEIS = ['/', '/obras', '/servicos', '/careers', '/contactos'];
 const LEGAIS = { privacidade: '/privacidade', cookies: '/cookies', termos: '/termos' };
 
 // ── A versão de cada ficheiro (o GitHub Pages guarda 10 minutos em cache: o «?v=» muda com o conteúdo) ──
@@ -62,15 +55,12 @@ const sobre = (t, classe = '') => `<p class="sobre${classe}">${esc(t)}</p>`;
 const seta = (t = 20) => icone('seta', t, 'icone seta');
 const ligacao = (href, texto) => `<a class="ligacao" href="${href}">${esc(texto)} ${seta()}</a>`;
 const etiqueta = (t) => `<span class="etiqueta">${esc(t)}</span>`;
-// Um local que já diz o país («Central Portugal», «Centre du Portugal») não leva «, Portugal» atrás
-const lugar = (o) => (o.local === o.pais || o.local.includes(o.pais) ? o.local : `${o.local}, ${o.pais}`);
-const REGIOES = new Set(['Região Centro']);   // locais que são regiões e não localidades (no JSON-LD: addressRegion)
 const telefone = (D) => `<a href="tel:${SITE.contactos.telefoneLink}">${esc(SITE.contactos.telefone)}</a> <span class="chamada">${esc(D.legal.rodape.chamada)}</span>`;
 const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="${r.nome}">${icone(r.nome.toLowerCase(), 18)}</a></li>`)}</ul>`;
 const MENU = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
 // No início, os separadores dos serviços levam fotografias que não se repetem na página (as da página dos serviços
 // são a da capa da obra do hospital e a da faixa das vagas)
-const FOTOS_SEPARADORES = { reforco: 'tubagem-05', execucao: 'hospital-13', recrutamento: 'caldeira-05', equipamentos: 'tubagem-04' };
+const FOTOS_SEPARADORES = { reforco: 'hospital-01', execucao: 'hospital-13', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
 
 function trocaLingua(D, caminho, classe) {
   const atual = D.ui.lingua;
@@ -184,13 +174,11 @@ const capaFoto = (D, nome, sobreT, titulo, frase, { foco, extra = '' } = {}) => 
   <div class="capa__texto dentro">${extra}${sobre(sobreT)}<h1>${titulo}</h1>${frase ? `<p class="capa__frase">${esc(frase)}</p>` : ''}</div>
 </section>`;
 
-// Uma obra numa linha do ziguezague: a fotografia de um lado, o sítio, o nome, uma frase e «Ver a obra →» do outro
-function obraLinha(D, o, i, { filtros = false, setor = false } = {}) {
-  const href = rota(D.l, `/obras/${o.slug}`);
-  return `<article class="zz${i % 2 ? ' zz--esquerda' : ''}"${filtros ? ` data-obra data-pais="${esc(o.chavePais)}" data-setor="${esc(o.chaveSetor)}"` : ''}>
-    <a class="zz__foto" href="${href}" tabindex="-1" aria-hidden="true">${foto(o.capa, { sizes: '(min-width: 760px) 48vw, 100vw', alt: D.alt(o.capa) })}</a>
-    <div class="zz__texto">${sobre(`${lugar(o)}${setor ? ` · ${o.setor}` : ''} · ${o.ano}`, ' sobre--cinza')}<h3>${esc(o.titulo)}</h3><p>${esc(o.resumo)}</p>${ligacao(href, D.ui.comum.verObra)}</div>
-  </article>`;
+// Um trabalho na galeria: a fotografia abre em grande (a lupa); um vídeo toca em ciclo, sem som, quando aparece.
+// Sem nomes de empresas, sítios nem anos (o Jorge, 30 nov 2026): só o trabalho.
+function itemGaleria(D, nome, sizes) {
+  if (nome.startsWith('video:')) { const v = nome.slice(6); return `<div class="galeria__item galeria__item--video">${video(v, { alt: D.altVideo(v) })}</div>`; }
+  return `<a href="${fotoUrl(nome, 1440)}" data-lupa data-legenda="${esc(D.alt(nome))}" class="galeria__item">${foto(nome, { sizes, alt: D.alt(nome) })}</a>`;
 }
 
 // ── Formulários (seguem para o Worker que já existe: POST /contact em JSON e /apply em multipart, com o Turnstile) ──
@@ -256,7 +244,7 @@ function inicio(D) {
 </div></section>`;
   const obras = `<section class="seccao" id="obras"><div class="dentro">
   <div class="cabeca-seccao"><div>${traco}<h2>${esc(T.obrasSobre)}</h2></div>${ligacao(rota(D.l, '/obras'), T.todasObras)}</div>
-  ${juntar(D.obras, (o, i) => obraLinha(D, o, i))}
+  <div class="galeria galeria--inicio" data-galeria>${juntar(MEDIA.inicio, (n) => itemGaleria(D, n, '(min-width: 760px) 32vw, 50vw'))}</div>
 </div></section>`;
   const vagas = `<section class="seccao" id="vagas"><div class="dentro duas"><div>${traco}<h2>${esc(D.ui.carreiras.h1)}</h2><p>${esc(trocar(T.carCurta, { n }))}</p></div>
   <ul class="vagas-linhas">${juntar(D.vagas, (v) => `<li><a href="${rota(D.l, '/careers')}?vaga=${v.id}#candidatura">${esc(v.nome)}${seta()}</a></li>`)}<li><a href="${rota(D.l, '/careers')}#candidatura">${esc(D.ui.form.espontanea)}${seta()}</a></li></ul></div>
@@ -266,60 +254,18 @@ function inicio(D) {
     ld: [ORGANIZACAO, { '@type': 'WebSite', name: 'WeldStaff', url: `${DOMINIO}/`, inLanguage: D.ui.lingua.html, publisher: { '@id': ORGANIZACAO['@id'] } }],
     preloads: [`as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
       `as="image" href="/media/${R.poster}.webp" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"`],
-    corpo: capa + obras + servicos + vagas,
+    corpo: capa + obras + servicos + vagas, lupa: true,
   });
 }
 
 function obras(D) {
   const T = D.ui.obras;
-  const paises = [...new Set(D.obras.map((o) => o.chavePais))];
-  const setores = [...new Set(D.obras.map((o) => o.chaveSetor))];
-  const grupo = (g, rotulo, todos, lista, nome) => `<div class="filtros__grupo" role="group" aria-label="${esc(rotulo)}"><button type="button" data-grupo="${g}" data-valor="" aria-pressed="true">${esc(todos)}</button>${juntar(lista, (x) => `<button type="button" data-grupo="${g}" data-valor="${esc(x)}" aria-pressed="false">${esc(nome(x))}</button>`)}</div>`;
-  const conta = (n) => (n === 1 ? T.conta1 : trocar(T.contaN, { n }));
-  const corpo = `${capaFoto(D, 'caldeira-01', T.sobre, esc(T.h1), T.frase, { foco: '50% 62%' })}
+  const corpo = `${capaFoto(D, 'trabalho-04', T.sobre, esc(T.h1), T.frase, { foco: '50% 45%' })}
 <section class="seccao"><div class="dentro">
-  <div class="filtros" data-filtros="lista">${grupo('pais', T.pais, T.todosPaises, paises, D.nomePais)}${grupo('setor', T.setor, T.todosSetores, setores, D.nomeSetor)}<p class="filtros__conta" data-contagem="lista" data-um="${esc(T.conta1)}" data-varios="${esc(T.contaN)}" aria-live="polite">${esc(conta(D.obras.length))}</p></div>
-  <div id="lista">${juntar(D.obras, (o, i) => obraLinha(D, o, i, { filtros: true, setor: true }))}</div>
-</div></section>
-<section class="seccao seccao--escura"><div class="dentro">${traco}<h2>${esc(T.tambem)}</h2>
-  <ul class="outras">${juntar(D.outras, (o) => `<li><b>${esc(o.titulo)}</b><span>${esc(o.texto)}</span><span class="outras__lugar">${esc(lugar(o))} · ${o.ano}</span></li>`)}</ul>
+  <div class="galeria" data-galeria>${juntar(MEDIA.galeria, (n) => itemGaleria(D, n, '(min-width: 760px) 32vw, 50vw'))}</div>
 </div></section>`;
-  return pagina(D, { caminho: '/obras', atual: 'obras', titulo: T.titulo, descricao: T.descricao, corpo,
+  return pagina(D, { caminho: '/obras', atual: 'obras', titulo: T.titulo, descricao: T.descricao, corpo, lupa: true,
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.obras, '/obras']])] });
-}
-
-function obra(D, o, i) {
-  const T = D.ui.obra, C = D.ui.comum;
-  const seguinte = D.obras[(i + 1) % D.obras.length];
-  const dados = [[T.local, lugar(o)], [T.setor, o.setor], [T.ano, o.ano], ...(o.estado ? [[T.estado, o.estado]] : [])];
-  const fichas = [...o.processos, ...o.materiais];
-  const caminho = `/obras/${o.slug}`;
-  const mig = `<nav class="migalhas" aria-label="${esc(C.estasEm)}"><a href="${rota(D.l, '/obras')}">${esc(C.nav.obras)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.titulo)}</span></nav>`;
-  const hrefSeguinte = rota(D.l, `/obras/${seguinte.slug}`);
-  const corpo = `${capaFoto(D, o.capa, lugar(o), esc(o.titulo), o.resumo, { extra: mig })}
-<section class="seccao"><div class="dentro">
-  <dl class="dados">${juntar(dados, ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)}</dl>
-  <div class="obra-corpo">
-    <div class="obra-corpo__texto">${traco}<h2>${esc(T.oque)}</h2><p class="obra-corpo__lead">${esc(o.texto)}</p>
-      <ul class="tracos">${juntar(o.trabalhos, (t) => `<li>${esc(t)}</li>`)}</ul>
-      ${fichas.length ? `<p class="etiquetas">${juntar(fichas, etiqueta)}</p>` : ''}</div>
-    <div class="obra-corpo__media">${o.videos.length ? juntar(o.videos.slice(0, 2), (v) => `<div class="video-alto">${video(v, { alt: D.altVideo(v) })}</div>`)
-      : juntar(o.fotos.slice(1, 3), (f) => `<div class="video-alto">${foto(f, { sizes: '(min-width: 760px) 22vw, 46vw', alt: D.alt(f) })}</div>`)}</div>
-  </div>
-</div></section>
-<section class="seccao seccao--escura"><div class="dentro">${traco}<h2>${esc(T.fotografias)}</h2>
-  <div class="galeria" data-galeria>${juntar(o.fotos, (f) => `<a href="${fotoUrl(f, 1440)}" data-lupa data-legenda="${esc(D.alt(f))}" class="galeria__item">${foto(f, { sizes: '(min-width: 760px) 30vw, 46vw', alt: D.alt(f) })}</a>`)}</div>
-</div></section>
-<section class="seccao"><div class="dentro"><article class="zz">
-  <a class="zz__foto" href="${hrefSeguinte}" tabindex="-1" aria-hidden="true">${foto(seguinte.capa, { sizes: '(min-width: 760px) 48vw, 100vw', alt: D.alt(seguinte.capa) })}</a>
-  <div class="zz__texto">${sobre(T.seguinte, ' sobre--cinza')}<h3>${esc(seguinte.titulo)}</h3><p>${esc(lugar(seguinte))}</p>${ligacao(hrefSeguinte, C.verObra)}</div>
-</article></div></section>`;
-  const imagem = `${DOMINIO}/media/partilha-${o.slug}.jpg`;
-  return pagina(D, { caminho, atual: 'obras', titulo: `${o.titulo} · ${D.ui.comum.nav.obras} · WeldStaff`, descricao: o.resumo, corpo, lupa: true, tipo: 'article', imagem, imagemAlt: D.alt(o.capa),
-    ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.obras, '/obras'], [o.titulo, caminho]]),
-      { '@type': 'Article', headline: o.titulo, description: o.resumo, image: [imagem], inLanguage: D.ui.lingua.html, url: absoluta(D.l, caminho),
-        contentLocation: { '@type': 'Place', name: lugar(o), address: { '@type': 'PostalAddress', ...(REGIOES.has(o.chaveLocal) ? { addressRegion: o.local } : o.local !== o.pais ? { addressLocality: o.local } : {}), addressCountry: o.chavePais === 'Bélgica' ? 'BE' : 'PT' } },
-        author: { '@type': 'Organization', name: 'WeldStaff', url: `${DOMINIO}/` }, publisher: { '@type': 'Organization', name: 'WeldStaff', logo: { '@type': 'ImageObject', url: ORGANIZACAO.logo } } }] });
 }
 
 function servicos(D) {
@@ -395,27 +341,6 @@ function naoExiste() {
   return pagina(D, { caminho: '/', atual: '', titulo: `${T.titulo} · WeldStaff`, descricao: T.texto, indexavel: false, semCapa: true, corpo }).replace(/<link rel="canonical"[^>]*>\n/, '');
 }
 
-// As imagens de partilha das obras (1200×630, a fotografia da capa) vivem em web/media com o resto do
-// que é preparado à mão: o CI não tem o Pillow. Refazem-se aqui só quando faltam ou quando a fotografia
-// da capa é mais recente (fora do CI, onde o checkout deixa todos os ficheiros com a mesma data).
-const partilha = (o) => RAIZ + `web/media/partilha-${o.slug}.jpg`;
-const capaDe = (o) => RAIZ + `media/fotos/${o.capa}.jpg`;
-const porFazer = OBRAS.filter((o) => !existsSync(partilha(o)) || (!process.env.CI && statSync(capaDe(o)).mtimeMs > statSync(partilha(o)).mtimeMs));
-if (porFazer.length) execFileSync('python3', ['-c', `
-import json, sys
-from PIL import Image, ImageOps
-for slug, origem, foco in json.loads(sys.argv[1]):
-    im = ImageOps.exif_transpose(Image.open(origem)).convert('RGB')
-    alvo = 1200 / 630
-    if im.width / im.height > alvo:
-        w = int(im.height * alvo); x = int((im.width - w) * foco[0]); im = im.crop((x, 0, x + w, im.height))
-    else:
-        h = int(im.width / alvo); y = int((im.height - h) * foco[1]); im = im.crop((0, y, im.width, y + h))
-    im.resize((1200, 630), Image.LANCZOS).save(sys.argv[2] + 'partilha-' + slug + '.jpg', 'JPEG', quality=82, optimize=True, progressive=True)
-`, JSON.stringify(porFazer.map((o) => [o.slug, capaDe(o), (MEDIA.fotos[o.capa].foco || '50% 50%').split(' ').map((x) => parseFloat(x) / 100)])), RAIZ + 'web/media/']);
-// As de obras que já não existem (ou que mudaram de endereço) saem
-for (const f of readdirSync(RAIZ + 'web/media')) if (/^partilha-.+\.jpg$/.test(f) && !OBRAS.some((o) => f === `partilha-${o.slug}.jpg`)) rmSync(RAIZ + 'web/media/' + f);
-
 // ── A saída ──
 rmSync(SAIDA, { recursive: true, force: true });
 mkdirSync(SAIDA + 'media', { recursive: true });
@@ -440,7 +365,7 @@ const escrever = (l, caminho, html) => {
 let n = 0;
 for (const l of LINGUAS) {
   const D = L[l];
-  const paginas = [['/', inicio(D)], ['/obras', obras(D)], ...D.obras.map((o, i) => [`/obras/${o.slug}`, obra(D, o, i)]),
+  const paginas = [['/', inicio(D)], ['/obras', obras(D)],
     ['/servicos', servicos(D)], ['/careers', carreiras(D)], ['/contactos', contactos(D)],
     ...Object.entries(LEGAIS).map(([k, u]) => [u, legal(D, k)])];
   for (const [c, html] of paginas) { escrever(l, c, html); n++; }
@@ -451,7 +376,12 @@ writeFileSync(SAIDA + '404.html', naoExiste());
 // O stub não diz nada além do reencaminhamento (noindex, canónico na morada nova); o JS lê a morada da ligação #go,
 // para haver uma cópia só para conferir com a do refresh.
 const REENCAMINHAR = {
-  '/obras/hospital-santo-andre': '/obras/hospital-regiao-centro',   // 30 nov 2026: o nome do hospital saiu até o Jorge confirmar
+  // 30 nov 2026: o nome do hospital saiu; ao fim do dia saíram as páginas de cada obra (o Jorge: sem nomes, sítios nem
+  // anos, só fotografias de trabalho bem feito) e as quatro passam a levar à galeria
+  '/obras/hospital-santo-andre': '/obras',
+  '/obras/hospital-regiao-centro': '/obras',
+  '/obras/tubagem-inox-belgica': '/obras',
+  '/obras/caldeira-industrial-belgica': '/obras',
 };
 const stub = (l, destino) => `<!doctype html>
 <html lang="${L[l].ui.lingua.html}">

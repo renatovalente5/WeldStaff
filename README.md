@@ -56,8 +56,8 @@ responda 200 sem saltar para `/rota/`. Uma morada que não existe recebe a `404.
 
 ```
 site/content/site.json      contactos, números, serviços, perfis e vagas (em português)
-site/content/obras.json     as obras: textos, fotografias e vídeos (em português)
-site/content/media.json     cada fotografia e vídeo: descrição, foco, trecho; e as duas capas
+site/content/media.json     cada fotografia e vídeo: descrição, foco, trecho; as duas capas; a «galeria»
+                            (a página das obras) e o «inicio» (a faixa de seis trabalhos na página inicial)
 site/content/i18n/          textos da interface; o en, o fr e o es trazem também a tradução dos dados
 site/content/legal/         privacidade, cookies e termos, nas 4 línguas
 site/src/producao.mjs       gera as páginas, o sitemap, o robots.txt e a 404
@@ -74,8 +74,8 @@ worker/                     Cloudflare Worker (API dos formulários)
 
 O português fica na raiz (`/careers`), as outras línguas têm prefixo (`/en/careers`, `/fr/careers`,
 `/es/careers`). Cada página leva `<html lang>`, canónico, `og:locale` e as alternativas `hreflang`
-(mais `x-default`, que aponta para o português). O sitemap lista as 32 moradas que vão para o Google
-(8 por língua) com as mesmas alternativas.
+(mais `x-default`, que aponta para o português). O sitemap lista as 20 moradas que vão para o Google
+(5 por língua) com as mesmas alternativas.
 
 Uma página nova entra no `producao.mjs` (em `INDEXAVEIS`, se for para o Google, e na lista de páginas
 do ciclo das línguas) e os textos dela nos 4 ficheiros de `site/content/i18n/`.
@@ -87,18 +87,19 @@ por cima de uma página.
 
 ### Fotografias e vídeos
 
+- **Só trabalho bem feito, sem nomes, sítios nem anos** (o Jorge, 30 nov 2026). As obras não têm página
+  nem ficha: a página das obras é uma galeria. Nada de nomes de empresas, localidades, países ou anos de
+  obra no site; a experiência diz-se como «mais de 20 anos». Quem decide se uma soldadura está bonita é
+  o Jorge: as fotografias de cordões vêm dele. Uma fotografia com a marca de outra empresa (marca de água,
+  colete, letreiro) não entra.
 - **Sem caras.** O repositório é público: nenhuma fotografia nem vídeo em que se reconheça alguém. Uma
-  fotografia boa com uma cara recorta-se (o `hospital-01` é um recorte).
+  fotografia boa com uma cara ou um nome recorta-se (o `hospital-01` e o `trabalho-03` são recortes).
 - **Para acrescentar uma:** pôr o original em `site/media/fotos/` (ou `videos/`), descrevê-lo em
   `site/content/media.json` e a descrição nas outras línguas em `site/content/i18n/`, correr
   `python3 site/scripts/media.py` e gravar o que aparecer em `site/web/media/`. O CI não tem ffmpeg
   nem Pillow: publica o que estiver gravado.
 - **A capa** tem dois vídeos (em `capas`, no `media.json`): no computador o vídeo HD do site antigo
-  (1920×1080); no telemóvel, ao alto, uma montagem das obras (480×854).
-- **As imagens de partilha** das obras (`partilha-<obra>.jpg`, 1200×630) são feitas pelo
-  `producao.mjs` a partir da fotografia da capa de cada obra, quando faltam ou quando a fotografia é
-  mais recente, e ficam em `site/web/media/` para o CI as encontrar. O `media.py` não lhes toca; as
-  de obras que já não existem saem no `producao.mjs` seguinte.
+  (1920×1080); no telemóvel, ao alto, uma montagem de instalações feitas (480×854).
 
 ### Formulários
 

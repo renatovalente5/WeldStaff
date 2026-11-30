@@ -1,104 +1,5 @@
 {
  "fotos": {
-  "caldeira-01": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "c229d80038",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-02": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "b1613534dd",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-03": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "f68e1bac28",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-04": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "75d9f412ce",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-05": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "c77cfa8c09",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-06": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "32bb021ae3",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-07": {
-   "w": 2048,
-   "h": 1536,
-   "resumo": "8fb7ac25af",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-08": {
-   "w": 2048,
-   "h": 1536,
-   "resumo": "bac55c1be4",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
-  "caldeira-09": {
-   "w": 1536,
-   "h": 2048,
-   "resumo": "bb76e79c03",
-   "larguras": [
-    480,
-    960,
-    1440
-   ],
-   "jpg": 960
-  },
   "hospital-01": {
    "w": 1250,
    "h": 2000,
@@ -242,54 +143,10 @@
    ],
    "jpg": 960
   },
-  "tubagem-01": {
-   "w": 1080,
-   "h": 1920,
-   "resumo": "6b9d8326ef",
-   "larguras": [
-    480,
-    960,
-    1080
-   ],
-   "jpg": 960
-  },
-  "tubagem-02": {
-   "w": 1080,
-   "h": 1920,
-   "resumo": "96d38f8f28",
-   "larguras": [
-    480,
-    960,
-    1080
-   ],
-   "jpg": 960
-  },
-  "tubagem-03": {
-   "w": 1128,
-   "h": 2000,
-   "resumo": "ff5d2e07a6",
-   "larguras": [
-    480,
-    960,
-    1128
-   ],
-   "jpg": 960
-  },
-  "tubagem-04": {
-   "w": 1080,
-   "h": 1920,
-   "resumo": "d3b83c110a",
-   "larguras": [
-    480,
-    960,
-    1080
-   ],
-   "jpg": 960
-  },
-  "tubagem-05": {
+  "trabalho-01": {
    "w": 1536,
    "h": 2048,
-   "resumo": "ab2485dfb4",
+   "resumo": "1938202f10",
    "larguras": [
     480,
     960,
@@ -297,10 +154,10 @@
    ],
    "jpg": 960
   },
-  "tubagem-06": {
+  "trabalho-02": {
    "w": 1536,
    "h": 2048,
-   "resumo": "d0ac9a2060",
+   "resumo": "76c12fc38d",
    "larguras": [
     480,
     960,
@@ -308,16 +165,90 @@
    ],
    "jpg": 960
   },
-  "tubagem-07": {
-   "w": 1920,
-   "h": 1080,
-   "resumo": "b8341de4e9",
+  "trabalho-03": {
+   "w": 1536,
+   "h": 1311,
+   "resumo": "ab960ba26f",
    "larguras": [
     480,
     960,
     1440
    ],
    "jpg": 960
+  },
+  "trabalho-04": {
+   "w": 1080,
+   "h": 810,
+   "resumo": "c72224ed6a",
+   "larguras": [
+    480,
+    960,
+    1080
+   ],
+   "jpg": 960
+  },
+  "trabalho-05": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "74f8513eaf",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "trabalho-06": {
+   "w": 960,
+   "h": 720,
+   "resumo": "1bb73b7736",
+   "larguras": [
+    480,
+    960
+   ],
+   "jpg": 960
+  },
+  "trabalho-07": {
+   "w": 1080,
+   "h": 1440,
+   "resumo": "e450eb53a4",
+   "larguras": [
+    480,
+    960,
+    1080
+   ],
+   "jpg": 960
+  },
+  "trabalho-08": {
+   "w": 888,
+   "h": 1184,
+   "resumo": "1041ffaef2",
+   "larguras": [
+    480,
+    888
+   ],
+   "jpg": 888
+  },
+  "trabalho-09": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "37eaed3128",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "trabalho-10": {
+   "w": 669,
+   "h": 1184,
+   "resumo": "ff00feb223",
+   "larguras": [
+    480,
+    669
+   ],
+   "jpg": 669
   }
  },
  "videos": {
@@ -334,34 +265,6 @@
    "w": 478,
    "h": 850,
    "bytes": 1636592
-  },
-  "tubagem-v1": {
-   "mp4": "tubagem-v1-a7a4e97ef2.mp4",
-   "poster": "tubagem-v1-a7a4e97ef2-poster",
-   "w": 480,
-   "h": 864,
-   "bytes": 436016
-  },
-  "tubagem-v2": {
-   "mp4": "tubagem-v2-9410fca74a.mp4",
-   "poster": "tubagem-v2-9410fca74a-poster",
-   "w": 480,
-   "h": 864,
-   "bytes": 660394
-  },
-  "tubagem-v3": {
-   "mp4": "tubagem-v3-62a400b89c.mp4",
-   "poster": "tubagem-v3-62a400b89c-poster",
-   "w": 480,
-   "h": 864,
-   "bytes": 595730
-  },
-  "tubagem-v4": {
-   "mp4": "tubagem-v4-6a274fac9b.mp4",
-   "poster": "tubagem-v4-6a274fac9b-poster",
-   "w": 480,
-   "h": 864,
-   "bytes": 234238
   }
  },
  "capas": {
@@ -380,11 +283,11 @@
    ]
   },
   "capa-retrato": {
-   "mp4": "capa-retrato-da7977ff80.mp4",
-   "poster": "capa-retrato-da7977ff80-poster",
+   "mp4": "capa-retrato-e61a3bb745.mp4",
+   "poster": "capa-retrato-e61a3bb745-poster",
    "w": 480,
    "h": 854,
-   "bytes": 1966247,
+   "bytes": 2630302,
    "total": 17.6,
    "inicios": [
     0.0,
@@ -393,10 +296,10 @@
     12.6
    ],
    "legendas": [
-    "Centrais técnicas de um hospital · Região Centro",
-    "Soldadura TIG em inox · Bélgica",
-    "Tubagens de um hospital · Região Centro",
-    "Flange em aço carbono · Bélgica"
+    "",
+    "",
+    "",
+    ""
    ]
   }
  }

@@ -1,5 +1,12 @@
 {
-  "lingua": { "html": "pt-PT", "hreflang": "pt-PT", "og": "pt_PT", "prefixo": "", "nome": "Português", "curto": "PT" },
+  "lingua": {
+    "html": "pt-PT",
+    "hreflang": "pt-PT",
+    "og": "pt_PT",
+    "prefixo": "",
+    "nome": "Português",
+    "curto": "PT"
+  },
   "comum": {
     "saltar": "Saltar para o conteúdo",
     "menu": "Menu",
@@ -7,7 +14,12 @@
     "inicioAria": "WeldStaff Industrial Services, início",
     "lingua": "Língua",
     "estasEm": "Estás em",
-    "nav": { "obras": "Obras", "servicos": "Serviços", "carreiras": "Carreiras", "contactos": "Contactos" },
+    "nav": {
+      "obras": "Obras",
+      "servicos": "Serviços",
+      "carreiras": "Carreiras",
+      "contactos": "Contactos"
+    },
     "pedirEquipa": "Pedir equipa",
     "pedirUma": "Pedir uma equipa",
     "procuro": "Procuro trabalho",
@@ -19,13 +31,23 @@
     "fechar": "Fechar",
     "anterior": "Fotografia anterior",
     "seguinte": "Fotografia seguinte",
-    "rodape": { "empresa": "Empresa", "fale": "Fale connosco", "pedir": "Pedir equipa ou orçamento", "candidatura": "Enviar candidatura" },
-    "legais": { "privacidade": "Privacidade", "cookies": "Cookies", "termos": "Termos", "livro": "Livro de Reclamações" }
+    "rodape": {
+      "empresa": "Empresa",
+      "fale": "Fale connosco",
+      "pedir": "Pedir equipa ou orçamento",
+      "candidatura": "Enviar candidatura"
+    },
+    "legais": {
+      "privacidade": "Privacidade",
+      "cookies": "Cookies",
+      "termos": "Termos",
+      "livro": "Livro de Reclamações"
+    }
   },
   "inicio": {
     "titulo": "WeldStaff · Soldadores, tubistas e obras de tubagem industrial",
     "descricao": "Soldadores, tubistas e serralheiros para a sua obra, e trabalhos de soldadura e tubagem industrial em Portugal e na Europa.",
-    "sobre": "Soldadura e tubagem industrial",
+    "sobre": "Mais de 20 anos de experiência",
     "h1": "Soldadura. Tubagem. Equipas.",
     "frase": "Para a sua obra, em Portugal e na Europa.",
     "introTexto": "Reforçamos a sua obra com soldadores, tubistas e serralheiros, ou fazemos o trabalho com equipa e encarregado da WeldStaff.",
@@ -45,10 +67,10 @@
   },
   "obras": {
     "titulo": "Obras · WeldStaff",
-    "descricao": "Obras de soldadura e tubagem da WeldStaff: hospitais, fábricas e caldeiras em Portugal e na Bélgica.",
+    "descricao": "Trabalhos de soldadura e tubagem da equipa WeldStaff, em fotografias de obra feita.",
     "sobre": "Obras",
     "h1": "As nossas obras",
-    "frase": "Hospitais, fábricas e caldeiras, em Portugal e na Bélgica, com as fotografias de quem lá esteve.",
+    "frase": "Soldadura e tubagem da nossa equipa, com mais de 20 anos de ofício.",
     "pais": "País",
     "setor": "Setor",
     "todosPaises": "Todos os países",
@@ -57,7 +79,15 @@
     "contaN": "{n} obras",
     "tambem": "Também fizemos"
   },
-  "obra": { "local": "Local", "setor": "Setor", "ano": "Ano", "estado": "Estado", "oque": "O que fizemos", "fotografias": "Fotografias", "seguinte": "Obra seguinte" },
+  "obra": {
+    "local": "Local",
+    "setor": "Setor",
+    "ano": "Ano",
+    "estado": "Estado",
+    "oque": "O que fizemos",
+    "fotografias": "Fotografias",
+    "seguinte": "Obra seguinte"
+  },
   "servicos": {
     "titulo": "Serviços · WeldStaff",
     "descricao": "Reforço de equipas, execução de trabalhos de soldadura e tubagem, recrutamento de soldadores e equipamentos.",
@@ -82,10 +112,18 @@
     "candSobre": "Candidatura",
     "candTitulo": "Envie o CV e os certificados",
     "candFrase": "Escolha a vaga ou envie uma candidatura espontânea. Respondemos a quem tiver o perfil de uma obra.",
-    "req": ["Certificados de soldadura (EN ISO 9606-1)", "Documentos para trabalhar na UE", "Experiência em obra"]
+    "req": [
+      "Certificados de soldadura (EN ISO 9606-1)",
+      "Documentos para trabalhar na UE",
+      "Experiência em obra"
+    ]
   },
   "contactos": {
-    "rotulos": { "telefone": "Telefone", "email": "Email", "morada": "Morada" },
+    "rotulos": {
+      "telefone": "Telefone",
+      "email": "Email",
+      "morada": "Morada"
+    },
     "titulo": "Contactos · WeldStaff",
     "descricao": "Peça uma equipa de soldadores e tubistas ou um orçamento para a sua obra. Telefone, email e morada da WeldStaff.",
     "sobre": "Contactos",
@@ -129,6 +167,27 @@
     "erroTipo": "«{f}» não é aceite. Envie PDF, Word ou fotografia.",
     "naoPreencher": "Não preencher"
   },
-  "naoExiste": { "titulo": "Página não encontrada", "texto": "A página que procura não existe ou mudou de sítio.", "voltar": "Voltar ao início" },
-  "legal": { "atualizado": "Última atualização: {mes}", "meses": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"], "mesAno": "{mes} de {ano}" }
+  "naoExiste": {
+    "titulo": "Página não encontrada",
+    "texto": "A página que procura não existe ou mudou de sítio.",
+    "voltar": "Voltar ao início"
+  },
+  "legal": {
+    "atualizado": "Última atualização: {mes}",
+    "meses": [
+      "janeiro",
+      "fevereiro",
+      "março",
+      "abril",
+      "maio",
+      "junho",
+      "julho",
+      "agosto",
+      "setembro",
+      "outubro",
+      "novembro",
+      "dezembro"
+    ],
+    "mesAno": "{mes} de {ano}"
+  }
 }
