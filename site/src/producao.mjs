@@ -60,7 +60,7 @@ const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href=
 const MENU = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
 // No início, os separadores dos serviços levam fotografias que não se repetem na página (as da página dos serviços
 // são a da capa da obra do hospital e a da faixa das vagas)
-const FOTOS_SEPARADORES = { reforco: 'trabalho-12', execucao: 'hospital-13', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
+const FOTOS_SEPARADORES = { reforco: 'trabalho-12', execucao: 'trabalho-04', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
 
 function trocaLingua(D, caminho, classe) {
   const atual = D.ui.lingua;

@@ -1,9 +1,5 @@
 {
   "fotos": {
-    "hospital-05": {
-      "alt": "Soldador no alto do escadote a soldar a tubagem de uma unidade de tratamento de ar",
-      "foco": "45% 8%"
-    },
     "hospital-06": {
       "alt": "Tubagem montada com válvulas e manómetros na central técnica",
       "foco": "50% 45%"
@@ -27,10 +23,6 @@
     "hospital-11": {
       "alt": "Técnico com protetores auriculares em frente à tubagem em montagem",
       "foco": "60% 50%"
-    },
-    "hospital-13": {
-      "alt": "Tubagens novas e antigas lado a lado na central técnica",
-      "foco": "50% 45%"
     },
     "hospital-14": {
       "alt": "Tubagem vertical com válvulas junto a uma unidade de tratamento de ar",
@@ -154,14 +146,11 @@
     "trabalho-04",
     "trabalho-05",
     "trabalho-06",
-    "video:hospital-v1",
     "trabalho-07",
     "trabalho-08",
-    "hospital-13",
     "trabalho-09",
     "trabalho-12",
-    "trabalho-10",
-    "hospital-05"
+    "trabalho-10"
   ],
   "inicio": [
     "trabalho-11",
