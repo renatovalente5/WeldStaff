@@ -238,8 +238,10 @@ function inicio(D) {
   // A ordem (30 nov, «vê como é que grandes empresas desta área o fazem»): o que fazemos na capa, quem somos com os
   // factos (como os números da Kiewit e da Bilfinger), os serviços, o trabalho feito e as vagas. Faixas: capa → branco →
   // escuro → branco → branco (sem o espaço a dobrar) → rodapé preto. Só factos confirmados pelo Jorge.
-  const quem = `<section class="seccao" id="quem"><div class="dentro quem"><div>${traco}<h2>${esc(T.quemTitulo)}</h2></div>
-  <ul class="factos">${juntar(T.factos, (f) => `<li><b class="factos__valor">${esc(f.valor)}</b> <span class="factos__texto">${esc(f.texto)}</span></li>`)}</ul>
+  const quem = `<section class="seccao" id="quem"><div class="dentro quem">
+  <div class="quem__texto">${traco}<h2>${esc(T.quemTitulo)}</h2>
+    <ul class="factos">${juntar(T.factos, (f) => `<li><b class="factos__valor">${esc(f.valor)}</b> <span class="factos__texto">${esc(f.texto)}</span></li>`)}</ul></div>
+  <div class="quem__fotos">${foto('sede-01', { sizes: '(min-width: 1100px) 30vw, 66vw', classe: 'quem__foto quem__foto--grande', alt: D.alt('sede-01') })}${foto('sede-02', { sizes: '(min-width: 1100px) 22vw, 48vw', classe: 'quem__foto quem__foto--pequena', alt: D.alt('sede-02') })}</div>
 </div></section>`;
   const servicos =`<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>
   <div class="separadores" role="tablist" aria-label="${esc(T.oqueSobre)}">${juntar(D.servicos, (s, i) => `<button type="button" role="tab" id="sep-${s.id}" aria-controls="pai-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.nome)}</button>`)}</div>

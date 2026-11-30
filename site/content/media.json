@@ -87,6 +87,14 @@
     "trabalho-12": {
       "alt": "Soldador deitado a soldar por baixo de uma parede de tubos",
       "foco": "35% 45%"
+    },
+    "sede-01": {
+      "alt": "A escada do escritório no pavilhão da WeldStaff, com a placa da empresa",
+      "foco": "50% 50%"
+    },
+    "sede-02": {
+      "alt": "O escritório da WeldStaff em Santa Maria da Feira",
+      "foco": "50% 55%"
     }
   },
   "videos": {
