@@ -120,9 +120,10 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 .i .capa__veu { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0), rgb(25, 25, 25)); }
 .i .capa__texto { position: relative; padding-block: calc(var(--alto-topo) + 28px) clamp(44px, 9vh, 104px); }
 .i .capa h1 { margin-top: 22px; color: #fff; max-width: 16em; }
-/* As fotografias de topo das páginas (de telemóvel, ampliadas a toda a largura) levam um desfoque (o Renato, 30 nov):
-   esconde o grão da ampliação e dá leitura ao título. Ampliadas um pouco para o bordo desfocado não mostrar o fundo. */
-.i .capa--foto .capa__fundo img { filter: blur(7px); transform: scale(1.08); }
+/* Sem desfoque, como na Kiewit (conferido a 30 nov em várias páginas deles: nenhum filtro): a fotografia nítida e o
+   desvanecido deles por cima. As fotografias deles são escuras em baixo; as nossas (salas técnicas, paredes brancas)
+   são claras: a 80 % do brilho, o sobretítulo lê-se a ≥ 4,5:1 em todas (medido a 320–1920 px, nas 4 línguas). */
+.i .capa--foto .capa__fundo img { filter: brightness(.8); }
 .i .capa__frase { margin-top: 18px; color: rgba(255, 255, 255, .92) !important; font-size: var(--t-entrada); font-weight: 300; line-height: 1.5; max-width: 44ch; }
 .i .capa__ligacoes { display: flex; flex-wrap: wrap; gap: 4px 40px; margin-top: 24px; }
 .i .migalhas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: var(--t-miudo); color: rgba(255, 255, 255, .85); }
