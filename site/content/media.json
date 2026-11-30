@@ -73,18 +73,7 @@
       "foco": "35% 45%"
     }
   },
-  "videos": {
-    "hospital-v1": {
-      "alt": "A tubagem montada pela WeldStaff numa central técnica",
-      "inicio": 8,
-      "dur": 9
-    },
-    "hospital-v2": {
-      "alt": "As unidades de tratamento de ar com as tubagens acabadas",
-      "inicio": 0,
-      "dur": 10
-    }
-  },
+  "videos": {},
   "capas": {
     "capa-computador": {
       "w": 1920,
@@ -102,33 +91,16 @@
       ]
     },
     "capa-retrato": {
-      "w": 480,
-      "h": 854,
-      "dur": 5,
-      "transicao": 0.8,
+      "w": 608,
+      "h": 1080,
+      "dur": 7.44,
+      "transicao": 0,
+      "crf": 25,
+      "fps": 25,
       "segmentos": [
         {
-          "video": "hospital-v2",
-          "inicio": 2.0,
-          "y": 0.38,
-          "legenda": ""
-        },
-        {
-          "video": "hospital-v1",
-          "inicio": 8.0,
-          "y": 0.3,
-          "legenda": ""
-        },
-        {
-          "video": "hospital-v2",
-          "inicio": 12.0,
-          "y": 0.4,
-          "legenda": ""
-        },
-        {
-          "video": "hospital-v1",
-          "inicio": 15.0,
-          "y": 0.35,
+          "video": "capa-site-atual",
+          "inicio": 0,
           "legenda": ""
         }
       ]

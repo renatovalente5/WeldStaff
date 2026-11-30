@@ -196,22 +196,7 @@
    "jpg": 960
   }
  },
- "videos": {
-  "hospital-v1": {
-   "mp4": "hospital-v1-3e23aa8ff7.mp4",
-   "poster": "hospital-v1-3e23aa8ff7-poster",
-   "w": 478,
-   "h": 850,
-   "bytes": 997479
-  },
-  "hospital-v2": {
-   "mp4": "hospital-v2-5feede7907.mp4",
-   "poster": "hospital-v2-5feede7907-poster",
-   "w": 478,
-   "h": 850,
-   "bytes": 1636592
-  }
- },
+ "videos": {},
  "capas": {
   "capa-computador": {
    "mp4": "capa-computador-85594e3625.mp4",
@@ -228,22 +213,16 @@
    ]
   },
   "capa-retrato": {
-   "mp4": "capa-retrato-e61a3bb745.mp4",
-   "poster": "capa-retrato-e61a3bb745-poster",
-   "w": 480,
-   "h": 854,
-   "bytes": 2630302,
-   "total": 17.6,
+   "mp4": "capa-retrato-b262557665.mp4",
+   "poster": "capa-retrato-b262557665-poster",
+   "w": 608,
+   "h": 1080,
+   "bytes": 1417954,
+   "total": 7.44,
    "inicios": [
-    0.0,
-    4.2,
-    8.4,
-    12.6
+    0.0
    ],
    "legendas": [
-    "",
-    "",
-    "",
     ""
    ]
   }
