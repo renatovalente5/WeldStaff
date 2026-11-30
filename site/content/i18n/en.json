@@ -59,10 +59,6 @@
       {
         "valor": "ISO 9606",
         "texto": "certified welders, checked before every job"
-      },
-      {
-        "valor": "A1",
-        "texto": "and Limosa sorted before the job starts"
       }
     ],
     "introTexto": "We reinforce your project with welders, pipefitters and steel fabricators, or carry out the work with a WeldStaff team and foreman.",
@@ -110,7 +106,7 @@
     "h1": "From the first pipe to the last weld",
     "frase": "Certified professionals for your project, or the work done by us.",
     "todas": "On every job",
-    "todasTitulo": "Paperwork in order before day one",
+    "todasTitulo": "Certified and safe from day one",
     "quemSobre": "About us",
     "quemTitulo": "A team from Santa Maria da Feira, working across Europe",
     "quemTexto": "Jorge Maia and the WeldStaff team bring together more than 20 years of industrial welding and piping. We choose every professional as if it were for our own project.",
@@ -250,10 +246,6 @@
       {
         "titulo": "Certified welders",
         "texto": "Valid EN ISO 9606-1 certificates, checked before every job."
-      },
-      {
-        "titulo": "Paperwork in order",
-        "texto": "A1, Limosa and the rest of the paperwork for working abroad."
       },
       {
         "titulo": "Safety",

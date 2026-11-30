@@ -238,7 +238,7 @@ function inicio(D) {
   // A ordem (30 nov, «vê como é que grandes empresas desta área o fazem»): o que fazemos na capa, quem somos com os
   // factos (como os números da Kiewit e da Bilfinger), os serviços, o trabalho feito e as vagas. Faixas: capa → branco →
   // escuro → branco → branco (sem o espaço a dobrar) → rodapé preto. Só factos confirmados pelo Jorge.
-  const quem = `<section class="seccao" id="quem"><div class="dentro">${traco}<h2>${esc(T.quemTitulo)}</h2>
+  const quem = `<section class="seccao" id="quem"><div class="dentro quem"><div>${traco}<h2>${esc(T.quemTitulo)}</h2></div>
   <ul class="factos">${juntar(T.factos, (f) => `<li><b class="factos__valor">${esc(f.valor)}</b> <span class="factos__texto">${esc(f.texto)}</span></li>`)}</ul>
 </div></section>`;
   const servicos =`<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>

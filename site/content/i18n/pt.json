@@ -59,10 +59,6 @@
       {
         "valor": "ISO 9606",
         "texto": "soldadores certificados, conferidos antes de cada obra"
-      },
-      {
-        "valor": "A1",
-        "texto": "e Limosa tratados antes da obra"
       }
     ],
     "introTexto": "Reforçamos a sua obra com soldadores, tubistas e serralheiros, ou fazemos o trabalho com equipa e encarregado da WeldStaff.",
@@ -110,7 +106,7 @@
     "h1": "Do primeiro tubo à última soldadura",
     "frase": "Profissionais certificados para a sua obra, ou o trabalho feito por nós.",
     "todas": "Em todas as obras",
-    "todasTitulo": "Papéis em dia antes do primeiro dia",
+    "todasTitulo": "Certificados e segurança desde o primeiro dia",
     "quemSobre": "Quem somos",
     "quemTitulo": "Uma equipa de Santa Maria da Feira, em obras por toda a Europa",
     "quemTexto": "O Jorge Maia e a equipa da WeldStaff juntam mais de 20 anos de soldadura e tubagem industrial. Escolhemos cada profissional como se fosse para a nossa própria obra.",

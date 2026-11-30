@@ -59,10 +59,6 @@
       {
         "valor": "ISO 9606",
         "texto": "soldadores certificados, comprobados antes de cada obra"
-      },
-      {
-        "valor": "A1",
-        "texto": "y Limosa tramitados antes de la obra"
       }
     ],
     "introTexto": "Reforzamos su obra con soldadores, tuberos y caldereros, o hacemos el trabajo con equipo y encargado de WeldStaff.",
@@ -110,7 +106,7 @@
     "h1": "Del primer tubo a la última soldadura",
     "frase": "Profesionales certificados para su obra, o el trabajo hecho por nosotros.",
     "todas": "En todas las obras",
-    "todasTitulo": "Papeles al día antes del primer día",
+    "todasTitulo": "Certificados y seguridad desde el primer día",
     "quemSobre": "Quiénes somos",
     "quemTitulo": "Un equipo de Santa Maria da Feira, en obras por toda Europa",
     "quemTexto": "Jorge Maia y el equipo de WeldStaff suman más de 20 años de soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
@@ -250,10 +246,6 @@
       {
         "titulo": "Soldadores certificados",
         "texto": "Certificados EN ISO 9606-1 vigentes, comprobados antes de cada obra."
-      },
-      {
-        "titulo": "Documentación al día",
-        "texto": "A1, Limosa y el resto de papeles para trabajar en el extranjero."
       },
       {
         "titulo": "Seguridad",

@@ -174,12 +174,14 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 .i .vagas-linhas li + li { border-top: 1px solid var(--linha); }
 .i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--condensada); font-weight: 600; font-size: var(--t-ligacao); color: var(--texto); }
 
-/* Quem somos (início): os factos como os números da Kiewit («Powerful Resources. Proven Results.»: o valor a 77 px e o
-   rótulo a 24 px, ao centro). Em fundo branco e letra escura: o laranja sobre o branco não se lê (2,3:1). */
-.i .factos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(36px, 4.5vw, 60px); text-align: center; }
-.i .factos li { display: grid; justify-items: center; align-content: start; gap: 12px; }
-.i .factos__valor { font-family: var(--titulos); font-weight: 700; font-size: clamp(3rem, 1.9rem + 3.2vw, 4.8125rem); line-height: 1; color: var(--texto); white-space: nowrap; }
-.i .factos__texto { max-width: 15em; font-family: var(--titulos); font-weight: 400; font-size: clamp(1.25rem, 1.05rem + .5vw, 1.5rem); line-height: 1.25; color: var(--texto-2); }
+/* Quem somos (início): o título à esquerda e os factos ao lado (30 nov, «podes melhorar esta secção»: os factos ao
+   centro, por baixo de um título encostado à esquerda, ficavam a flutuar). Cada facto com um filete por cima, como as
+   linhas das vagas; o valor grande como os números da Kiewit, em letra escura (o laranja sobre o branco não se lê). */
+.i .quem { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.i .factos { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 32px clamp(24px, 3vw, 48px); }
+.i .factos li { display: grid; align-content: start; gap: 12px; padding-top: 22px; border-top: 1px solid var(--linha); }
+.i .factos__valor { font-family: var(--titulos); font-weight: 700; font-size: clamp(2.75rem, 1.6rem + 2.4vw, 4rem); line-height: 1; color: var(--texto); white-space: nowrap; }
+.i .factos__texto { max-width: 22ch; font-family: var(--titulos); font-weight: 400; font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1.3; color: var(--texto-2); }
 /* Obras e vagas são duas faixas brancas seguidas: sem o espaço de cima a dobrar */
 .i #obras + #vagas { padding-top: 0; }
 
@@ -214,7 +216,7 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 .i .galeria__item:hover img { transform: scale(1.04); }
 
 /* Serviços: as garantias, em colunas com o traço laranja */
-.i .garantias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4vw, 56px); }
+.i .garantias { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4vw, 56px); }
 .i .garantias li { padding-top: 22px; border-top: 3px solid var(--laranja); }
 .i .garantias p { margin-top: 12px; }
 
@@ -356,8 +358,8 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
    onde o desvanecido ainda é claro (3,7:1 num fotograma claro do vídeo, 4,0:1 na capa das carreiras). O mesmo desvanecido,
    a começar um pouco acima. */
 @media (min-width: 761px) and (max-height: 800px) { .i .capa__veu { top: -25%; } }
-/* Os três factos lado a lado só a partir de 1100 px: abaixo disso «ISO 9606» não cabe num terço (medido a 901–1000 px) */
-@media (max-width: 1099px) { .i .factos { grid-template-columns: none; } }
+/* Abaixo de 1100 px o título vai por cima e os factos ficam por baixo, lado a lado enquanto couberem */
+@media (max-width: 1099px) { .i .quem { grid-template-columns: none; } }
 @media (max-width: 374px) {
   .i .topo__marca .logo, .i .menu__topo .logo { height: 32px; }
   /* No ecrã mais pequeno (320 px) o texto da capa começa a um quarto da altura: o desvanecido começa ainda mais acima
