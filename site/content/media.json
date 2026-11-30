@@ -1,0 +1,201 @@
+{
+  "fotos": {
+    "hospital-01": {
+      "alt": "Técnico da WeldStaff, de costas, a montar tubagem junto às unidades de tratamento de ar",
+      "foco": "50% 55%"
+    },
+    "hospital-02": {
+      "alt": "Técnico da WeldStaff de camisola preta a trabalhar na tubagem da central técnica",
+      "foco": "50% 55%"
+    },
+    "hospital-03": {
+      "alt": "Técnico da WeldStaff ajoelhado junto à tubagem e aos manómetros",
+      "foco": "50% 60%"
+    },
+    "hospital-04": {
+      "alt": "Soldadura de tubagem junto a uma unidade de tratamento de ar",
+      "foco": "55% 60%"
+    },
+    "hospital-05": {
+      "alt": "Soldador no alto do escadote a soldar a tubagem de uma unidade de tratamento de ar",
+      "foco": "45% 40%"
+    },
+    "hospital-06": {
+      "alt": "Tubagem montada com válvulas e manómetros na central técnica",
+      "foco": "50% 45%"
+    },
+    "hospital-07": {
+      "alt": "Tubagem acabada com válvulas e filtros azuis junto às unidades de tratamento de ar",
+      "foco": "50% 45%"
+    },
+    "hospital-08": {
+      "alt": "Conjunto de tubagens montadas por cima das unidades de tratamento de ar",
+      "foco": "50% 40%"
+    },
+    "hospital-09": {
+      "alt": "Tubagens ao longo do teto da central técnica",
+      "foco": "50% 30%"
+    },
+    "hospital-10": {
+      "alt": "Tubagem com manómetros e válvulas ao lado de uma unidade de tratamento de ar",
+      "foco": "50% 45%"
+    },
+    "hospital-11": {
+      "alt": "Técnico com protetores auriculares em frente à tubagem em montagem",
+      "foco": "60% 50%"
+    },
+    "hospital-13": {
+      "alt": "Tubagens novas e antigas lado a lado na central técnica",
+      "foco": "50% 45%"
+    },
+    "hospital-14": {
+      "alt": "Tubagem vertical com válvulas junto a uma unidade de tratamento de ar",
+      "foco": "50% 50%"
+    },
+    "tubagem-01": {
+      "alt": "Cordão de soldadura TIG num tubo de inox, com as cores do aquecimento",
+      "foco": "50% 45%"
+    },
+    "tubagem-02": {
+      "alt": "Soldadura TIG a unir dois tubos de inox",
+      "foco": "50% 40%"
+    },
+    "tubagem-03": {
+      "alt": "Flange soldada a um tubo de aço carbono",
+      "foco": "55% 45%"
+    },
+    "tubagem-04": {
+      "alt": "Curva de aço carbono soldada, em cima do cavalete",
+      "foco": "50% 40%"
+    },
+    "tubagem-05": {
+      "alt": "Soldador de máscara e luvas a soldar com TIG",
+      "foco": "50% 35%"
+    },
+    "tubagem-06": {
+      "alt": "Soldador sentado a soldar com TIG, com a luz da máscara acesa",
+      "foco": "50% 35%"
+    },
+    "tubagem-07": {
+      "alt": "Interior de um tubo, com a raiz da soldadura à vista",
+      "foco": "50% 50%"
+    },
+    "caldeira-01": {
+      "alt": "Interior de uma caldeira industrial, com as paredes de tubos iluminadas",
+      "foco": "50% 55%"
+    },
+    "caldeira-02": {
+      "alt": "Fundo de uma caldeira industrial com os tubos curvados",
+      "foco": "50% 55%"
+    },
+    "caldeira-03": {
+      "alt": "Equipa a trabalhar no interior de uma caldeira, entre cabos e tubos",
+      "foco": "50% 45%"
+    },
+    "caldeira-04": {
+      "alt": "Soldador agachado a trabalhar na parede de tubos de uma caldeira",
+      "foco": "40% 50%"
+    },
+    "caldeira-05": {
+      "alt": "Soldador deitado a soldar por baixo de um tubo, em espaço apertado",
+      "foco": "50% 45%"
+    },
+    "caldeira-06": {
+      "alt": "Parede de tubos de uma caldeira com as soldaduras marcadas",
+      "foco": "50% 40%"
+    },
+    "caldeira-07": {
+      "alt": "Pormenor de tubos soldados na parede de uma caldeira",
+      "foco": "50% 50%"
+    },
+    "caldeira-08": {
+      "alt": "Fila de tubos novos soldados na parede de uma caldeira",
+      "foco": "50% 50%"
+    },
+    "caldeira-09": {
+      "alt": "Tubo a passar por uma abertura circular na caldeira",
+      "foco": "50% 50%"
+    }
+  },
+  "videos": {
+    "hospital-v1": {
+      "alt": "A tubagem montada pela WeldStaff na central técnica do hospital",
+      "inicio": 8,
+      "dur": 9
+    },
+    "hospital-v2": {
+      "alt": "As unidades de tratamento de ar com as tubagens acabadas",
+      "inicio": 0,
+      "dur": 10
+    },
+    "tubagem-v1": {
+      "alt": "Tampo de inox soldado com TIG, a rodar à frente da câmara",
+      "inicio": 0,
+      "dur": 9
+    },
+    "tubagem-v2": {
+      "alt": "Soldadura de uma flange a um tubo de aço carbono, em várias passagens",
+      "inicio": 0,
+      "dur": 9
+    },
+    "tubagem-v3": {
+      "alt": "Flange soldada e marcada, na oficina",
+      "inicio": 0,
+      "dur": 6
+    },
+    "tubagem-v4": {
+      "alt": "Pormenor de uma soldadura em várias passagens",
+      "inicio": 0,
+      "dur": 3.3
+    }
+  },
+  "capas": {
+    "capa-computador": {
+      "w": 1920,
+      "h": 1080,
+      "dur": 7.44,
+      "transicao": 0,
+      "crf": 25,
+      "fps": 25,
+      "segmentos": [
+        {
+          "video": "capa-site-atual",
+          "inicio": 0,
+          "legenda": ""
+        }
+      ]
+    },
+    "capa-retrato": {
+      "w": 480,
+      "h": 854,
+      "dur": 5,
+      "transicao": 0.8,
+      "segmentos": [
+        {
+          "video": "hospital-v2",
+          "inicio": 2.0,
+          "y": 0.38,
+          "legenda": "Centrais técnicas do Hospital de Santo André · Leiria"
+        },
+        {
+          "video": "tubagem-v1",
+          "inicio": 0.4,
+          "y": 0.42,
+          "legenda": "Soldadura TIG em inox · Bélgica"
+        },
+        {
+          "video": "hospital-v1",
+          "inicio": 8.0,
+          "y": 0.3,
+          "legenda": "Tubagens do Hospital de Santo André · Leiria"
+        },
+        {
+          "video": "tubagem-v2",
+          "inicio": 0.2,
+          "y": 0.45,
+          "legenda": "Flange em aço carbono · Bélgica"
+        }
+      ]
+    }
+  }
+}

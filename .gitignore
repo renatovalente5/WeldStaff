@@ -30,7 +30,6 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
 .sass-cache/
 /connect.lock
 /coverage
@@ -59,3 +58,6 @@ ssl/
 .env
 .env.*
 !.env.example
+
+# O site construído (o GitHub Actions constrói-o de novo a cada publicação)
+site/_producao/

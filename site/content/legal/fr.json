@@ -1,0 +1,146 @@
+{
+ "privacidade": {
+  "titulo": "Politique de Confidentialité",
+  "descricao": "Politique de confidentialité et protection des données personnelles de WeldStaff.",
+  "seccoes": [
+   {
+    "titulo": "1. Responsable du Traitement",
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>NIF : 519246160<br>Adresse : Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>E-mail : <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>"
+   },
+   {
+    "titulo": "2. Données Personnelles Collectées",
+    "intro": "Dans le cadre de l'utilisation de ce site web, nous pouvons collecter les données personnelles suivantes :",
+    "itens": [
+     "Nom",
+     "Adresse e-mail",
+     "Numéro de téléphone",
+     "Contenu des messages envoyés via le formulaire",
+     "CV et certificats (pour les candidatures)",
+     "Données de navigation (adresse IP, type de navigateur, pages visitées)"
+    ]
+   },
+   {
+    "titulo": "3. Finalités du Traitement",
+    "itens": [
+     "Répondre aux demandes de contact et de devis",
+     "Traiter les candidatures à un emploi",
+     "Améliorer le fonctionnement et la sécurité du site web"
+    ]
+   },
+   {
+    "titulo": "4. Base Légale",
+    "texto": "Le traitement de vos données personnelles est basé sur votre consentement explicite, donné par l'acceptation de cette politique lors de la soumission des formulaires sur notre site, conformément à l'article 6, paragraphe 1, point a), du RGPD."
+   },
+   {
+    "titulo": "5. Conservation des Données",
+    "texto": "Les données personnelles sont conservées uniquement pendant la durée nécessaire à la finalité pour laquelle elles ont été collectées. Les données de contact sont conservées pendant une durée maximale de 24 mois. Les données de candidature sont conservées pendant une durée maximale de 12 mois après le processus de sélection."
+   },
+   {
+    "titulo": "6. Partage des Données",
+    "texto": "Vos données personnelles ne sont ni vendues, ni partagées, ni transférées à des tiers, sauf lorsque cela est strictement nécessaire pour les services fournis (ex. : hébergement du site web, service de messagerie) ou lorsque la loi l'exige."
+   },
+   {
+    "titulo": "7. Droits de la Personne Concernée",
+    "intro": "Conformément au RGPD, vous avez le droit de :",
+    "contacto": "Pour exercer ces droits, contactez-nous à l'adresse <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>.",
+    "itens": [
+     "Accéder à vos données personnelles",
+     "Demander la rectification de données inexactes",
+     "Demander l'effacement de vos données (« droit à l'oubli »)",
+     "Demander la limitation du traitement",
+     "Portabilité des données",
+     "Vous opposer au traitement"
+    ]
+   },
+   {
+    "titulo": "8. Sécurité",
+    "texto": "Nous mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données personnelles contre tout accès non autorisé, perte ou destruction, y compris le chiffrement SSL/TLS et le stockage sécurisé."
+   },
+   {
+    "titulo": "9. Autorité de Contrôle",
+    "texto": "Si vous estimez que le traitement de vos données viole le RGPD, vous avez le droit d'introduire une réclamation auprès de la <a href='https://www.cnpd.pt/' target='_blank' rel='noopener noreferrer'>Commission nationale de protection des données (CNPD)</a>."
+   },
+   {
+    "titulo": "10. Modifications de la présente politique",
+    "texto": "Nous nous réservons le droit de mettre à jour cette politique de confidentialité à tout moment. La date de la dernière mise à jour sera toujours indiquée en haut de cette page."
+   }
+  ],
+  "atualizado": "Dernière mise à jour : avril 2026"
+ },
+ "termos": {
+  "titulo": "Conditions Générales",
+  "descricao": "Conditions générales d'utilisation du site web WeldStaff.",
+  "seccoes": [
+   {
+    "titulo": "1. Acceptation des Conditions",
+    "texto": "En accédant à ce site web et en l'utilisant, vous acceptez de respecter les présentes Conditions Générales d'Utilisation et d'être lié par celles-ci. Si vous n'acceptez pas l'une de ces conditions, vous ne devez pas utiliser ce site."
+   },
+   {
+    "titulo": "2. Identification de la Société",
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>NIF : 519246160<br>Siège : Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>E-mail : <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a><br>Forme juridique : société à responsabilité limitée<br>Capital social : 100,00 €"
+   },
+   {
+    "titulo": "3. Description des Services",
+    "texto": "Ce site web est destiné à présenter les services de WeldStaff dans le domaine du soudage, de la métallurgie et du recrutement industriel, ainsi qu'à faciliter le contact avec des clients et candidats potentiels."
+   },
+   {
+    "titulo": "4. Propriété Intellectuelle",
+    "texto": "Tous les contenus de ce site web, y compris les textes, images, logos, design et code, sont la propriété de Weldstaff - Industrial Services, Lda ou de leurs titulaires respectifs et sont protégés par le droit d'auteur. La reproduction, distribution ou utilisation non autorisée de tout contenu est strictement interdite."
+   },
+   {
+    "titulo": "5. Utilisation du Site Web",
+    "texto": "L'utilisateur s'engage à utiliser ce site web de manière licite et appropriée, sans commettre d'actes susceptibles d'endommager, de désactiver ou de surcharger le site, ni de l'utiliser à des fins illégales ou non autorisées."
+   },
+   {
+    "titulo": "6. Limitation de Responsabilité",
+    "texto": "WeldStaff décline toute responsabilité pour les erreurs, omissions ou contenus obsolètes du site web, ainsi que pour les dommages directs ou indirects résultant de l'utilisation ou de l'impossibilité d'utiliser le site. Les informations présentées ont un caractère général et ne remplacent pas un conseil professionnel."
+   },
+   {
+    "titulo": "7. Liens Externes",
+    "texto": "Ce site web peut contenir des liens vers des sites tiers. WeldStaff n'est pas responsable du contenu, des politiques de confidentialité ou des pratiques de ces sites externes."
+   },
+   {
+    "titulo": "8. Droit Applicable et Juridiction",
+    "texto": "Les présentes Conditions Générales sont régies par le droit portugais. Pour la résolution de tout litige, les tribunaux de Santa Maria da Feira sont seuls compétents, à l'exclusion de tout autre."
+   },
+   {
+    "titulo": "9. Modifications des Conditions",
+    "texto": "Nous nous réservons le droit de modifier les présentes Conditions Générales à tout moment, les modifications prenant effet dès leur publication sur cette page."
+   }
+  ],
+  "atualizado": "Dernière mise à jour : avril 2026"
+ },
+ "cookies": {
+  "titulo": "Politique de Cookies",
+  "descricao": "Découvrez comment nous utilisons les cookies sur le site WeldStaff.",
+  "seccoes": [
+   {
+    "titulo": "1. Que sont les cookies ?",
+    "texto": "Les cookies sont de petits fichiers texte qu'un site enregistre sur votre appareil, par exemple pour mémoriser des choix ou mesurer les visites."
+   },
+   {
+    "titulo": "2. Les cookies de ce site",
+    "texto": "Ce site n'utilise pas de cookies de statistiques, de publicité ni de préférences, et n'enregistre rien sur votre appareil pendant votre visite. La langue se choisit dans l'adresse de la page elle-même (par exemple, <code>/fr</code> pour le français)."
+   },
+   {
+    "titulo": "3. Protection des formulaires",
+    "texto": "Les formulaires de contact et de candidature utilisent Cloudflare Turnstile pour bloquer le spam. Sur les pages avec un formulaire, Turnstile peut enregistrer sur votre appareil des données techniques strictement nécessaires à cette vérification. En savoir plus dans la <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener noreferrer\">politique de confidentialité de Cloudflare</a>."
+   },
+   {
+    "titulo": "4. Gérer les cookies",
+    "texto": "Vous pouvez supprimer ou bloquer les cookies dans les paramètres de votre navigateur. Si vous bloquez ceux de Turnstile, les formulaires risquent de ne pas fonctionner ; dans ce cas, écrivez-nous à <a href=\"mailto:geral@weldstaff.pt\">geral@weldstaff.pt</a>."
+   },
+   {
+    "titulo": "5. Modifications",
+    "texto": "Si ce site utilise un jour d'autres cookies, cette politique sera mise à jour avant."
+   }
+  ]
+ },
+ "rodape": {
+  "privacidade": "Politique de Confidentialité",
+  "cookies": "Politique de Cookies",
+  "termos": "Conditions Générales",
+  "livro": "Livre de Réclamations",
+  "chamada": "(Appel vers le réseau mobile national)"
+ }
+}

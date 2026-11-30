@@ -1,0 +1,404 @@
+{
+  "lingua": {
+    "html": "es",
+    "hreflang": "es",
+    "og": "es_ES",
+    "prefixo": "/es",
+    "nome": "Español",
+    "curto": "ES"
+  },
+  "comum": {
+    "saltar": "Saltar al contenido",
+    "menu": "Menú",
+    "fecharMenu": "Cerrar el menú",
+    "inicioAria": "WeldStaff Industrial Services, inicio",
+    "lingua": "Idioma",
+    "estasEm": "Está en",
+    "nav": {
+      "obras": "Obras",
+      "servicos": "Servicios",
+      "carreiras": "Empleo",
+      "contactos": "Contacto"
+    },
+    "pedirEquipa": "Solicitar equipo",
+    "verObras": "Ver obras",
+    "chamada": "(Llamada a la red móvil nacional)",
+    "frase": "Soldadura, tubería y equipos industriales, en Portugal y en Europa.",
+    "fotosGrande": "Fotos en grande",
+    "fechar": "Cerrar",
+    "anterior": "Foto anterior",
+    "seguinte": "Foto siguiente",
+    "rodape": {
+      "empresa": "Empresa",
+      "fale": "Contacto",
+      "pedir": "Solicitar equipo o presupuesto",
+      "candidatura": "Enviar candidatura"
+    },
+    "legais": {
+      "privacidade": "Privacidad",
+      "cookies": "Cookies",
+      "termos": "Términos",
+      "livro": "Libro de Reclamaciones"
+    }
+  },
+  "inicio": {
+    "titulo": "WeldStaff · Soldadores, tuberos y obras de tubería industrial",
+    "descricao": "Soldadores, tuberos y caldereros para su obra, y trabajos de soldadura y tubería industrial en Portugal y en Europa.",
+    "sobre": "Soldadura y tubería industrial",
+    "h1": [
+      "Soldamos lo que su obra ",
+      "necesita",
+      "."
+    ],
+    "frase": "Equipos de soldadores, tuberos y caldereros, y trabajos de soldadura y tubería, en Portugal y en toda Europa.",
+    "videoAria": "Vídeo de soldadura",
+    "obrasSobre": "Obras",
+    "obrasTitulo": "Obras recientes",
+    "todasObras": "Todas las obras",
+    "oqueSobre": "Lo que hacemos",
+    "oqueTitulo": "Del primer tubo a la última soldadura",
+    "oqueFrase": "Reforzamos su obra con profesionales certificados o hacemos el trabajo con equipo y encargado de WeldStaff.",
+    "verServicos": "Ver servicios",
+    "carSobre": "Empleo",
+    "carTitulo": "¿Soldador/a, tubero/a o calderero/a?",
+    "carFrase": "Tenemos {n} vacantes abiertas para obras en Portugal y en el extranjero. Inscríbase en dos minutos, con su CV y sus certificados.",
+    "verVagas": "Ver las {n} vacantes"
+  },
+  "obras": {
+    "titulo": "Obras · WeldStaff",
+    "descricao": "Obras de soldadura y tubería de WeldStaff: hospitales, fábricas y calderas en Portugal y Bélgica.",
+    "sobre": "Obras",
+    "h1": "Nuestras obras",
+    "frase": "Hospitales, fábricas y calderas, en Portugal y Bélgica, con las fotos de quienes estuvieron allí.",
+    "pais": "País",
+    "setor": "Sector",
+    "todosPaises": "Todos los países",
+    "todosSetores": "Todos los sectores",
+    "conta1": "1 obra",
+    "contaN": "{n} obras",
+    "tambem": "También hemos hecho"
+  },
+  "obra": {
+    "local": "Lugar",
+    "setor": "Sector",
+    "ano": "Año",
+    "estado": "Estado",
+    "oque": "Lo que hicimos",
+    "fotografias": "Fotos",
+    "seguinte": "Obra siguiente"
+  },
+  "servicos": {
+    "titulo": "Servicios · WeldStaff",
+    "descricao": "Refuerzo de equipos, trabajos de soldadura y tubería, selección de soldadores y equipos.",
+    "sobre": "Servicios",
+    "h1": "Del primer tubo a la última soldadura",
+    "frase": "Profesionales certificados para su obra, o el trabajo hecho por nosotros.",
+    "todas": "En todas las obras",
+    "todasTitulo": "Papeles al día antes del primer día",
+    "quemSobre": "Quiénes somos",
+    "quemTitulo": "Un equipo de Santa Maria da Feira, en obras por toda Europa",
+    "quemTexto": "Jorge Maia y el equipo de WeldStaff suman más de 20 años de soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
+    "falar": "Hablar con nosotros"
+  },
+  "carreiras": {
+    "titulo": "Empleo · WeldStaff",
+    "descricao": "Vacantes para soldadores, tuberos y caldereros en obras en Portugal y en el extranjero. Inscríbase con su CV y sus certificados.",
+    "sobre": "Empleo",
+    "h1": "Trabaje con nosotros",
+    "frase": "Obras en Portugal y en el extranjero para quien disfruta del trabajo bien hecho.",
+    "abertas": "{n} vacantes abiertas",
+    "escolha": "Elija su vacante",
+    "candSobre": "Candidatura",
+    "candTitulo": "Envíe su CV y sus certificados",
+    "candFrase": "Elija la vacante o envíe una candidatura espontánea. Respondemos a quien tenga el perfil de una obra.",
+    "req": [
+      "Certificados de soldadura (EN ISO 9606-1)",
+      "Documentos para trabajar en la UE",
+      "Experiencia en obra"
+    ]
+  },
+  "contactos": {
+    "titulo": "Contacto · WeldStaff",
+    "descricao": "Solicite un equipo de soldadores y tuberos o un presupuesto para su obra. Teléfono, correo y dirección de WeldStaff.",
+    "sobre": "Contacto",
+    "h1": "Solicitar equipo",
+    "frase": "Díganos a quién necesita, dónde y cuándo. Respondemos con el equipo y los plazos.",
+    "faleSobre": "Hable con nosotros",
+    "diretos": "Contacto directo",
+    "procura": "¿Busca trabajo?",
+    "veja": "Vea las vacantes"
+  },
+  "form": {
+    "deQuem": "¿A quién necesita?",
+    "local": "¿Dónde es la obra?",
+    "localEx": "Ciudad y país",
+    "inicio": "¿Cuándo empieza?",
+    "inicioEx": "Ej.: marzo de 2027",
+    "pormenores": "Más detalles",
+    "pormenoresEx": "Cuántas personas, procesos de soldadura, materiales, duración…",
+    "opcional": "(opcional)",
+    "empresa": "Empresa",
+    "seuNome": "Su nombre",
+    "nome": "Nombre",
+    "email": "Correo electrónico",
+    "telefone": "Teléfono",
+    "consentPedido": "He leído la <a href=\"{privacidade}\">Política de Privacidad</a> y acepto que traten mis datos para responder a esta solicitud.",
+    "enviarPedido": "Enviar solicitud",
+    "vaga": "Vacante",
+    "espontanea": "Candidatura espontánea",
+    "ficheiros": "CV y certificados",
+    "ficheirosAjuda": "Hasta 3 archivos (PDF, Word o foto), 5 MB cada uno.",
+    "consentCand": "He leído la <a href=\"{privacidade}\">Política de Privacidad</a> y acepto que guarden mi candidatura durante 12 meses.",
+    "enviarCand": "Enviar candidatura",
+    "aVerificar": "Comprobando que no es un robot…",
+    "aEnviar": "Enviando…",
+    "okPedido": "¡Gracias! Hemos recibido su solicitud y respondemos con el equipo y los plazos.",
+    "okCand": "¡Gracias! Hemos recibido su candidatura.",
+    "erro": "No se ha podido enviar. Inténtelo de nuevo o escriba a geral@weldstaff.pt.",
+    "erroBot": "La verificación antispam no ha respondido. Inténtelo de nuevo.",
+    "erroMuitos": "Envíe como máximo 3 archivos.",
+    "erroGrande": "«{f}» supera los 5 MB.",
+    "erroTipo": "«{f}» no se acepta. Envíe un PDF, un archivo de Word o una foto.",
+    "naoPreencher": "No rellenar"
+  },
+  "naoExiste": {
+    "titulo": "Página no encontrada",
+    "texto": "La página que busca no existe o ha cambiado de lugar.",
+    "voltar": "Volver al inicio"
+  },
+  "legal": {
+    "atualizado": "Última actualización: {mes}",
+    "meses": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "mesAno": "{mes} de {ano}"
+  },
+  "dados": {
+    "paises": {
+      "Portugal": "Portugal",
+      "Bélgica": "Bélgica"
+    },
+    "setores": {
+      "Saúde": "Sanidad",
+      "Indústria": "Industria",
+      "Energia": "Energía",
+      "Indústria alimentar": "Industria alimentaria"
+    },
+    "estados": {
+      "Em curso": "En curso"
+    },
+    "materiais": {
+      "Aço carbono": "Acero al carbono",
+      "Inox": "Inox",
+      "Aço": "Acero"
+    },
+    "locais": {
+      "Leiria": "Leiria",
+      "Arouca": "Arouca",
+      "Bélgica": "Bélgica",
+      "Portugal": "Portugal",
+      "Centro": "Centro de Portugal"
+    },
+    "obras": {
+      "hospital-santo-andre": {
+        "titulo": "Hospital de Santo André",
+        "resumo": "Tuberías de climatización en las salas técnicas del hospital, montadas y soldadas junto a las unidades de tratamiento de aire.",
+        "texto": "Un equipo de WeldStaff monta y suelda las tuberías que conectan las unidades de tratamiento de aire del hospital, en las salas técnicas bajo el edificio. Trabajo en altura, entre conductos y tuberías existentes, con el hospital en funcionamiento encima.",
+        "trabalhos": [
+          "Montaje y soldadura de tuberías de acero",
+          "Conexiones a las unidades de tratamiento de aire",
+          "Válvulas, filtros, manómetros y termómetros",
+          "Soportes y pasos por el techo"
+        ]
+      },
+      "tubagem-inox-belgica": {
+        "titulo": "Tubería de inox y acero al carbono",
+        "resumo": "Tubos, curvas, bridas y fondos soldados en inox y acero al carbono para una instalación industrial.",
+        "texto": "Soldadores y tuberos de WeldStaff trabajando con una empresa de tubería industrial en Bélgica. Las uniones de inox se sueldan con TIG; las de acero al carbono, con bridas y en varias pasadas. El cliente inspecciona las soldaduras a la vista y por radiografía.",
+        "trabalhos": [
+          "Soldadura TIG de inox",
+          "Bridas y curvas de acero al carbono",
+          "Soldaduras en varias pasadas",
+          "Inspección visual y radiográfica del cliente"
+        ]
+      },
+      "caldeira-industrial-belgica": {
+        "titulo": "Caldera industrial",
+        "resumo": "Reparación de las paredes de tubos en el interior de una caldera industrial, en espacio confinado.",
+        "texto": "Dentro de la caldera, el equipo corta los tramos desgastados y suelda tubos nuevos en las paredes, con iluminación y accesos montados para ello. Un trabajo de precisión en un espacio estrecho, caluroso y de difícil acceso.",
+        "trabalhos": [
+          "Corte y sustitución de tubos",
+          "Soldadura de tubos en las paredes de la caldera",
+          "Trabajo en espacio confinado"
+        ]
+      }
+    },
+    "outras": [
+      {
+        "titulo": "Equipos de inox",
+        "texto": "Refuerzo del equipo de soldadura de una fábrica de equipos de inox."
+      },
+      {
+        "titulo": "Tubería y soportes",
+        "texto": "Tubería, soldadura y montaje de soportes en una obra industrial."
+      },
+      {
+        "titulo": "Planta embotelladora",
+        "texto": "Tubería de proceso en una línea de embotellado."
+      }
+    ],
+    "servicos": {
+      "reforco": {
+        "nome": "Refuerzo de equipos",
+        "texto": "Soldadores, tuberos y caldereros de WeldStaff para reforzar su obra, el tiempo que haga falta."
+      },
+      "execucao": {
+        "nome": "Ejecución de trabajos",
+        "texto": "Montaje de tuberías, soldadura y soportes, con equipo y encargado de WeldStaff."
+      },
+      "recrutamento": {
+        "nome": "Selección de personal",
+        "texto": "Seleccionamos y evaluamos profesionales certificados para las vacantes de su empresa."
+      },
+      "equipamentos": {
+        "nome": "Equipos y consumibles",
+        "texto": "Máquinas de soldar, protecciones y consumibles para su taller u obra."
+      }
+    },
+    "perfis": {
+      "soldadores": {
+        "nome": "Soldadores",
+        "texto": "TIG, MIG/MAG y electrodo, en inox y acero al carbono."
+      },
+      "tubistas": {
+        "nome": "Tuberos",
+        "texto": "Montaje de tubería industrial a partir de isométricos."
+      },
+      "serralheiros": {
+        "nome": "Caldereros",
+        "texto": "Estructuras, soportes y calderería."
+      },
+      "encarregados": {
+        "nome": "Encargados",
+        "texto": "El equipo organizado en obra, del primer al último día."
+      },
+      "ajudantes": {
+        "nome": "Ayudantes",
+        "texto": "Apoyo al montaje y a los trabajos generales."
+      }
+    },
+    "garantias": [
+      {
+        "titulo": "Soldadores certificados",
+        "texto": "Certificados EN ISO 9606-1 vigentes, comprobados antes de cada obra."
+      },
+      {
+        "titulo": "Documentación al día",
+        "texto": "A1, Limosa y el resto de papeles para trabajar en el extranjero."
+      },
+      {
+        "titulo": "Seguridad",
+        "texto": "Formación en seguridad y equipos de protección individual en todas las obras."
+      }
+    ],
+    "vagas": {
+      "soldador-tig-inox": {
+        "nome": "Soldador/a TIG inox",
+        "texto": "Soldadura TIG en inox. Se valora la certificación EN ISO 9606-1.",
+        "etiquetas": [
+          "Inox",
+          "Certificación"
+        ]
+      },
+      "soldadores": {
+        "nome": "Soldador/a",
+        "texto": "Proyecto estable y de larga duración. Permiso para trabajar en la UE.",
+        "etiquetas": [
+          "Larga duración",
+          "Extranjero"
+        ]
+      },
+      "tubistas": {
+        "nome": "Tubero/a",
+        "texto": "Montaje de tubería industrial en proyectos de continuidad.",
+        "etiquetas": [
+          "Tubería",
+          "Larga duración"
+        ]
+      },
+      "encarregado-tubagem": {
+        "nome": "Encargado/a de tuberías",
+        "texto": "Liderazgo de equipo, lectura de isométricos y plazos.",
+        "etiquetas": [
+          "Tubería",
+          "Mando"
+        ]
+      },
+      "ajudantes": {
+        "nome": "Ayudante",
+        "texto": "Apoyo al montaje y trabajos generales. Alojamiento incluido.",
+        "etiquetas": [
+          "Corta duración",
+          "Alojamiento"
+        ]
+      },
+      "administrativo": {
+        "nome": "Asistente administrativo/a",
+        "texto": "Apoyo administrativo y gestión documental, en la oficina.",
+        "etiquetas": [
+          "Oficina"
+        ]
+      }
+    }
+  },
+  "alts": {
+    "hospital-01": "Técnico de WeldStaff, de espaldas, montando tubería junto a las unidades de tratamiento de aire",
+    "hospital-02": "Técnico de WeldStaff con camiseta negra trabajando en la tubería de la sala técnica",
+    "hospital-03": "Técnico de WeldStaff de rodillas junto a la tubería y los manómetros",
+    "hospital-04": "Soldadura de tubería junto a una unidad de tratamiento de aire",
+    "hospital-05": "Soldador en lo alto de una escalera soldando la tubería de una unidad de tratamiento de aire",
+    "hospital-06": "Tubería montada con válvulas y manómetros en la sala técnica",
+    "hospital-07": "Tubería terminada con válvulas y filtros azules junto a las unidades de tratamiento de aire",
+    "hospital-08": "Tuberías montadas encima de las unidades de tratamiento de aire",
+    "hospital-09": "Tuberías a lo largo del techo de la sala técnica",
+    "hospital-10": "Tubería con manómetros y válvulas al lado de una unidad de tratamiento de aire",
+    "hospital-11": "Técnico con protectores auditivos frente a la tubería en montaje",
+    "hospital-13": "Tuberías nuevas y antiguas lado a lado en la sala técnica",
+    "hospital-14": "Tubería vertical con válvulas junto a una unidad de tratamiento de aire",
+    "tubagem-01": "Cordón de soldadura TIG en un tubo de inox, con los colores del calentamiento",
+    "tubagem-02": "Soldadura TIG uniendo dos tubos de inox",
+    "tubagem-03": "Brida soldada a un tubo de acero al carbono",
+    "tubagem-04": "Curva de acero al carbono soldada, sobre el caballete",
+    "tubagem-05": "Soldador con máscara y guantes soldando con TIG",
+    "tubagem-06": "Soldador sentado soldando con TIG, con la luz de la máscara encendida",
+    "tubagem-07": "Interior de un tubo, con la raíz de la soldadura a la vista",
+    "caldeira-01": "Interior de una caldera industrial, con las paredes de tubos iluminadas",
+    "caldeira-02": "Fondo de una caldera industrial con los tubos curvados",
+    "caldeira-03": "Equipo trabajando en el interior de una caldera, entre cables y tubos",
+    "caldeira-04": "Soldador agachado trabajando en la pared de tubos de una caldera",
+    "caldeira-05": "Soldador tumbado soldando bajo un tubo, en un espacio estrecho",
+    "caldeira-06": "Pared de tubos de una caldera con las soldaduras marcadas",
+    "caldeira-07": "Detalle de tubos soldados en la pared de una caldera",
+    "caldeira-08": "Fila de tubos nuevos soldados en la pared de una caldera",
+    "caldeira-09": "Tubo pasando por una abertura circular en la caldera"
+  },
+  "videos": {
+    "hospital-v1": "La tubería montada por WeldStaff en la sala técnica del hospital",
+    "hospital-v2": "Las unidades de tratamiento de aire con las tuberías terminadas",
+    "tubagem-v1": "Fondo de inox soldado con TIG, girando delante de la cámara",
+    "tubagem-v2": "Soldadura de una brida a un tubo de acero al carbono, en varias pasadas",
+    "tubagem-v3": "Brida soldada y marcada, en el taller",
+    "tubagem-v4": "Detalle de una soldadura en varias pasadas"
+  }
+}

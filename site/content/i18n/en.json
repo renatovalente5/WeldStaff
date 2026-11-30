@@ -1,0 +1,404 @@
+{
+  "lingua": {
+    "html": "en",
+    "hreflang": "en",
+    "og": "en_GB",
+    "prefixo": "/en",
+    "nome": "English",
+    "curto": "EN"
+  },
+  "comum": {
+    "saltar": "Skip to content",
+    "menu": "Menu",
+    "fecharMenu": "Close menu",
+    "inicioAria": "WeldStaff Industrial Services, home",
+    "lingua": "Language",
+    "estasEm": "You are here",
+    "nav": {
+      "obras": "Projects",
+      "servicos": "Services",
+      "carreiras": "Careers",
+      "contactos": "Contact"
+    },
+    "pedirEquipa": "Request a team",
+    "verObras": "See projects",
+    "chamada": "(Call charged at the national mobile rate)",
+    "frase": "Industrial welding, piping and teams, in Portugal and across Europe.",
+    "fotosGrande": "Large photos",
+    "fechar": "Close",
+    "anterior": "Previous photo",
+    "seguinte": "Next photo",
+    "rodape": {
+      "empresa": "Company",
+      "fale": "Get in touch",
+      "pedir": "Request a team or a quote",
+      "candidatura": "Send an application"
+    },
+    "legais": {
+      "privacidade": "Privacy",
+      "cookies": "Cookies",
+      "termos": "Terms",
+      "livro": "Complaints Book"
+    }
+  },
+  "inicio": {
+    "titulo": "WeldStaff · Welders, pipefitters and industrial piping projects",
+    "descricao": "Welders, pipefitters and steel fabricators for your project, and industrial welding and piping work in Portugal and across Europe.",
+    "sobre": "Industrial welding and piping",
+    "h1": [
+      "We weld what your project ",
+      "needs",
+      "."
+    ],
+    "frase": "Teams of welders, pipefitters and steel fabricators, and welding and piping work, in Portugal and across Europe.",
+    "videoAria": "Welding video",
+    "obrasSobre": "Projects",
+    "obrasTitulo": "Recent projects",
+    "todasObras": "All projects",
+    "oqueSobre": "What we do",
+    "oqueTitulo": "From the first pipe to the last weld",
+    "oqueFrase": "We reinforce your project with certified professionals, or carry out the work with a WeldStaff team and foreman.",
+    "verServicos": "See services",
+    "carSobre": "Careers",
+    "carTitulo": "Welder, pipefitter or steel fabricator?",
+    "carFrase": "We have {n} open positions on projects in Portugal and abroad. Apply in two minutes with your CV and certificates.",
+    "verVagas": "See the {n} positions"
+  },
+  "obras": {
+    "titulo": "Projects · WeldStaff",
+    "descricao": "WeldStaff welding and piping projects: hospitals, factories and boilers in Portugal and Belgium.",
+    "sobre": "Projects",
+    "h1": "Our projects",
+    "frase": "Hospitals, factories and boilers in Portugal and Belgium, with photos taken by the people who were there.",
+    "pais": "Country",
+    "setor": "Sector",
+    "todosPaises": "All countries",
+    "todosSetores": "All sectors",
+    "conta1": "1 project",
+    "contaN": "{n} projects",
+    "tambem": "We have also worked on"
+  },
+  "obra": {
+    "local": "Location",
+    "setor": "Sector",
+    "ano": "Year",
+    "estado": "Status",
+    "oque": "What we did",
+    "fotografias": "Photos",
+    "seguinte": "Next project"
+  },
+  "servicos": {
+    "titulo": "Services · WeldStaff",
+    "descricao": "Team reinforcement, welding and piping work, welder recruitment and equipment.",
+    "sobre": "Services",
+    "h1": "From the first pipe to the last weld",
+    "frase": "Certified professionals for your project, or the work done by us.",
+    "todas": "On every job",
+    "todasTitulo": "Paperwork in order before day one",
+    "quemSobre": "About us",
+    "quemTitulo": "A team from Santa Maria da Feira, working across Europe",
+    "quemTexto": "Jorge Maia and the WeldStaff team bring together more than 20 years of industrial welding and piping. We choose every professional as if it were for our own project.",
+    "falar": "Talk to us"
+  },
+  "carreiras": {
+    "titulo": "Careers · WeldStaff",
+    "descricao": "Jobs for welders, pipefitters and steel fabricators on projects in Portugal and abroad. Apply with your CV and certificates.",
+    "sobre": "Careers",
+    "h1": "Work with us",
+    "frase": "Projects in Portugal and abroad for people who like a job well done.",
+    "abertas": "{n} open positions",
+    "escolha": "Choose your position",
+    "candSobre": "Application",
+    "candTitulo": "Send your CV and certificates",
+    "candFrase": "Choose a position or send an open application. We reply to candidates whose profile fits a project.",
+    "req": [
+      "Welding certificates (EN ISO 9606-1)",
+      "Documents to work in the EU",
+      "On-site experience"
+    ]
+  },
+  "contactos": {
+    "titulo": "Contact · WeldStaff",
+    "descricao": "Request a team of welders and pipefitters or a quote for your project. WeldStaff phone, email and address.",
+    "sobre": "Contact",
+    "h1": "Request a team",
+    "frase": "Tell us who you need, where and when. We'll reply with the team and the timing.",
+    "faleSobre": "Get in touch",
+    "diretos": "Direct contacts",
+    "procura": "Looking for work?",
+    "veja": "See open positions"
+  },
+  "form": {
+    "deQuem": "Who do you need?",
+    "local": "Where is the project?",
+    "localEx": "City and country",
+    "inicio": "When does it start?",
+    "inicioEx": "E.g. March 2027",
+    "pormenores": "More details",
+    "pormenoresEx": "How many people, welding processes, materials, duration…",
+    "opcional": "(optional)",
+    "empresa": "Company",
+    "seuNome": "Your name",
+    "nome": "Name",
+    "email": "Email",
+    "telefone": "Phone",
+    "consentPedido": "I have read the <a href=\"{privacidade}\">Privacy Policy</a> and agree to my data being used to reply to this request.",
+    "enviarPedido": "Send request",
+    "vaga": "Position",
+    "espontanea": "Open application",
+    "ficheiros": "CV and certificates",
+    "ficheirosAjuda": "Up to 3 files (PDF, Word or photo), 5 MB each.",
+    "consentCand": "I have read the <a href=\"{privacidade}\">Privacy Policy</a> and agree to my application being kept for 12 months.",
+    "enviarCand": "Send application",
+    "aVerificar": "Checking you're not a robot…",
+    "aEnviar": "Sending…",
+    "okPedido": "Thank you! We've received your request and will reply with the team and the timing.",
+    "okCand": "Thank you! We've received your application.",
+    "erro": "We couldn't send it. Please try again or write to geral@weldstaff.pt.",
+    "erroBot": "The spam check didn't respond. Please try again.",
+    "erroMuitos": "Send no more than 3 files.",
+    "erroGrande": "“{f}” is larger than 5 MB.",
+    "erroTipo": "“{f}” isn't accepted. Send a PDF, Word file or photo.",
+    "naoPreencher": "Do not fill in"
+  },
+  "naoExiste": {
+    "titulo": "Page not found",
+    "texto": "The page you are looking for doesn't exist or has moved.",
+    "voltar": "Back to home"
+  },
+  "legal": {
+    "atualizado": "Last updated: {mes}",
+    "meses": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "mesAno": "{mes} {ano}"
+  },
+  "dados": {
+    "paises": {
+      "Portugal": "Portugal",
+      "Bélgica": "Belgium"
+    },
+    "setores": {
+      "Saúde": "Healthcare",
+      "Indústria": "Industry",
+      "Energia": "Energy",
+      "Indústria alimentar": "Food industry"
+    },
+    "estados": {
+      "Em curso": "Ongoing"
+    },
+    "materiais": {
+      "Aço carbono": "Carbon steel",
+      "Inox": "Stainless steel",
+      "Aço": "Steel"
+    },
+    "locais": {
+      "Leiria": "Leiria",
+      "Arouca": "Arouca",
+      "Bélgica": "Belgium",
+      "Portugal": "Portugal",
+      "Centro": "Central Portugal"
+    },
+    "obras": {
+      "hospital-santo-andre": {
+        "titulo": "Hospital de Santo André",
+        "resumo": "HVAC piping in the hospital's plant rooms, installed and welded next to the air handling units.",
+        "texto": "A WeldStaff team installs and welds the pipework that connects the hospital's air handling units, in the plant rooms beneath the building. Work at height, among ducts and existing pipes, with the hospital running above.",
+        "trabalhos": [
+          "Installation and welding of steel pipework",
+          "Connections to the air handling units",
+          "Valves, strainers, pressure gauges and thermometers",
+          "Supports and ceiling penetrations"
+        ]
+      },
+      "tubagem-inox-belgica": {
+        "titulo": "Stainless and carbon steel piping",
+        "resumo": "Pipes, bends, flanges and end caps welded in stainless and carbon steel for an industrial plant.",
+        "texto": "WeldStaff welders and pipefitters working with an industrial piping company in Belgium. Stainless joints are TIG welded; carbon steel joints, with flanges, in several passes. The client inspects the welds visually and by radiography.",
+        "trabalhos": [
+          "TIG welding of stainless steel",
+          "Carbon steel flanges and bends",
+          "Multi-pass welds",
+          "Visual and radiographic inspection by the client"
+        ]
+      },
+      "caldeira-industrial-belgica": {
+        "titulo": "Industrial boiler",
+        "resumo": "Repair of the tube walls inside an industrial boiler, in a confined space.",
+        "texto": "Inside the boiler, the team cuts out worn sections and welds new tubes into the walls, with lighting and access set up for the job. Precision work in a tight, hot and hard-to-reach space.",
+        "trabalhos": [
+          "Cutting and replacing tubes",
+          "Welding tubes into the boiler walls",
+          "Confined-space work"
+        ]
+      }
+    },
+    "outras": [
+      {
+        "titulo": "Stainless steel equipment",
+        "texto": "Reinforcing the welding team of a stainless steel equipment factory."
+      },
+      {
+        "titulo": "Piping and supports",
+        "texto": "Piping, welding and support installation on an industrial site."
+      },
+      {
+        "titulo": "Bottling plant",
+        "texto": "Process piping on a bottling line."
+      }
+    ],
+    "servicos": {
+      "reforco": {
+        "nome": "Team reinforcement",
+        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your project, for as long as you need."
+      },
+      "execucao": {
+        "nome": "Contract work",
+        "texto": "Piping installation, welding and supports, with a WeldStaff team and foreman."
+      },
+      "recrutamento": {
+        "nome": "Recruitment",
+        "texto": "We select and test certified professionals for your company's vacancies."
+      },
+      "equipamentos": {
+        "nome": "Equipment and consumables",
+        "texto": "Welding machines, protective gear and consumables for your workshop or site."
+      }
+    },
+    "perfis": {
+      "soldadores": {
+        "nome": "Welders",
+        "texto": "TIG, MIG/MAG and stick, on stainless and carbon steel."
+      },
+      "tubistas": {
+        "nome": "Pipefitters",
+        "texto": "Industrial piping installation from isometric drawings."
+      },
+      "serralheiros": {
+        "nome": "Steel fabricators",
+        "texto": "Structures, supports and boilermaking."
+      },
+      "encarregados": {
+        "nome": "Foremen",
+        "texto": "The team organised on site, from the first day to the last."
+      },
+      "ajudantes": {
+        "nome": "Helpers",
+        "texto": "Support for installation and general work."
+      }
+    },
+    "garantias": [
+      {
+        "titulo": "Certified welders",
+        "texto": "Valid EN ISO 9606-1 certificates, checked before every job."
+      },
+      {
+        "titulo": "Paperwork in order",
+        "texto": "A1, Limosa and the rest of the paperwork for working abroad."
+      },
+      {
+        "titulo": "Safety",
+        "texto": "Safety training and personal protective equipment on every job."
+      }
+    ],
+    "vagas": {
+      "soldador-tig-inox": {
+        "nome": "TIG welder (stainless steel)",
+        "texto": "TIG welding on stainless steel. EN ISO 9606-1 certification is a plus.",
+        "etiquetas": [
+          "Stainless",
+          "Certification"
+        ]
+      },
+      "soldadores": {
+        "nome": "Welder",
+        "texto": "Stable, long-term project. Must be authorised to work in the EU.",
+        "etiquetas": [
+          "Long term",
+          "Abroad"
+        ]
+      },
+      "tubistas": {
+        "nome": "Pipefitter",
+        "texto": "Industrial piping installation on ongoing projects.",
+        "etiquetas": [
+          "Piping",
+          "Long term"
+        ]
+      },
+      "encarregado-tubagem": {
+        "nome": "Piping foreman",
+        "texto": "Team leadership, reading isometrics and meeting deadlines.",
+        "etiquetas": [
+          "Piping",
+          "Leadership"
+        ]
+      },
+      "ajudantes": {
+        "nome": "Helper",
+        "texto": "Support for installation and general work. Accommodation included.",
+        "etiquetas": [
+          "Short term",
+          "Accommodation"
+        ]
+      },
+      "administrativo": {
+        "nome": "Administrative assistant",
+        "texto": "Administrative support and document management, at the office.",
+        "etiquetas": [
+          "Office"
+        ]
+      }
+    }
+  },
+  "alts": {
+    "hospital-01": "WeldStaff technician, seen from behind, installing pipework next to the air handling units",
+    "hospital-02": "WeldStaff technician in a black shirt working on the plant-room pipework",
+    "hospital-03": "WeldStaff technician kneeling by the pipework and pressure gauges",
+    "hospital-04": "Welding pipework next to an air handling unit",
+    "hospital-05": "Welder at the top of a stepladder welding the pipework of an air handling unit",
+    "hospital-06": "Installed pipework with valves and pressure gauges in the plant room",
+    "hospital-07": "Finished pipework with valves and blue strainers next to the air handling units",
+    "hospital-08": "Pipework installed above the air handling units",
+    "hospital-09": "Pipes running along the plant-room ceiling",
+    "hospital-10": "Pipework with pressure gauges and valves beside an air handling unit",
+    "hospital-11": "Technician wearing ear defenders in front of the pipework being installed",
+    "hospital-13": "New and old pipes side by side in the plant room",
+    "hospital-14": "Vertical pipework with valves next to an air handling unit",
+    "tubagem-01": "TIG weld bead on a stainless steel pipe, with heat tint colours",
+    "tubagem-02": "TIG weld joining two stainless steel pipes",
+    "tubagem-03": "Flange welded to a carbon steel pipe",
+    "tubagem-04": "Welded carbon steel bend on a pipe stand",
+    "tubagem-05": "Welder in mask and gloves TIG welding",
+    "tubagem-06": "Seated welder TIG welding, with the mask light on",
+    "tubagem-07": "Inside a pipe, with the weld root visible",
+    "caldeira-01": "Inside an industrial boiler, with the tube walls lit up",
+    "caldeira-02": "Bottom of an industrial boiler with the bent tubes",
+    "caldeira-03": "Team working inside a boiler, among cables and tubes",
+    "caldeira-04": "Welder crouching to work on a boiler tube wall",
+    "caldeira-05": "Welder lying down to weld under a tube, in a tight space",
+    "caldeira-06": "Boiler tube wall with the welds marked",
+    "caldeira-07": "Close-up of welded tubes in a boiler wall",
+    "caldeira-08": "Row of new tubes welded into a boiler wall",
+    "caldeira-09": "Tube passing through a round opening in the boiler"
+  },
+  "videos": {
+    "hospital-v1": "The pipework installed by WeldStaff in the hospital plant room",
+    "hospital-v2": "The air handling units with the finished pipework",
+    "tubagem-v1": "Stainless steel end cap TIG welded, turning in front of the camera",
+    "tubagem-v2": "Multi-pass welding of a flange to a carbon steel pipe",
+    "tubagem-v3": "Welded and marked flange in the workshop",
+    "tubagem-v4": "Close-up of a multi-pass weld"
+  }
+}

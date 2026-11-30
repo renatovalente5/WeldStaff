@@ -1,0 +1,69 @@
+/* O que as três propostas partilham e não se vê: as letras da marca, o reinício, o foco, os vídeos, a barra das
+   propostas. As cores, as letras dos títulos e a arrumação de cada site estão em a.css, b.css e c.css. */
+@font-face { font-family: 'Fira Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSans-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 400; font-style: italic; font-display: swap; src: url('/assets/fontes/FiraSans-Italic.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 500; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSans-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSans-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSans-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans Condensed'; font-weight: 600; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSansCondensed-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans Condensed'; font-weight: 600; font-style: italic; font-display: swap; src: url('/assets/fontes/FiraSansCondensed-SemiBoldItalic.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans Condensed'; font-weight: 700; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSansCondensed-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans Condensed'; font-weight: 700; font-style: italic; font-display: swap; src: url('/assets/fontes/FiraSansCondensed-BoldItalic.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans Condensed'; font-weight: 800; font-style: normal; font-display: swap; src: url('/assets/fontes/FiraSansCondensed-ExtraBold.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans Condensed'; font-weight: 800; font-style: italic; font-display: swap; src: url('/assets/fontes/FiraSansCondensed-ExtraBoldItalic.woff2') format('woff2'); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 96px; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font-family: 'Fira Sans', Arial, sans-serif;
+  font-size: 1rem; line-height: 1.55; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body > main { flex: 1 0 auto; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, picture, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+picture > img { width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+input, select, textarea { font-size: 16px !important; }  /* no iPhone, abaixo de 16 px a página aproxima-se */
+:focus-visible { outline: 3px solid #B35C00; outline-offset: 3px; border-radius: 4px; }
+.icone { flex: none; }
+.so-leitor { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.saltar { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #282826; color: #fff; }
+.saltar:focus { top: 12px; }
+.chamada { font-size: .78em; opacity: .75; white-space: nowrap; }
+.legais { display: flex; flex-wrap: wrap; justify-content: flex-end; text-align: right; gap: 6px 18px; }
+.legais a { min-height: 24px; display: inline-flex; align-items: center; gap: 6px; }
+.legais a:hover, .legais a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+video { background: #1b1b19; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* As filas que deslizam de lado */
+.fila { position: relative; display: grid; grid-auto-flow: column; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.fila::-webkit-scrollbar { display: none; }
+.fila > * { scroll-snap-align: start; min-width: 0; }
+
+/* A galeria em grande */
+.lupa { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(12, 12, 11, .96); color: #fff; }
+.lupa::backdrop { background: rgba(12, 12, 11, .96); }
+.lupa[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.lupa__topo, .lupa__base { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.lupa__img { display: grid; place-items: center; min-height: 0; padding: 0 12px; }
+.lupa__img img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 6px; }
+.lupa button { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; }
+.lupa button:hover { background: rgba(255, 255, 255, .22); }
+.lupa__conta { font-variant-numeric: tabular-nums; opacity: .8; }
+.lupa__legenda { flex: 1; text-align: center; font-size: .92rem; opacity: .85; }
+
+/* A barra das propostas (só nesta pré-visualização) */
+.barra-propostas { position: fixed; left: 50%; bottom: 14px; z-index: 60; transform: translateX(-50%); display: flex; gap: 4px; padding: 5px;
+  border-radius: 999px; background: rgba(20, 20, 19, .92); box-shadow: 0 8px 28px rgba(0, 0, 0, .28); font: 500 13px/1 'Fira Sans', Arial, sans-serif;
+  transition: opacity .25s, visibility .25s; }
+.barra-propostas a { padding: 9px 13px; border-radius: 999px; color: #cfcfcf; white-space: nowrap; }
+.barra-propostas a b { color: #fff; margin-right: 3px; }
+.barra-propostas a[aria-current] { background: #F78A1D; color: #1b1b19; }
+.barra-propostas a[aria-current] b { color: #1b1b19; }
+.barra-propostas.no-fim { opacity: 0; visibility: hidden; pointer-events: none; }
+.aviso-previa { position: fixed; left: 50%; bottom: 70px; z-index: 61; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 12px 18px;
+  border-radius: 14px; background: #282826; color: #fff; font-size: .92rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); }

@@ -1,5 +1,10 @@
 # WeldStaff no GitHub Pages
 
+> **30 de novembro de 2026:** o site em Angular foi substituído pelo site estático em `site/` (ver o
+> [README](README.md)). O que está abaixo é a história da migração para o GitHub Pages e do site
+> antigo. As «Decisões de texto» referem-se aos textos antigos: a 6 continua a valer (sem
+> `JobPosting`) e a 9 ficou resolvida (o email interno leva sempre a vaga em português).
+
 A migração está **concluída**. O site é servido pelo GitHub Pages a partir do repositório
 [WeldStaff](https://github.com/renatovalente5/WeldStaff), em `https://weldstaff.pt`, com
 certificado emitido pelo GitHub. O `weldstaff.com` faz 301 para o `.pt` pela Cloudflare. O

@@ -1,0 +1,146 @@
+{
+ "privacidade": {
+  "titulo": "Política de Privacidade",
+  "descricao": "Política de privacidade e proteção de dados pessoais da WeldStaff.",
+  "seccoes": [
+   {
+    "titulo": "1. Responsável pelo Tratamento",
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>NIF: 519246160<br>Morada: Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>"
+   },
+   {
+    "titulo": "2. Dados Pessoais Recolhidos",
+    "intro": "No âmbito da utilização deste website, poderemos recolher os seguintes dados pessoais:",
+    "itens": [
+     "Nome",
+     "Endereço de email",
+     "Número de telefone",
+     "Conteúdo de mensagens enviadas via formulário",
+     "Curriculum Vitae e certificados (no caso de candidaturas)",
+     "Dados de navegação (endereço IP, tipo de navegador, páginas visitadas)"
+    ]
+   },
+   {
+    "titulo": "3. Finalidades do Tratamento",
+    "itens": [
+     "Responder a pedidos de contacto e orçamentos",
+     "Processar candidaturas de emprego",
+     "Melhorar o funcionamento e a segurança do website"
+    ]
+   },
+   {
+    "titulo": "4. Base Legal",
+    "texto": "O tratamento dos seus dados pessoais é baseado no seu consentimento explícito, dado através da aceitação desta política ao submeter os formulários do nosso site, em conformidade com o artigo 6.º, n.º 1, alínea a), do RGPD."
+   },
+   {
+    "titulo": "5. Conservação dos Dados",
+    "texto": "Os dados pessoais são conservados apenas durante o período necessário para a finalidade para a qual foram recolhidos. Os dados de contacto são mantidos por um período máximo de 24 meses. Os dados de candidaturas são mantidos por um período máximo de 12 meses após o processo de seleção."
+   },
+   {
+    "titulo": "6. Partilha de Dados",
+    "texto": "Os seus dados pessoais não são vendidos, partilhados ou cedidos a terceiros, exceto quando estritamente necessário para os serviços prestados (ex: alojamento do website, serviço de email) ou quando exigido por lei."
+   },
+   {
+    "titulo": "7. Direitos do Titular",
+    "intro": "Nos termos do RGPD, tem direito a:",
+    "contacto": "Para exercer estes direitos, contacte-nos através de <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>.",
+    "itens": [
+     "Aceder aos seus dados pessoais",
+     "Solicitar a retificação de dados incorretos",
+     "Solicitar o apagamento dos seus dados («direito ao esquecimento»)",
+     "Solicitar a limitação do tratamento",
+     "Portabilidade dos dados",
+     "Opor-se ao tratamento"
+    ]
+   },
+   {
+    "titulo": "8. Segurança",
+    "texto": "Implementamos medidas técnicas e organizativas adequadas para proteger os seus dados pessoais contra acesso não autorizado, perda ou destruição, incluindo encriptação SSL/TLS e armazenamento seguro."
+   },
+   {
+    "titulo": "9. Autoridade de Controlo",
+    "texto": "Se considerar que o tratamento dos seus dados viola o RGPD, tem o direito de apresentar uma reclamação junto da <a href='https://www.cnpd.pt/' target='_blank' rel='noopener noreferrer'>Comissão Nacional de Proteção de Dados (CNPD)</a>."
+   },
+   {
+    "titulo": "10. Alterações a Esta Política",
+    "texto": "Reservamo-nos o direito de atualizar esta política de privacidade a qualquer momento. A data da última atualização será sempre indicada no topo desta página."
+   }
+  ],
+  "atualizado": "Última atualização: abril de 2026"
+ },
+ "termos": {
+  "titulo": "Termos e Condições",
+  "descricao": "Termos e condições de utilização do website WeldStaff.",
+  "seccoes": [
+   {
+    "titulo": "1. Aceitação dos Termos",
+    "texto": "Ao aceder e utilizar este website, aceita cumprir e ficar vinculado a estes Termos e Condições de Utilização. Se não concordar com algum destes termos, não deverá utilizar este site."
+   },
+   {
+    "titulo": "2. Identificação do Responsável",
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>NIF: 519246160<br>Sede: Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a><br>Forma Jurídica: Sociedade por Quotas<br>Capital Social: 100,00 €"
+   },
+   {
+    "titulo": "3. Descrição dos Serviços",
+    "texto": "Este website destina-se a apresentar os serviços da WeldStaff na área de soldadura, metalomecânica e recrutamento industrial, bem como a facilitar o contacto com potenciais clientes e candidatos."
+   },
+   {
+    "titulo": "4. Propriedade Intelectual",
+    "texto": "Todos os conteúdos presentes neste website, incluindo textos, imagens, logotipos, design e código, são propriedade da Weldstaff - Industrial Services, Lda ou dos seus respetivos titulares e estão protegidos por direitos de autor. A reprodução, distribuição ou utilização não autorizada de qualquer conteúdo é estritamente proibida."
+   },
+   {
+    "titulo": "5. Utilização do Website",
+    "texto": "O utilizador compromete-se a utilizar este website de forma lícita e adequada, não praticando atos que possam danificar, desativar ou sobrecarregar o site, nem utilizá-lo para fins ilegais ou não autorizados."
+   },
+   {
+    "titulo": "6. Limitação de Responsabilidade",
+    "texto": "A WeldStaff não se responsabiliza por eventuais erros, omissões ou desatualizações nos conteúdos do website, nem por danos diretos ou indiretos resultantes da utilização ou impossibilidade de utilização do site. As informações apresentadas são de carácter geral e não substituem aconselhamento profissional."
+   },
+   {
+    "titulo": "7. Links Externos",
+    "texto": "Este website pode conter links para sites de terceiros. A WeldStaff não se responsabiliza pelo conteúdo, políticas de privacidade ou práticas desses sites externos."
+   },
+   {
+    "titulo": "8. Lei Aplicável e Foro",
+    "texto": "Estes Termos e Condições regem-se pela legislação portuguesa. Para a resolução de quaisquer litígios, é competente o foro da comarca de Santa Maria da Feira, com renúncia expressa a qualquer outro."
+   },
+   {
+    "titulo": "9. Alterações aos Termos",
+    "texto": "Reservamo-nos o direito de modificar estes Termos e Condições a qualquer momento, sendo as alterações eficazes a partir da sua publicação nesta página."
+   }
+  ],
+  "atualizado": "Última atualização: abril de 2026"
+ },
+ "cookies": {
+  "titulo": "Política de Cookies",
+  "descricao": "Saiba como utilizamos cookies no website da WeldStaff.",
+  "seccoes": [
+   {
+    "titulo": "1. O que são cookies?",
+    "texto": "Os cookies são pequenos ficheiros de texto que um site guarda no seu dispositivo. Servem, por exemplo, para lembrar escolhas ou medir visitas."
+   },
+   {
+    "titulo": "2. Os cookies deste site",
+    "texto": "Este site não usa cookies de estatística, de publicidade nem de preferências, e não guarda nada no seu dispositivo enquanto o visita. A língua escolhe-se na própria morada da página (por exemplo, <code>/en</code> para inglês)."
+   },
+   {
+    "titulo": "3. Proteção dos formulários",
+    "texto": "Os formulários de contacto e de candidatura usam o Cloudflare Turnstile para travar o spam. Nas páginas com um formulário, o Turnstile pode guardar no seu dispositivo dados técnicos estritamente necessários para essa verificação. Saiba mais na <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener noreferrer\">política de privacidade da Cloudflare</a>."
+   },
+   {
+    "titulo": "4. Como gerir cookies",
+    "texto": "Pode apagar ou bloquear cookies nas definições do seu navegador. Se bloquear os do Turnstile, os formulários podem não funcionar; nesse caso, escreva-nos para <a href=\"mailto:geral@weldstaff.pt\">geral@weldstaff.pt</a>."
+   },
+   {
+    "titulo": "5. Alterações",
+    "texto": "Se este site passar a usar outros cookies, esta política é atualizada antes disso."
+   }
+  ]
+ },
+ "rodape": {
+  "privacidade": "Política de Privacidade",
+  "cookies": "Política de Cookies",
+  "termos": "Termos e Condições",
+  "livro": "Livro de Reclamações",
+  "chamada": "(Chamada para a rede móvel nacional)"
+ }
+}

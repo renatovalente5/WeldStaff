@@ -1,0 +1,146 @@
+{
+ "privacidade": {
+  "titulo": "Privacy Policy",
+  "descricao": "WeldStaff's privacy policy and how we protect your personal data.",
+  "seccoes": [
+   {
+    "titulo": "1. Data Controller",
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>Tax ID (NIF): 519246160<br>Address: Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>"
+   },
+   {
+    "titulo": "2. Personal Data Collected",
+    "intro": "When using this website, we may collect the following personal data:",
+    "itens": [
+     "Name",
+     "Email address",
+     "Phone number",
+     "Content of messages sent via the contact form",
+     "CV and certificates (for job applications)",
+     "Browsing data (IP address, browser type, pages visited)"
+    ]
+   },
+   {
+    "titulo": "3. Purposes of Processing",
+    "itens": [
+     "Responding to contact and quote requests",
+     "Processing job applications",
+     "Improving website functionality and security"
+    ]
+   },
+   {
+    "titulo": "4. Legal Basis",
+    "texto": "The processing of your personal data is based on your explicit consent, given by accepting this policy when submitting forms on our site, in accordance with Article 6(1)(a) of the GDPR."
+   },
+   {
+    "titulo": "5. Data Retention",
+    "texto": "Personal data is retained only for as long as necessary for the purpose for which it was collected. Contact data is kept for a maximum of 24 months. Application data is kept for a maximum of 12 months after the selection process."
+   },
+   {
+    "titulo": "6. Data Sharing",
+    "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g., website hosting, email service) or when required by law."
+   },
+   {
+    "titulo": "7. Data Subject Rights",
+    "intro": "Under the GDPR, you have the right to:",
+    "contacto": "To exercise these rights, contact us at <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>.",
+    "itens": [
+     "Access your personal data",
+     "Request rectification of inaccurate data",
+     "Request erasure of your data (\"right to be forgotten\")",
+     "Request restriction of processing",
+     "Data portability",
+     "Object to processing"
+    ]
+   },
+   {
+    "titulo": "8. Security",
+    "texto": "We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, loss, or destruction, including SSL/TLS encryption and secure storage."
+   },
+   {
+    "titulo": "9. Supervisory Authority",
+    "texto": "If you consider that the processing of your data violates the GDPR, you have the right to lodge a complaint with the <a href='https://www.cnpd.pt/' target='_blank' rel='noopener noreferrer'>Portuguese Data Protection Authority (CNPD)</a>."
+   },
+   {
+    "titulo": "10. Changes to This Policy",
+    "texto": "We reserve the right to update this privacy policy at any time. The date of the last update will always be indicated at the top of this page."
+   }
+  ],
+  "atualizado": "Last updated: April 2026"
+ },
+ "termos": {
+  "titulo": "Terms & Conditions",
+  "descricao": "Terms and conditions of use for the WeldStaff website.",
+  "seccoes": [
+   {
+    "titulo": "1. Acceptance of Terms",
+    "texto": "By accessing and using this website, you agree to comply with and be bound by these Terms and Conditions of Use. If you do not agree with any of these terms, you should not use this site."
+   },
+   {
+    "titulo": "2. Company Identification",
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>Tax ID (NIF): 519246160<br>Headquarters: Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a><br>Legal Form: Private Limited Company (Sociedade por Quotas)<br>Share Capital: €100.00"
+   },
+   {
+    "titulo": "3. Description of Services",
+    "texto": "This website is intended to present WeldStaff's services in welding, metalworking, and industrial recruitment, as well as to facilitate contact with potential clients and candidates."
+   },
+   {
+    "titulo": "4. Intellectual Property",
+    "texto": "All content on this website, including text, images, logos, design, and code, is the property of Weldstaff - Industrial Services, Lda or of the respective rights holders, and is protected by copyright. Unauthorized reproduction, distribution, or use of any content is strictly prohibited."
+   },
+   {
+    "titulo": "5. Website Usage",
+    "texto": "You agree to use this website lawfully and appropriately, and not to engage in any conduct that may damage, disable, or overload the site, or to use it for illegal or unauthorized purposes."
+   },
+   {
+    "titulo": "6. Limitation of Liability",
+    "texto": "WeldStaff is not responsible for any errors, omissions, or outdated content on the website, nor for any direct or indirect damages resulting from the use of, or inability to use, the site. The information presented is general in nature and is not a substitute for professional advice."
+   },
+   {
+    "titulo": "7. External Links",
+    "texto": "This website may contain links to third-party sites. WeldStaff is not responsible for the content, privacy policies, or practices of these external sites."
+   },
+   {
+    "titulo": "8. Applicable Law and Jurisdiction",
+    "texto": "These Terms and Conditions are governed by Portuguese law. For the resolution of any disputes, the courts of Santa Maria da Feira shall have exclusive jurisdiction."
+   },
+   {
+    "titulo": "9. Changes to Terms",
+    "texto": "We reserve the right to modify these Terms and Conditions at any time; changes take effect upon publication on this page."
+   }
+  ],
+  "atualizado": "Last updated: April 2026"
+ },
+ "cookies": {
+  "titulo": "Cookie Policy",
+  "descricao": "Learn how we use cookies on the WeldStaff website.",
+  "seccoes": [
+   {
+    "titulo": "1. What are cookies?",
+    "texto": "Cookies are small text files that a website stores on your device, for example to remember choices or measure visits."
+   },
+   {
+    "titulo": "2. Cookies on this website",
+    "texto": "This website does not use analytics, advertising or preference cookies, and stores nothing on your device while you browse it. The language is chosen in the page address itself (for example, <code>/en</code> for English)."
+   },
+   {
+    "titulo": "3. Form protection",
+    "texto": "The contact and application forms use Cloudflare Turnstile to stop spam. On pages with a form, Turnstile may store technical data on your device that is strictly necessary for this check. Learn more in <a href=\"https://www.cloudflare.com/privacypolicy/\" target=\"_blank\" rel=\"noopener noreferrer\">Cloudflare's privacy policy</a>."
+   },
+   {
+    "titulo": "4. Managing cookies",
+    "texto": "You can delete or block cookies in your browser settings. If you block Turnstile's, the forms may not work; in that case, write to us at <a href=\"mailto:geral@weldstaff.pt\">geral@weldstaff.pt</a>."
+   },
+   {
+    "titulo": "5. Changes",
+    "texto": "If this website starts using other cookies, this policy will be updated beforehand."
+   }
+  ]
+ },
+ "rodape": {
+  "privacidade": "Privacy Policy",
+  "cookies": "Cookie Policy",
+  "termos": "Terms & Conditions",
+  "livro": "Complaints Book",
+  "chamada": "(Call charged at the national mobile rate)"
+ }
+}

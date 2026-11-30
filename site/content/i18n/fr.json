@@ -1,0 +1,404 @@
+{
+  "lingua": {
+    "html": "fr",
+    "hreflang": "fr",
+    "og": "fr_FR",
+    "prefixo": "/fr",
+    "nome": "Français",
+    "curto": "FR"
+  },
+  "comum": {
+    "saltar": "Aller au contenu",
+    "menu": "Menu",
+    "fecharMenu": "Fermer le menu",
+    "inicioAria": "WeldStaff Industrial Services, accueil",
+    "lingua": "Langue",
+    "estasEm": "Vous êtes ici",
+    "nav": {
+      "obras": "Réalisations",
+      "servicos": "Services",
+      "carreiras": "Carrières",
+      "contactos": "Contact"
+    },
+    "pedirEquipa": "Demander une équipe",
+    "verObras": "Voir les réalisations",
+    "chamada": "(Appel vers le réseau mobile national)",
+    "frase": "Soudage, tuyauterie et équipes industrielles, au Portugal et en Europe.",
+    "fotosGrande": "Photos en grand",
+    "fechar": "Fermer",
+    "anterior": "Photo précédente",
+    "seguinte": "Photo suivante",
+    "rodape": {
+      "empresa": "Entreprise",
+      "fale": "Nous contacter",
+      "pedir": "Demander une équipe ou un devis",
+      "candidatura": "Envoyer une candidature"
+    },
+    "legais": {
+      "privacidade": "Confidentialité",
+      "cookies": "Cookies",
+      "termos": "Conditions",
+      "livro": "Livre de Réclamations"
+    }
+  },
+  "inicio": {
+    "titulo": "WeldStaff · Soudeurs, tuyauteurs et chantiers de tuyauterie industrielle",
+    "descricao": "Soudeurs, tuyauteurs et chaudronniers pour votre chantier, et travaux de soudage et de tuyauterie industriels au Portugal et en Europe.",
+    "sobre": "Soudage et tuyauterie industriels",
+    "h1": [
+      "Nous soudons ce dont votre chantier a ",
+      "besoin",
+      "."
+    ],
+    "frase": "Des équipes de soudeurs, tuyauteurs et chaudronniers, et des travaux de soudage et de tuyauterie, au Portugal et partout en Europe.",
+    "videoAria": "Vidéo de soudage",
+    "obrasSobre": "Réalisations",
+    "obrasTitulo": "Réalisations récentes",
+    "todasObras": "Toutes les réalisations",
+    "oqueSobre": "Ce que nous faisons",
+    "oqueTitulo": "Du premier tube à la dernière soudure",
+    "oqueFrase": "Nous renforçons votre chantier avec des professionnels certifiés, ou réalisons les travaux avec une équipe et un chef d'équipe WeldStaff.",
+    "verServicos": "Voir les services",
+    "carSobre": "Carrières",
+    "carTitulo": "Soudeur, tuyauteur ou chaudronnier ?",
+    "carFrase": "Nous avons {n} postes ouverts sur des chantiers au Portugal et à l'étranger. Postulez en deux minutes avec votre CV et vos certificats.",
+    "verVagas": "Voir les {n} postes"
+  },
+  "obras": {
+    "titulo": "Réalisations · WeldStaff",
+    "descricao": "Réalisations de soudage et de tuyauterie WeldStaff : hôpitaux, usines et chaudières au Portugal et en Belgique.",
+    "sobre": "Réalisations",
+    "h1": "Nos réalisations",
+    "frase": "Hôpitaux, usines et chaudières, au Portugal et en Belgique, avec les photos de ceux qui y étaient.",
+    "pais": "Pays",
+    "setor": "Secteur",
+    "todosPaises": "Tous les pays",
+    "todosSetores": "Tous les secteurs",
+    "conta1": "1 réalisation",
+    "contaN": "{n} réalisations",
+    "tambem": "Nous avons aussi réalisé"
+  },
+  "obra": {
+    "local": "Lieu",
+    "setor": "Secteur",
+    "ano": "Année",
+    "estado": "Statut",
+    "oque": "Ce que nous avons fait",
+    "fotografias": "Photos",
+    "seguinte": "Réalisation suivante"
+  },
+  "servicos": {
+    "titulo": "Services · WeldStaff",
+    "descricao": "Renfort d'équipes, travaux de soudage et de tuyauterie, recrutement de soudeurs et équipements.",
+    "sobre": "Services",
+    "h1": "Du premier tube à la dernière soudure",
+    "frase": "Des professionnels certifiés pour votre chantier, ou les travaux réalisés par nous.",
+    "todas": "Sur chaque chantier",
+    "todasTitulo": "Documents en règle avant le premier jour",
+    "quemSobre": "Qui sommes-nous",
+    "quemTitulo": "Une équipe de Santa Maria da Feira, sur des chantiers dans toute l'Europe",
+    "quemTexto": "Jorge Maia et l'équipe WeldStaff réunissent plus de 20 ans de soudage et de tuyauterie industriels. Nous choisissons chaque professionnel comme pour notre propre chantier.",
+    "falar": "Nous contacter"
+  },
+  "carreiras": {
+    "titulo": "Carrières · WeldStaff",
+    "descricao": "Offres pour soudeurs, tuyauteurs et chaudronniers sur des chantiers au Portugal et à l'étranger. Postulez avec votre CV et vos certificats.",
+    "sobre": "Carrières",
+    "h1": "Travaillez avec nous",
+    "frase": "Des chantiers au Portugal et à l'étranger pour ceux qui aiment le travail bien fait.",
+    "abertas": "{n} postes ouverts",
+    "escolha": "Choisissez votre poste",
+    "candSobre": "Candidature",
+    "candTitulo": "Envoyez votre CV et vos certificats",
+    "candFrase": "Choisissez un poste ou envoyez une candidature spontanée. Nous répondons aux profils qui correspondent à un chantier.",
+    "req": [
+      "Certificats de soudage (EN ISO 9606-1)",
+      "Documents pour travailler dans l'UE",
+      "Expérience de chantier"
+    ]
+  },
+  "contactos": {
+    "titulo": "Contact · WeldStaff",
+    "descricao": "Demandez une équipe de soudeurs et tuyauteurs ou un devis pour votre chantier. Téléphone, e-mail et adresse de WeldStaff.",
+    "sobre": "Contact",
+    "h1": "Demander une équipe",
+    "frase": "Dites-nous de qui vous avez besoin, où et quand. Nous répondons avec l'équipe et les délais.",
+    "faleSobre": "Écrivez-nous",
+    "diretos": "Contacts directs",
+    "procura": "Vous cherchez du travail ?",
+    "veja": "Voir les postes"
+  },
+  "form": {
+    "deQuem": "De qui avez-vous besoin ?",
+    "local": "Où se trouve le chantier ?",
+    "localEx": "Ville et pays",
+    "inicio": "Quand commence-t-il ?",
+    "inicioEx": "Ex. : mars 2027",
+    "pormenores": "Plus de détails",
+    "pormenoresEx": "Combien de personnes, procédés de soudage, matériaux, durée…",
+    "opcional": "(facultatif)",
+    "empresa": "Entreprise",
+    "seuNome": "Votre nom",
+    "nome": "Nom",
+    "email": "E-mail",
+    "telefone": "Téléphone",
+    "consentPedido": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que mes données soient utilisées pour répondre à cette demande.",
+    "enviarPedido": "Envoyer la demande",
+    "vaga": "Poste",
+    "espontanea": "Candidature spontanée",
+    "ficheiros": "CV et certificats",
+    "ficheirosAjuda": "Jusqu'à 3 fichiers (PDF, Word ou photo), 5 Mo chacun.",
+    "consentCand": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que ma candidature soit conservée pendant 12 mois.",
+    "enviarCand": "Envoyer la candidature",
+    "aVerificar": "Vérification que vous n'êtes pas un robot…",
+    "aEnviar": "Envoi en cours…",
+    "okPedido": "Merci ! Nous avons bien reçu votre demande et nous répondrons avec l'équipe et les délais.",
+    "okCand": "Merci ! Nous avons bien reçu votre candidature.",
+    "erro": "L'envoi a échoué. Réessayez ou écrivez à geral@weldstaff.pt.",
+    "erroBot": "La vérification anti-spam n'a pas répondu. Réessayez.",
+    "erroMuitos": "Envoyez 3 fichiers au maximum.",
+    "erroGrande": "« {f} » dépasse 5 Mo.",
+    "erroTipo": "« {f} » n'est pas accepté. Envoyez un PDF, un fichier Word ou une photo.",
+    "naoPreencher": "Ne pas remplir"
+  },
+  "naoExiste": {
+    "titulo": "Page introuvable",
+    "texto": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "voltar": "Retour à l'accueil"
+  },
+  "legal": {
+    "atualizado": "Dernière mise à jour : {mes}",
+    "meses": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "mesAno": "{mes} {ano}"
+  },
+  "dados": {
+    "paises": {
+      "Portugal": "Portugal",
+      "Bélgica": "Belgique"
+    },
+    "setores": {
+      "Saúde": "Santé",
+      "Indústria": "Industrie",
+      "Energia": "Énergie",
+      "Indústria alimentar": "Agroalimentaire"
+    },
+    "estados": {
+      "Em curso": "En cours"
+    },
+    "materiais": {
+      "Aço carbono": "Acier carbone",
+      "Inox": "Inox",
+      "Aço": "Acier"
+    },
+    "locais": {
+      "Leiria": "Leiria",
+      "Arouca": "Arouca",
+      "Bélgica": "Belgique",
+      "Portugal": "Portugal",
+      "Centro": "Centre du Portugal"
+    },
+    "obras": {
+      "hospital-santo-andre": {
+        "titulo": "Hospital de Santo André",
+        "resumo": "Tuyauteries CVC dans les locaux techniques de l'hôpital, montées et soudées au pied des centrales de traitement d'air.",
+        "texto": "Une équipe WeldStaff monte et soude les tuyauteries qui raccordent les centrales de traitement d'air de l'hôpital, dans les locaux techniques sous le bâtiment. Travail en hauteur, entre gaines et tuyauteries existantes, avec l'hôpital en activité au-dessus.",
+        "trabalhos": [
+          "Montage et soudage de tuyauteries en acier",
+          "Raccordements aux centrales de traitement d'air",
+          "Vannes, filtres, manomètres et thermomètres",
+          "Supports et traversées de plafond"
+        ]
+      },
+      "tubagem-inox-belgica": {
+        "titulo": "Tuyauterie inox et acier carbone",
+        "resumo": "Tubes, coudes, brides et fonds soudés en inox et en acier carbone pour une installation industrielle.",
+        "texto": "Des soudeurs et tuyauteurs WeldStaff travaillent avec une entreprise de tuyauterie industrielle en Belgique. Les joints inox sont soudés au TIG ; ceux en acier carbone, avec brides, en plusieurs passes. Le client contrôle les soudures visuellement et par radiographie.",
+        "trabalhos": [
+          "Soudage TIG de l'inox",
+          "Brides et coudes en acier carbone",
+          "Soudures en plusieurs passes",
+          "Contrôle visuel et radiographique du client"
+        ]
+      },
+      "caldeira-industrial-belgica": {
+        "titulo": "Chaudière industrielle",
+        "resumo": "Réparation des parois de tubes à l'intérieur d'une chaudière industrielle, en espace confiné.",
+        "texto": "À l'intérieur de la chaudière, l'équipe découpe les tronçons usés et soude des tubes neufs dans les parois, avec éclairage et accès installés pour l'occasion. Un travail de précision dans un espace étroit, chaud et difficile d'accès.",
+        "trabalhos": [
+          "Découpe et remplacement de tubes",
+          "Soudage de tubes dans les parois de la chaudière",
+          "Travail en espace confiné"
+        ]
+      }
+    },
+    "outras": [
+      {
+        "titulo": "Équipements en inox",
+        "texto": "Renfort de l'équipe de soudage d'une usine d'équipements en inox."
+      },
+      {
+        "titulo": "Tuyauterie et supports",
+        "texto": "Tuyauterie, soudage et montage de supports sur un chantier industriel."
+      },
+      {
+        "titulo": "Unité d'embouteillage",
+        "texto": "Tuyauterie de process sur une ligne d'embouteillage."
+      }
+    ],
+    "servicos": {
+      "reforco": {
+        "nome": "Renfort d'équipes",
+        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer votre chantier, aussi longtemps que nécessaire."
+      },
+      "execucao": {
+        "nome": "Exécution de travaux",
+        "texto": "Montage de tuyauteries, soudage et supports, avec une équipe et un chef d'équipe WeldStaff."
+      },
+      "recrutamento": {
+        "nome": "Recrutement",
+        "texto": "Nous sélectionnons et testons des professionnels certifiés pour les postes de votre entreprise."
+      },
+      "equipamentos": {
+        "nome": "Équipements et consommables",
+        "texto": "Postes à souder, protections et consommables pour votre atelier ou chantier."
+      }
+    },
+    "perfis": {
+      "soldadores": {
+        "nome": "Soudeurs",
+        "texto": "TIG, MIG/MAG et électrode enrobée, sur inox et acier carbone."
+      },
+      "tubistas": {
+        "nome": "Tuyauteurs",
+        "texto": "Montage de tuyauteries industrielles à partir d'isométriques."
+      },
+      "serralheiros": {
+        "nome": "Chaudronniers",
+        "texto": "Structures, supports et chaudronnerie."
+      },
+      "encarregados": {
+        "nome": "Chefs d'équipe",
+        "texto": "L'équipe organisée sur le chantier, du premier au dernier jour."
+      },
+      "ajudantes": {
+        "nome": "Aides-monteurs",
+        "texto": "Appui au montage et aux travaux généraux."
+      }
+    },
+    "garantias": [
+      {
+        "titulo": "Soudeurs certifiés",
+        "texto": "Certificats EN ISO 9606-1 valides, vérifiés avant chaque chantier."
+      },
+      {
+        "titulo": "Documents en règle",
+        "texto": "A1, Limosa et tous les documents pour travailler à l'étranger."
+      },
+      {
+        "titulo": "Sécurité",
+        "texto": "Formation à la sécurité et équipements de protection individuelle sur chaque chantier."
+      }
+    ],
+    "vagas": {
+      "soldador-tig-inox": {
+        "nome": "Soudeur TIG inox (H/F)",
+        "texto": "Soudage TIG sur inox. Certification EN ISO 9606-1 appréciée.",
+        "etiquetas": [
+          "Inox",
+          "Certification"
+        ]
+      },
+      "soldadores": {
+        "nome": "Soudeur (H/F)",
+        "texto": "Projet stable et de longue durée. Autorisation de travail dans l'UE.",
+        "etiquetas": [
+          "Longue durée",
+          "Étranger"
+        ]
+      },
+      "tubistas": {
+        "nome": "Tuyauteur (H/F)",
+        "texto": "Montage de tuyauteries industrielles sur des projets suivis.",
+        "etiquetas": [
+          "Tuyauterie",
+          "Longue durée"
+        ]
+      },
+      "encarregado-tubagem": {
+        "nome": "Chef d'équipe tuyauterie (H/F)",
+        "texto": "Encadrement d'équipe, lecture d'isométriques et respect des délais.",
+        "etiquetas": [
+          "Tuyauterie",
+          "Encadrement"
+        ]
+      },
+      "ajudantes": {
+        "nome": "Aide-monteur (H/F)",
+        "texto": "Appui au montage et travaux généraux. Logement inclus.",
+        "etiquetas": [
+          "Courte durée",
+          "Logement"
+        ]
+      },
+      "administrativo": {
+        "nome": "Assistant administratif (H/F)",
+        "texto": "Soutien administratif et gestion documentaire, au bureau.",
+        "etiquetas": [
+          "Bureau"
+        ]
+      }
+    }
+  },
+  "alts": {
+    "hospital-01": "Technicien WeldStaff, de dos, montant une tuyauterie au pied des centrales de traitement d'air",
+    "hospital-02": "Technicien WeldStaff en tee-shirt noir travaillant sur la tuyauterie du local technique",
+    "hospital-03": "Technicien WeldStaff à genoux près de la tuyauterie et des manomètres",
+    "hospital-04": "Soudage d'une tuyauterie près d'une centrale de traitement d'air",
+    "hospital-05": "Soudeur en haut d'un escabeau soudant la tuyauterie d'une centrale de traitement d'air",
+    "hospital-06": "Tuyauterie montée avec vannes et manomètres dans le local technique",
+    "hospital-07": "Tuyauterie terminée avec vannes et filtres bleus près des centrales de traitement d'air",
+    "hospital-08": "Tuyauteries montées au-dessus des centrales de traitement d'air",
+    "hospital-09": "Tuyauteries le long du plafond du local technique",
+    "hospital-10": "Tuyauterie avec manomètres et vannes à côté d'une centrale de traitement d'air",
+    "hospital-11": "Technicien avec casque antibruit devant la tuyauterie en cours de montage",
+    "hospital-13": "Tuyauteries neuves et anciennes côte à côte dans le local technique",
+    "hospital-14": "Tuyauterie verticale avec vannes près d'une centrale de traitement d'air",
+    "tubagem-01": "Cordon de soudure TIG sur un tube inox, avec les couleurs de chauffe",
+    "tubagem-02": "Soudure TIG reliant deux tubes inox",
+    "tubagem-03": "Bride soudée à un tube en acier carbone",
+    "tubagem-04": "Coude en acier carbone soudé, sur un chevalet",
+    "tubagem-05": "Soudeur masqué et ganté soudant au TIG",
+    "tubagem-06": "Soudeur assis soudant au TIG, la lampe du masque allumée",
+    "tubagem-07": "Intérieur d'un tube, avec la racine de la soudure visible",
+    "caldeira-01": "Intérieur d'une chaudière industrielle, aux parois de tubes éclairées",
+    "caldeira-02": "Fond d'une chaudière industrielle avec les tubes cintrés",
+    "caldeira-03": "Équipe travaillant à l'intérieur d'une chaudière, entre câbles et tubes",
+    "caldeira-04": "Soudeur accroupi travaillant sur la paroi de tubes d'une chaudière",
+    "caldeira-05": "Soudeur allongé soudant sous un tube, dans un espace exigu",
+    "caldeira-06": "Paroi de tubes d'une chaudière avec les soudures marquées",
+    "caldeira-07": "Détail de tubes soudés dans la paroi d'une chaudière",
+    "caldeira-08": "Rangée de tubes neufs soudés dans la paroi d'une chaudière",
+    "caldeira-09": "Tube passant par une ouverture ronde dans la chaudière"
+  },
+  "videos": {
+    "hospital-v1": "La tuyauterie montée par WeldStaff dans le local technique de l'hôpital",
+    "hospital-v2": "Les centrales de traitement d'air avec les tuyauteries terminées",
+    "tubagem-v1": "Fond inox soudé au TIG, tournant devant la caméra",
+    "tubagem-v2": "Soudage d'une bride sur un tube en acier carbone, en plusieurs passes",
+    "tubagem-v3": "Bride soudée et marquée, à l'atelier",
+    "tubagem-v4": "Détail d'une soudure en plusieurs passes"
+  }
+}

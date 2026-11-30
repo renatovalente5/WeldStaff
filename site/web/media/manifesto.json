@@ -1,0 +1,403 @@
+{
+ "fotos": {
+  "caldeira-01": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "c229d80038",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-02": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "b1613534dd",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-03": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "f68e1bac28",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-04": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "75d9f412ce",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-05": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "c77cfa8c09",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-06": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "32bb021ae3",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-07": {
+   "w": 2048,
+   "h": 1536,
+   "resumo": "8fb7ac25af",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-08": {
+   "w": 2048,
+   "h": 1536,
+   "resumo": "bac55c1be4",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "caldeira-09": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "bb76e79c03",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-01": {
+   "w": 1250,
+   "h": 2000,
+   "resumo": "9a9204836e",
+   "larguras": [
+    480,
+    960,
+    1250
+   ],
+   "jpg": 960
+  },
+  "hospital-02": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "05dbbe5210",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-03": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "a51f5b2e3f",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-04": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "fd5da63608",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-05": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "26536a6b63",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-06": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "44d0053593",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-07": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "89df087ff6",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-08": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "d6f31beedc",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-09": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "b7c152b2c2",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-10": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "a8ecf07602",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-11": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "963af938c1",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-13": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "2f3c996bda",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "hospital-14": {
+   "w": 1500,
+   "h": 2000,
+   "resumo": "968a3ca2d4",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "tubagem-01": {
+   "w": 1080,
+   "h": 1920,
+   "resumo": "6b9d8326ef",
+   "larguras": [
+    480,
+    960,
+    1080
+   ],
+   "jpg": 960
+  },
+  "tubagem-02": {
+   "w": 1080,
+   "h": 1920,
+   "resumo": "96d38f8f28",
+   "larguras": [
+    480,
+    960,
+    1080
+   ],
+   "jpg": 960
+  },
+  "tubagem-03": {
+   "w": 1128,
+   "h": 2000,
+   "resumo": "ff5d2e07a6",
+   "larguras": [
+    480,
+    960,
+    1128
+   ],
+   "jpg": 960
+  },
+  "tubagem-04": {
+   "w": 1080,
+   "h": 1920,
+   "resumo": "d3b83c110a",
+   "larguras": [
+    480,
+    960,
+    1080
+   ],
+   "jpg": 960
+  },
+  "tubagem-05": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "ab2485dfb4",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "tubagem-06": {
+   "w": 1536,
+   "h": 2048,
+   "resumo": "d0ac9a2060",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  },
+  "tubagem-07": {
+   "w": 1920,
+   "h": 1080,
+   "resumo": "b8341de4e9",
+   "larguras": [
+    480,
+    960,
+    1440
+   ],
+   "jpg": 960
+  }
+ },
+ "videos": {
+  "hospital-v1": {
+   "mp4": "hospital-v1-3e23aa8ff7.mp4",
+   "poster": "hospital-v1-3e23aa8ff7-poster",
+   "w": 478,
+   "h": 850,
+   "bytes": 997479
+  },
+  "hospital-v2": {
+   "mp4": "hospital-v2-5feede7907.mp4",
+   "poster": "hospital-v2-5feede7907-poster",
+   "w": 478,
+   "h": 850,
+   "bytes": 1636592
+  },
+  "tubagem-v1": {
+   "mp4": "tubagem-v1-a7a4e97ef2.mp4",
+   "poster": "tubagem-v1-a7a4e97ef2-poster",
+   "w": 480,
+   "h": 864,
+   "bytes": 436016
+  },
+  "tubagem-v2": {
+   "mp4": "tubagem-v2-9410fca74a.mp4",
+   "poster": "tubagem-v2-9410fca74a-poster",
+   "w": 480,
+   "h": 864,
+   "bytes": 660394
+  },
+  "tubagem-v3": {
+   "mp4": "tubagem-v3-62a400b89c.mp4",
+   "poster": "tubagem-v3-62a400b89c-poster",
+   "w": 480,
+   "h": 864,
+   "bytes": 595730
+  },
+  "tubagem-v4": {
+   "mp4": "tubagem-v4-6a274fac9b.mp4",
+   "poster": "tubagem-v4-6a274fac9b-poster",
+   "w": 480,
+   "h": 864,
+   "bytes": 234238
+  }
+ },
+ "capas": {
+  "capa-computador": {
+   "mp4": "capa-computador-72160a538b.mp4",
+   "poster": "capa-computador-72160a538b-poster",
+   "w": 1920,
+   "h": 1080,
+   "bytes": 2871624,
+   "total": 7.44,
+   "inicios": [
+    0.0
+   ],
+   "legendas": [
+    ""
+   ]
+  },
+  "capa-retrato": {
+   "mp4": "capa-retrato-983a5a3bd4.mp4",
+   "poster": "capa-retrato-983a5a3bd4-poster",
+   "w": 480,
+   "h": 854,
+   "bytes": 1966247,
+   "total": 17.6,
+   "inicios": [
+    0.0,
+    4.2,
+    8.4,
+    12.6
+   ],
+   "legendas": [
+    "Centrais técnicas do Hospital de Santo André · Leiria",
+    "Soldadura TIG em inox · Bélgica",
+    "Tubagens do Hospital de Santo André · Leiria",
+    "Flange em aço carbono · Bélgica"
+   ]
+  }
+ }
+}
