@@ -47,9 +47,24 @@
   "inicio": {
     "titulo": "WeldStaff · Soldadores, tubistas e obras de tubagem industrial",
     "descricao": "Soldadores, tubistas e serralheiros para a sua obra, e trabalhos de soldadura e tubagem industrial em Portugal e na Europa.",
-    "sobre": "Mais de 20 anos de experiência",
+    "sobre": "Serviços industriais",
     "h1": "Soldadura. Tubagem. Equipas.",
-    "frase": "Para a sua obra, em Portugal e na Europa.",
+    "frase": "Soldadores, tubistas e serralheiros certificados para a sua obra, ou o trabalho feito pela nossa equipa.",
+    "quemTitulo": "De Santa Maria da Feira para obras em Portugal e na Europa",
+    "factos": [
+      {
+        "valor": "+20",
+        "texto": "anos de soldadura e tubagem industrial"
+      },
+      {
+        "valor": "ISO 9606",
+        "texto": "soldadores certificados, conferidos antes de cada obra"
+      },
+      {
+        "valor": "A1",
+        "texto": "e Limosa tratados antes da obra"
+      }
+    ],
     "introTexto": "Reforçamos a sua obra com soldadores, tubistas e serralheiros, ou fazemos o trabalho com equipa e encarregado da WeldStaff.",
     "carCurta": "{n} vagas abertas, em Portugal e no estrangeiro.",
     "videoAria": "Vídeo de soldadura em obra",

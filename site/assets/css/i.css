@@ -174,6 +174,15 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 .i .vagas-linhas li + li { border-top: 1px solid var(--linha); }
 .i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--condensada); font-weight: 600; font-size: var(--t-ligacao); color: var(--texto); }
 
+/* Quem somos (início): os factos como os números da Kiewit («Powerful Resources. Proven Results.»: o valor a 77 px e o
+   rótulo a 24 px, ao centro). Em fundo branco e letra escura: o laranja sobre o branco não se lê (2,3:1). */
+.i .factos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(36px, 4.5vw, 60px); text-align: center; }
+.i .factos li { display: grid; justify-items: center; align-content: start; gap: 12px; }
+.i .factos__valor { font-family: var(--titulos); font-weight: 700; font-size: clamp(3rem, 1.9rem + 3.2vw, 4.8125rem); line-height: 1; color: var(--texto); white-space: nowrap; }
+.i .factos__texto { max-width: 15em; font-family: var(--titulos); font-weight: 400; font-size: clamp(1.25rem, 1.05rem + .5vw, 1.5rem); line-height: 1.25; color: var(--texto-2); }
+/* Obras e vagas são duas faixas brancas seguidas: sem o espaço de cima a dobrar */
+.i #obras + #vagas { padding-top: 0; }
+
 /* Filtros das obras */
 .i .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: clamp(40px, 5vw, 64px); }
 .i .filtros__grupo { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -330,6 +339,7 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
   .i .cabeca-seccao { flex-direction: column; align-items: flex-start; }
   .i .dados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .i .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .i .factos { gap: 28px; }
   .i .garantias { grid-template-columns: none; }
   .i .outras li { grid-template-columns: none; gap: 4px; }
   .i .vaga { grid-template-columns: minmax(0, 1fr) auto; }
@@ -342,6 +352,11 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
   .i .rodape__nav { grid-row: auto; }
   .i .rodape__contactos { text-align: left; padding-top: 0; }
 }
+/* Computador com a janela baixa (portátil de 1366×768: ~650 px de altura útil): o texto da capa do vídeo começa a meio da
+   altura, onde o desvanecido ainda é claro (3,7:1 num fotograma claro). O mesmo desvanecido, a começar um pouco acima. */
+@media (min-width: 761px) and (max-height: 800px) { .i .capa--video .capa__veu { top: -25%; } }
+/* Os três factos lado a lado só a partir de 1100 px: abaixo disso «ISO 9606» não cabe num terço (medido a 901–1000 px) */
+@media (max-width: 1099px) { .i .factos { grid-template-columns: none; } }
 @media (max-width: 374px) {
   .i .topo__marca .logo, .i .menu__topo .logo { height: 32px; }
   /* No ecrã mais pequeno (320 px) o texto da capa começa a um quarto da altura: o desvanecido começa ainda mais acima

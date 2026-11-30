@@ -47,9 +47,24 @@
   "inicio": {
     "titulo": "WeldStaff · Welders, pipefitters and industrial piping projects",
     "descricao": "Welders, pipefitters and steel fabricators for your project, and industrial welding and piping work in Portugal and across Europe.",
-    "sobre": "Over 20 years of experience",
+    "sobre": "Industrial services",
     "h1": "Welding. Piping. Teams.",
-    "frase": "For your project, in Portugal and across Europe.",
+    "frase": "Certified welders, pipefitters and steel fabricators for your project, or the work done by our own team.",
+    "quemTitulo": "From Santa Maria da Feira to projects in Portugal and across Europe",
+    "factos": [
+      {
+        "valor": "+20",
+        "texto": "years of industrial welding and piping"
+      },
+      {
+        "valor": "ISO 9606",
+        "texto": "certified welders, checked before every job"
+      },
+      {
+        "valor": "A1",
+        "texto": "and Limosa sorted before the job starts"
+      }
+    ],
     "introTexto": "We reinforce your project with welders, pipefitters and steel fabricators, or carry out the work with a WeldStaff team and foreman.",
     "carCurta": "{n} open positions, in Portugal and abroad.",
     "videoAria": "Welding video",

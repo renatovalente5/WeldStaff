@@ -235,9 +235,13 @@ function inicio(D) {
   <div class="capa__texto dentro">${sobre(T.sobre)}<h1>${esc(T.h1)}</h1><p class="capa__frase">${esc(T.frase)}</p>
     <p class="capa__ligacoes">${ligacao(`${rota(D.l, '/contactos')}#pedir`, C.pedirUma)}${ligacao(rota(D.l, '/careers'), C.procuro)}</p></div>
 </section>`;
-  // (A secção «Do primeiro tubo à última soldadura» saiu a 30 nov, a pedido do Renato. Sem ela, para as faixas
-  // alternarem: capa escura → obras em branco → serviços em escuro → vagas em branco → rodapé preto.)
-  const servicos = `<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>
+  // A ordem (30 nov, «vê como é que grandes empresas desta área o fazem»): o que fazemos na capa, quem somos com os
+  // factos (como os números da Kiewit e da Bilfinger), os serviços, o trabalho feito e as vagas. Faixas: capa → branco →
+  // escuro → branco → branco (sem o espaço a dobrar) → rodapé preto. Só factos confirmados pelo Jorge.
+  const quem = `<section class="seccao" id="quem"><div class="dentro">${traco}<h2>${esc(T.quemTitulo)}</h2>
+  <ul class="factos">${juntar(T.factos, (f) => `<li><b class="factos__valor">${esc(f.valor)}</b> <span class="factos__texto">${esc(f.texto)}</span></li>`)}</ul>
+</div></section>`;
+  const servicos =`<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>
   <div class="separadores" role="tablist" aria-label="${esc(T.oqueSobre)}">${juntar(D.servicos, (s, i) => `<button type="button" role="tab" id="sep-${s.id}" aria-controls="pai-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.nome)}</button>`)}</div>
   ${juntar(D.servicos, (s, i) => { const f = FOTOS_SEPARADORES[s.id] || s.foto; return `<div class="painel" role="tabpanel" id="pai-${s.id}" aria-labelledby="sep-${s.id}"${i ? ' hidden' : ''}>${foto(f, { sizes: '(min-width: 760px) 46vw, 100vw', classe: 'painel__foto', alt: D.alt(f) })}
     <div class="painel__texto"><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p>${ligacao(`${rota(D.l, '/servicos')}#${s.id}`, T.verServicos)}</div></div>`; })}
@@ -256,7 +260,7 @@ function inicio(D) {
     preloads: ['href="/assets/fontes/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin',
       `as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
       `as="image" href="/media/${R.poster}.webp" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"`],
-    corpo: capa + obras + servicos + vagas, lupa: true,
+    corpo: capa + quem + servicos + obras + vagas, lupa: true,
   });
 }
 

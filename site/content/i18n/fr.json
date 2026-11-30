@@ -47,9 +47,24 @@
   "inicio": {
     "titulo": "WeldStaff · Soudeurs, tuyauteurs et chantiers de tuyauterie industrielle",
     "descricao": "Soudeurs, tuyauteurs et chaudronniers pour votre chantier, et travaux de soudage et de tuyauterie industriels au Portugal et en Europe.",
-    "sobre": "Plus de 20 ans d'expérience",
+    "sobre": "Services industriels",
     "h1": "Soudage. Tuyauterie. Équipes.",
-    "frase": "Pour votre chantier, au Portugal et en Europe.",
+    "frase": "Des soudeurs, tuyauteurs et chaudronniers certifiés pour votre chantier, ou les travaux réalisés par notre équipe.",
+    "quemTitulo": "De Santa Maria da Feira vers des chantiers au Portugal et en Europe",
+    "factos": [
+      {
+        "valor": "+20",
+        "texto": "ans de soudage et de tuyauterie industrielle"
+      },
+      {
+        "valor": "ISO 9606",
+        "texto": "soudeurs certifiés, vérifiés avant chaque chantier"
+      },
+      {
+        "valor": "A1",
+        "texto": "et Limosa réglés avant le chantier"
+      }
+    ],
     "introTexto": "Nous renforçons votre chantier avec des soudeurs, tuyauteurs et chaudronniers, ou réalisons le travail avec une équipe et un chef d'équipe WeldStaff.",
     "carCurta": "{n} postes ouverts, au Portugal et à l'étranger.",
     "videoAria": "Vidéo de soudage",
