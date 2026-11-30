@@ -1,4 +1,5 @@
-// O site a sério da WeldStaff (a proposta D «Faísca», aprovada a 30 nov 2026), nas quatro línguas, em _producao/.
+// O site a sério da WeldStaff (a proposta I «Estaleiro», aprovada a 30 nov 2026; antes era a D «Faísca»), nas quatro
+// línguas, em _producao/.
 //   python3 site/scripts/media.py      (só quando mudam fotografias ou vídeos: refaz site/web/media)
 //   node site/src/producao.mjs [--dev]      (--dev: formulários para a API falsa local e a chave de teste do Turnstile)
 //
@@ -53,17 +54,23 @@ const LEGAIS = { privacidade: '/privacidade', cookies: '/cookies', termos: '/ter
 
 // ── A versão de cada ficheiro (o GitHub Pages guarda 10 minutos em cache: o «?v=» muda com o conteúdo) ──
 const resumo = (...fs) => { const h = createHash('sha256'); for (const f of fs) h.update(readFileSync(RAIZ + f)); return h.digest('hex').slice(0, 10); };
-const V = { css: resumo('assets/css/base.css', 'assets/css/d.css'), js: resumo('assets/js/site.js'), form: resumo('assets/js/formularios.js') };
+const V = { css: resumo('assets/css/base.css', 'assets/css/i.css'), js: resumo('assets/js/site.js'), form: resumo('assets/js/formularios.js') };
 
 // ── Pedaços ──
-const sobretitulo = (t) => `<p class="sobretitulo">${esc(t)}</p>`;
+const traco = '<span class="traco" aria-hidden="true"></span>';
+const sobre = (t, classe = '') => `<p class="sobre${classe}">${esc(t)}</p>`;
+const seta = (t = 20) => icone('seta', t, 'icone seta');
+const ligacao = (href, texto) => `<a class="ligacao" href="${href}">${esc(texto)} ${seta()}</a>`;
 const etiqueta = (t) => `<span class="etiqueta">${esc(t)}</span>`;
-const seta = (t = 18) => icone('seta', t);
 // Um local que já diz o país («Central Portugal», «Centre du Portugal») não leva «, Portugal» atrás
 const lugar = (o) => (o.local === o.pais || o.local.includes(o.pais) ? o.local : `${o.local}, ${o.pais}`);
 const REGIOES = new Set(['Região Centro']);   // locais que são regiões e não localidades (no JSON-LD: addressRegion)
 const telefone = (D) => `<a href="tel:${SITE.contactos.telefoneLink}">${esc(SITE.contactos.telefone)}</a> <span class="chamada">${esc(D.legal.rodape.chamada)}</span>`;
-const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="${r.nome}">${icone(r.nome.toLowerCase(), 20)}</a></li>`)}</ul>`;
+const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href="${r.url}" target="_blank" rel="noopener noreferrer" aria-label="${r.nome}">${icone(r.nome.toLowerCase(), 18)}</a></li>`)}</ul>`;
+const MENU = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
+// No início, os separadores dos serviços levam fotografias que não se repetem na página (as da página dos serviços
+// são a da capa da obra do hospital e a da faixa das vagas)
+const FOTOS_SEPARADORES = { reforco: 'tubagem-05', execucao: 'hospital-13', recrutamento: 'caldeira-05', equipamentos: 'tubagem-04' };
 
 function trocaLingua(D, caminho, classe) {
   const atual = D.ui.lingua;
@@ -73,41 +80,36 @@ function trocaLingua(D, caminho, classe) {
   })}</ul></details>`;
 }
 
+// O cabeçalho: o logótipo de letras brancas (sem bloco por trás), o menu em maiúsculas e a língua. Transparente por
+// cima da capa; escuro ao descer e nas páginas sem capa.
 function topo(D, atual, caminho) {
   const c = D.ui.comum;
-  const menu = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
-  const nav = juntar(menu, ([k, u]) => `<a href="${rota(D.l, u)}"${k === atual ? ' aria-current="page"' : ''}>${esc(c.nav[k])}</a>`);
+  const nav = juntar(MENU, ([k, u]) => `<a href="${rota(D.l, u)}"${k === atual ? ' aria-current="page"' : ''}>${esc(c.nav[k])}</a>`);
   return `<a class="saltar" href="#conteudo">${esc(c.saltar)}</a>
-<header class="topo"><div class="topo__dentro">
-  <a class="topo__marca" href="${rota(D.l)}" aria-label="${esc(c.inicioAria)}">${logo({ altura: 40, versao: 'negativo', classe: 'logo logo--negativo' })}${logo({ altura: 40, classe: 'logo logo--cor' })}</a>
+<header class="topo"><div class="topo__dentro dentro">
+  <a class="topo__marca" href="${rota(D.l)}" aria-label="${esc(c.inicioAria)}">${logo({ altura: 40, versao: 'negativo' })}</a>
   <nav class="topo__nav" aria-label="${esc(c.menu)}">${nav}</nav>
-  <div class="topo__acoes">
-    ${trocaLingua(D, caminho, 'linguas')}
-    <a class="botao botao--laranja botao--pequeno" href="${rota(D.l, '/contactos')}#pedir">${esc(c.pedirEquipa)}</a>
-    <button class="topo__menu" type="button" data-menu-abrir aria-controls="menu" aria-expanded="false">${icone('menu', 26)}<span class="so-leitor">${esc(c.menu)}</span></button>
-  </div>
+  ${trocaLingua(D, caminho, 'linguas')}
+  <button class="topo__menu" type="button" data-menu-abrir aria-controls="menu" aria-expanded="false">${icone('menu', 28)}<span class="so-leitor">${esc(c.menu)}</span></button>
 </div></header>
 <dialog id="menu" class="menu" aria-label="${esc(c.menu)}">
-  <div class="menu__topo">${logo({ altura: 34, versao: 'negativo' })}<button type="button" data-menu-fechar aria-label="${esc(c.fecharMenu)}">${icone('fechar', 26)}</button></div>
-  <nav class="menu__nav" aria-label="${esc(c.menu)}">${nav}</nav>
-  <div class="menu__base"><a class="botao botao--laranja" href="${rota(D.l, '/contactos')}#pedir">${esc(c.pedirEquipa)}</a>
-  <p class="menu__linguas">${juntar(LINGUAS, (l) => { const u = L[l].ui.lingua; return l === D.l ? `<b>${u.curto}</b>` : `<a href="${rota(l, caminho)}" hreflang="${u.hreflang}" lang="${u.html}" aria-label="${u.nome}">${u.curto}</a>`; })}</p></div>
+  <div class="menu__topo dentro">${logo({ altura: 36, versao: 'negativo' })}<button type="button" data-menu-fechar aria-label="${esc(c.fecharMenu)}">${icone('fechar', 28)}</button></div>
+  <nav class="menu__nav dentro" aria-label="${esc(c.menu)}">${nav}</nav>
+  <p class="menu__linguas dentro">${juntar(LINGUAS, (l) => { const u = L[l].ui.lingua; return l === D.l ? `<b>${u.curto}</b>` : `<a href="${rota(l, caminho)}" hreflang="${u.hreflang}" lang="${u.html}" aria-label="${u.nome}">${u.curto}</a>`; })}</p>
 </dialog>`;
 }
 
+// O rodapé: preto, com o menu numa linha e os contactos; a barra laranja com o «©» à esquerda e as legais à direita
 function rodape(D) {
-  const c = D.ui.comum, r = c.rodape;
-  const menu = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
-  return `<footer class="rodape"><div class="rodape__dentro">
-  <div class="rodape__marca">${logo({ altura: 40, versao: 'negativo' })}<p>${esc(c.frase)}</p>${redes()}</div>
-  <nav class="rodape__col" aria-label="${esc(r.empresa)}"><h2>${esc(r.empresa)}</h2><ul>${juntar(menu, ([k, u]) => `<li><a href="${rota(D.l, u)}">${esc(c.nav[k])}</a></li>`)}</ul></nav>
-  <div class="rodape__col"><h2>${esc(r.fale)}</h2><ul>
-    <li><a href="${rota(D.l, '/contactos')}#pedir">${esc(r.pedir)}</a></li>
-    <li><a href="${rota(D.l, '/careers')}#candidatura">${esc(r.candidatura)}</a></li>
-    <li><a href="mailto:${SITE.contactos.email}">${SITE.contactos.email}</a></li>
-    <li>${esc(SITE.contactos.localidade)}</li></ul></div>
-  <div class="rodape__base"><span class="rodape__copy">© ${HOJE.getFullYear()} WeldStaff</span><span class="legais">${juntar(Object.entries(LEGAIS), ([k, u]) => `<a href="${rota(D.l, u)}">${esc(c.legais[k])}</a>`)}<a class="livro" href="${LIVRO}" target="_blank" rel="noopener noreferrer">${icone('livro', 16)}${esc(c.legais.livro)}</a></span></div>
-</div></footer>`;
+  const c = D.ui.comum;
+  return `<footer class="rodape">
+  <div class="rodape__preto"><div class="dentro rodape__grelha">
+    <div class="rodape__marca">${logo({ altura: 40, versao: 'negativo' })}<p>${esc(c.frase)}</p>${redes()}</div>
+    <nav class="rodape__nav" aria-label="${esc(c.rodape.empresa)}">${juntar(MENU, ([k, u]) => `<a href="${rota(D.l, u)}">${esc(c.nav[k])}</a>`)}</nav>
+    <ul class="rodape__contactos"><li>${telefone(D)}</li><li><a href="mailto:${SITE.contactos.email}">${SITE.contactos.email}</a></li><li>${esc(SITE.contactos.localidade)}</li></ul>
+  </div></div>
+  <div class="rodape__barra"><div class="dentro rodape__base"><span class="rodape__copy">© ${HOJE.getFullYear()} WeldStaff</span><span class="legais">${juntar(Object.entries(LEGAIS), ([k, u]) => `<a href="${rota(D.l, u)}">${esc(c.legais[k])}</a>`)}<a href="${LIVRO}" target="_blank" rel="noopener noreferrer">${esc(c.legais.livro)}</a></span></div></div>
+</footer>`;
 }
 
 const lupa = (D) => `<dialog id="lupa" class="lupa" aria-label="${esc(D.ui.comum.fotosGrande)}">
@@ -152,14 +154,14 @@ ${juntar(LINGUAS.filter((l) => l !== D.l), (l) => `<meta property="og:locale:alt
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(imagemAlt || 'WeldStaff Industrial Services')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b1b19">
+<meta name="theme-color" content="#111110">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fontes/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fontes/FiraSansCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/FiraSansCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 ${juntar(preloads, (p) => `<link rel="preload" ${p}>\n`)}<link rel="stylesheet" href="/assets/css/base.css?v=${V.css}">
-<link rel="stylesheet" href="/assets/css/d.css?v=${V.css}">
+<link rel="stylesheet" href="/assets/css/i.css?v=${V.css}">
 <script type="module" src="/assets/js/site.js?v=${V.js}"></script>
 ${formularios ? `<script type="module" src="/assets/js/formularios.js?v=${V.form}"></script>\n` : ''}${textosForm}
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
@@ -167,7 +169,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context':
 }
 
 const pagina = (D, o) => `${cabeca(D, o)}
-<body class="d${o.semCapa ? ' sem-capa' : ''}">
+<body class="i${o.semCapa ? ' sem-capa' : ''}">
 ${topo(D, o.atual, o.caminho)}
 <main id="conteudo">${o.corpo}</main>
 ${rodape(D)}
@@ -175,17 +177,21 @@ ${o.lupa ? lupa(D) : ''}
 </body>
 </html>`;
 
-// Capa das páginas interiores: uma fotografia a toda a largura, o título em baixo à esquerda
-const capaFoto = (D, nome, sobre, titulo, frase, { foco, extra = '' } = {}) => `<section class="capa capa--foto">
+// Capa das páginas interiores: uma fotografia a toda a largura, o sobretítulo sublinhado, o título e uma frase
+const capaFoto = (D, nome, sobreT, titulo, frase, { foco, extra = '' } = {}) => `<section class="capa capa--foto">
   ${foto(nome, { sizes: '100vw', prioridade: true, lazy: false, classe: 'capa__fundo', foco, alt: D.alt(nome) })}
   <div class="capa__veu" aria-hidden="true"></div>
-  <div class="capa__texto">${extra}${sobretitulo(sobre)}<h1 class="titulo-grande">${titulo}</h1>${frase ? `<p class="capa__frase">${esc(frase)}</p>` : ''}</div>
+  <div class="capa__texto dentro">${extra}${sobre(sobreT)}<h1>${titulo}</h1>${frase ? `<p class="capa__frase">${esc(frase)}</p>` : ''}</div>
 </section>`;
 
-const cartaoObra = (D, o, { grande = false, sizes = '(min-width: 900px) 30vw, 82vw', filtros = false } = {}) =>
-  `<a class="cartao-obra${grande ? ' cartao-obra--grande' : ''}" href="${rota(D.l, `/obras/${o.slug}`)}"${filtros ? ` data-obra data-pais="${esc(o.chavePais)}" data-setor="${esc(o.chaveSetor)}"` : ''}>
-    ${foto(o.capa, { sizes, alt: D.alt(o.capa) })}
-    <span class="cartao-obra__texto"><span class="cartao-obra__pais">${esc(lugar(o))}${grande ? ` · ${esc(o.setor)}` : ''}</span><span class="cartao-obra__titulo">${esc(o.titulo)}</span>${grande ? `<span class="cartao-obra__resumo">${esc(o.resumo)}</span>` : ''}</span><span class="cartao-obra__seta">${icone('seta', 20)}</span></a>`;
+// Uma obra numa linha do ziguezague: a fotografia de um lado, o sítio, o nome, uma frase e «Ver a obra →» do outro
+function obraLinha(D, o, i, { filtros = false, setor = false } = {}) {
+  const href = rota(D.l, `/obras/${o.slug}`);
+  return `<article class="zz${i % 2 ? ' zz--esquerda' : ''}"${filtros ? ` data-obra data-pais="${esc(o.chavePais)}" data-setor="${esc(o.chaveSetor)}"` : ''}>
+    <a class="zz__foto" href="${href}" tabindex="-1" aria-hidden="true">${foto(o.capa, { sizes: '(min-width: 760px) 48vw, 100vw', alt: D.alt(o.capa) })}</a>
+    <div class="zz__texto">${sobre(`${lugar(o)}${setor ? ` · ${o.setor}` : ''} · ${o.ano}`, ' sobre--cinza')}<h3>${esc(o.titulo)}</h3><p>${esc(o.resumo)}</p>${ligacao(href, D.ui.comum.verObra)}</div>
+  </article>`;
+}
 
 // ── Formulários (seguem para o Worker que já existe: POST /contact em JSON e /apply em multipart, com o Turnstile) ──
 const campo = (id, rotulo, extra = '', tipo = 'text', ajuda = '') =>
@@ -231,45 +237,37 @@ function formCandidatura(D) {
 
 // ── As páginas ──
 function inicio(D) {
-  const T = D.ui.inicio, C = D.ui.comum;
+  const T = D.ui.inicio, C = D.ui.comum, n = D.vagas.length;
   const P = MANIFESTO.capas['capa-computador'], R = MANIFESTO.capas['capa-retrato'];
-  const n = D.vagas.length;
   const capa = `<section class="capa capa--video">
   <video class="capa__fundo" muted loop playsinline preload="none" width="${P.w}" height="${P.h}" poster="/media/${P.poster}.webp"
     data-capa data-paisagem="/media/${P.mp4}" data-retrato="/media/${R.mp4}" aria-label="${esc(T.videoAria)}"></video>
   <script>(function(v){if(matchMedia('(max-aspect-ratio: 4/5)').matches)v.poster='/media/${R.poster}.webp'})(document.currentScript.previousElementSibling)</script>
   <div class="capa__veu" aria-hidden="true"></div>
-  <div class="capa__texto">
-    ${sobretitulo(T.sobre)}
-    <h1 class="titulo-grande">${esc(T.h1[0])}<span class="soldada">${esc(T.h1[1])}</span>${esc(T.h1[2])}</h1>
-    <p class="capa__frase">${esc(T.frase)}</p>
-    <div class="botoes"><a class="botao botao--laranja" href="${rota(D.l, '/contactos')}#pedir">${esc(C.pedirEquipa)}</a><a class="botao botao--branco" href="${rota(D.l, '/obras')}">${esc(C.verObras)}</a></div>
-  </div>
+  <div class="capa__texto dentro">${sobre(T.sobre)}<h1>${esc(T.h1)}</h1><p class="capa__frase">${esc(T.frase)}</p>
+    <p class="capa__ligacoes">${ligacao(`${rota(D.l, '/contactos')}#pedir`, C.pedirUma)}${ligacao(rota(D.l, '/careers'), C.procuro)}</p></div>
 </section>`;
-  const obras = `<section class="seccao seccao--branca"><div class="dentro">
-    <div class="seccao__cabeca"><div>${sobretitulo(T.obrasSobre)}<h2 class="titulo-seccao">${esc(T.obrasTitulo)}</h2></div><a class="ligacao" href="${rota(D.l, '/obras')}">${esc(T.todasObras)} ${seta()}</a></div>
-    <div class="obras-fila">${juntar(D.obras, (o) => cartaoObra(D, o))}</div>
-  </div></section>`;
-  const servicos = `<section class="seccao seccao--escura">
-  <div class="faixa">${foto('hospital-07', { sizes: '100vw', classe: 'faixa__foto', foco: '50% 40%', alt: D.alt('hospital-07') })}
-    <div class="faixa__texto dentro">${sobretitulo(T.oqueSobre)}<h2 class="titulo-seccao">${esc(T.oqueTitulo)}</h2><p>${esc(T.oqueFrase)}</p></div></div>
-  <div class="dentro dividida">
-    ${foto('caldeira-04', { sizes: '(min-width: 900px) 46vw, 92vw', classe: 'dividida__foto', foco: '40% 50%', alt: D.alt('caldeira-04') })}
-    <div class="dividida__texto"><ul class="servicos">${juntar(D.servicos, (s) => `<li><b>${esc(s.nome)}.</b> ${esc(s.texto)}</li>`)}</ul>
-      <a class="ligacao ligacao--clara" href="${rota(D.l, '/servicos')}">${esc(T.verServicos)} ${seta()}</a></div>
-  </div></section>`;
-  const carreiras = `<section class="seccao seccao--branca"><div class="encostada">
-    <div class="encostada__texto">${sobretitulo(T.carSobre)}<h2 class="titulo-seccao">${esc(T.carTitulo)}</h2><p>${esc(trocar(T.carFrase, { n }))}</p>
-      <ul class="vagas-curtas">${juntar(D.vagas.slice(0, 3), (v) => `<li><a href="${rota(D.l, '/careers')}#candidatura">${esc(v.nome)}${icone('seta', 18)}</a></li>`)}</ul>
-      <a class="botao botao--escuro" href="${rota(D.l, '/careers')}">${esc(trocar(T.verVagas, { n }))}</a></div>
-    ${foto('tubagem-05', { sizes: '(min-width: 900px) 50vw, 100vw', classe: 'encostada__foto', foco: '50% 35%', alt: D.alt('tubagem-05') })}
-  </div></section>`;
+  const intro = `<section class="intro"><div class="intro__texto">${traco}<h2>${esc(T.oqueTitulo)}</h2><p>${esc(T.introTexto)}</p></div>
+  ${foto('hospital-03', { sizes: '(min-width: 760px) 50vw, 100vw', classe: 'intro__foto', foco: '55% 55%', alt: D.alt('hospital-03') })}</section>`;
+  const servicos = `<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>
+  <div class="separadores" role="tablist" aria-label="${esc(T.oqueSobre)}">${juntar(D.servicos, (s, i) => `<button type="button" role="tab" id="sep-${s.id}" aria-controls="pai-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.nome)}</button>`)}</div>
+  ${juntar(D.servicos, (s, i) => { const f = FOTOS_SEPARADORES[s.id] || s.foto; return `<div class="painel" role="tabpanel" id="pai-${s.id}" aria-labelledby="sep-${s.id}"${i ? ' hidden' : ''}>${foto(f, { sizes: '(min-width: 760px) 46vw, 100vw', classe: 'painel__foto', alt: D.alt(f) })}
+    <div class="painel__texto"><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p>${ligacao(`${rota(D.l, '/servicos')}#${s.id}`, T.verServicos)}</div></div>`; })}
+</div></section>`;
+  const obras = `<section class="seccao" id="obras"><div class="dentro">
+  <div class="cabeca-seccao"><div>${traco}<h2>${esc(T.obrasSobre)}</h2></div>${ligacao(rota(D.l, '/obras'), T.todasObras)}</div>
+  ${juntar(D.obras, (o, i) => obraLinha(D, o, i))}
+</div></section>`;
+  const vagas = `<section class="faixa-vagas">${foto('caldeira-06', { sizes: '100vw', classe: 'faixa-vagas__foto', foco: '50% 50%', alt: D.alt('caldeira-06') })}<div class="faixa-vagas__veu" aria-hidden="true"></div>
+  <div class="dentro duas"><div>${traco}<h2>${esc(D.ui.carreiras.h1)}</h2><p>${esc(trocar(T.carCurta, { n }))}</p></div>
+  <ul class="vagas-linhas">${juntar(D.vagas, (v) => `<li><a href="${rota(D.l, '/careers')}?vaga=${v.id}#candidatura">${esc(v.nome)}${seta()}</a></li>`)}<li><a href="${rota(D.l, '/careers')}#candidatura">${esc(D.ui.form.espontanea)}${seta()}</a></li></ul></div>
+</section>`;
   return pagina(D, {
     caminho: '/', atual: 'inicio', titulo: T.titulo, descricao: T.descricao,
     ld: [ORGANIZACAO, { '@type': 'WebSite', name: 'WeldStaff', url: `${DOMINIO}/`, inLanguage: D.ui.lingua.html, publisher: { '@id': ORGANIZACAO['@id'] } }],
     preloads: [`as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
       `as="image" href="/media/${R.poster}.webp" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"`],
-    corpo: capa + obras + servicos + carreiras,
+    corpo: capa + intro + servicos + obras + vagas,
   });
 }
 
@@ -280,40 +278,43 @@ function obras(D) {
   const grupo = (g, rotulo, todos, lista, nome) => `<div class="filtros__grupo" role="group" aria-label="${esc(rotulo)}"><button type="button" data-grupo="${g}" data-valor="" aria-pressed="true">${esc(todos)}</button>${juntar(lista, (x) => `<button type="button" data-grupo="${g}" data-valor="${esc(x)}" aria-pressed="false">${esc(nome(x))}</button>`)}</div>`;
   const conta = (n) => (n === 1 ? T.conta1 : trocar(T.contaN, { n }));
   const corpo = `${capaFoto(D, 'caldeira-01', T.sobre, esc(T.h1), T.frase, { foco: '50% 62%' })}
-<section class="seccao seccao--branca seccao--colada"><div class="dentro">
-  <div class="filtros" data-filtros="grelha">${grupo('pais', T.pais, T.todosPaises, paises, D.nomePais)}${grupo('setor', T.setor, T.todosSetores, setores, D.nomeSetor)}<p class="filtros__conta" data-contagem="grelha" data-um="${esc(T.conta1)}" data-varios="${esc(T.contaN)}" aria-live="polite">${esc(conta(D.obras.length))}</p></div>
-  <div class="grelha-obras" id="grelha">${juntar(D.obras, (o) => cartaoObra(D, o, { grande: true, sizes: '(min-width: 900px) 30vw, 92vw', filtros: true }))}</div>
-  <div class="outras">${sobretitulo(T.tambem)}<ul>${juntar(D.outras, (o) => `<li><b>${esc(o.titulo)}</b><span>${esc(o.texto)}</span><span class="outras__lugar">${esc(lugar(o))} · ${o.ano}</span></li>`)}</ul></div>
+<section class="seccao"><div class="dentro">
+  <div class="filtros" data-filtros="lista">${grupo('pais', T.pais, T.todosPaises, paises, D.nomePais)}${grupo('setor', T.setor, T.todosSetores, setores, D.nomeSetor)}<p class="filtros__conta" data-contagem="lista" data-um="${esc(T.conta1)}" data-varios="${esc(T.contaN)}" aria-live="polite">${esc(conta(D.obras.length))}</p></div>
+  <div id="lista">${juntar(D.obras, (o, i) => obraLinha(D, o, i, { filtros: true, setor: true }))}</div>
+</div></section>
+<section class="seccao seccao--escura"><div class="dentro">${traco}<h2>${esc(T.tambem)}</h2>
+  <ul class="outras">${juntar(D.outras, (o) => `<li><b>${esc(o.titulo)}</b><span>${esc(o.texto)}</span><span class="outras__lugar">${esc(lugar(o))} · ${o.ano}</span></li>`)}</ul>
 </div></section>`;
   return pagina(D, { caminho: '/obras', atual: 'obras', titulo: T.titulo, descricao: T.descricao, corpo,
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.obras, '/obras']])] });
 }
 
 function obra(D, o, i) {
-  const T = D.ui.obra;
+  const T = D.ui.obra, C = D.ui.comum;
   const seguinte = D.obras[(i + 1) % D.obras.length];
   const dados = [[T.local, lugar(o)], [T.setor, o.setor], [T.ano, o.ano], ...(o.estado ? [[T.estado, o.estado]] : [])];
   const fichas = [...o.processos, ...o.materiais];
   const caminho = `/obras/${o.slug}`;
-  const mig = `<nav class="migalhas" aria-label="${esc(D.ui.comum.estasEm)}"><a href="${rota(D.l, '/obras')}">${esc(D.ui.comum.nav.obras)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.titulo)}</span></nav>`;
+  const mig = `<nav class="migalhas" aria-label="${esc(C.estasEm)}"><a href="${rota(D.l, '/obras')}">${esc(C.nav.obras)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.titulo)}</span></nav>`;
+  const hrefSeguinte = rota(D.l, `/obras/${seguinte.slug}`);
   const corpo = `${capaFoto(D, o.capa, lugar(o), esc(o.titulo), o.resumo, { extra: mig })}
-<section class="seccao seccao--branca seccao--colada"><div class="dentro">
+<section class="seccao"><div class="dentro">
   <dl class="dados">${juntar(dados, ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)}</dl>
   <div class="obra-corpo">
-    <div class="obra-corpo__texto">${sobretitulo(T.oque)}<p class="obra-corpo__lead">${esc(o.texto)}</p>
-      <ul class="lista">${juntar(o.trabalhos, (t) => `<li>${icone('certo', 20)}${esc(t)}</li>`)}</ul>
+    <div class="obra-corpo__texto">${traco}<h2>${esc(T.oque)}</h2><p class="obra-corpo__lead">${esc(o.texto)}</p>
+      <ul class="tracos">${juntar(o.trabalhos, (t) => `<li>${esc(t)}</li>`)}</ul>
       ${fichas.length ? `<p class="etiquetas">${juntar(fichas, etiqueta)}</p>` : ''}</div>
     <div class="obra-corpo__media">${o.videos.length ? juntar(o.videos.slice(0, 2), (v) => `<div class="video-alto">${video(v, { alt: D.altVideo(v) })}</div>`)
-      : juntar(o.fotos.slice(1, 3), (f) => `<div class="video-alto">${foto(f, { sizes: '(min-width: 900px) 22vw, 46vw', alt: D.alt(f) })}</div>`)}</div>
+      : juntar(o.fotos.slice(1, 3), (f) => `<div class="video-alto">${foto(f, { sizes: '(min-width: 760px) 22vw, 46vw', alt: D.alt(f) })}</div>`)}</div>
   </div>
 </div></section>
-<section class="seccao seccao--escura"><div class="dentro">
-  <div class="seccao__cabeca">${sobretitulo(T.fotografias)}</div>
-  <div class="galeria" data-galeria>${juntar(o.fotos, (f) => `<a href="${fotoUrl(f, 1440)}" data-lupa data-legenda="${esc(D.alt(f))}" class="galeria__item">${foto(f, { sizes: '(min-width: 900px) 30vw, 46vw', alt: D.alt(f) })}</a>`)}</div>
+<section class="seccao seccao--escura"><div class="dentro">${traco}<h2>${esc(T.fotografias)}</h2>
+  <div class="galeria" data-galeria>${juntar(o.fotos, (f) => `<a href="${fotoUrl(f, 1440)}" data-lupa data-legenda="${esc(D.alt(f))}" class="galeria__item">${foto(f, { sizes: '(min-width: 760px) 30vw, 46vw', alt: D.alt(f) })}</a>`)}</div>
 </div></section>
-<section class="seccao seccao--branca"><div class="dentro">
-  <a class="seguinte" href="${rota(D.l, `/obras/${seguinte.slug}`)}">${foto(seguinte.capa, { sizes: '100vw', classe: 'seguinte__foto', alt: D.alt(seguinte.capa) })}<span class="seguinte__texto">${sobretitulo(T.seguinte)}<span class="seguinte__titulo">${esc(seguinte.titulo)}</span><span class="seguinte__lugar">${esc(lugar(seguinte))}</span></span><span class="cartao-obra__seta">${icone('seta', 22)}</span></a>
-</div></section>`;
+<section class="seccao"><div class="dentro"><article class="zz">
+  <a class="zz__foto" href="${hrefSeguinte}" tabindex="-1" aria-hidden="true">${foto(seguinte.capa, { sizes: '(min-width: 760px) 48vw, 100vw', alt: D.alt(seguinte.capa) })}</a>
+  <div class="zz__texto">${sobre(T.seguinte, ' sobre--cinza')}<h3>${esc(seguinte.titulo)}</h3><p>${esc(lugar(seguinte))}</p>${ligacao(hrefSeguinte, C.verObra)}</div>
+</article></div></section>`;
   const imagem = `${DOMINIO}/media/partilha-${o.slug}.jpg`;
   return pagina(D, { caminho, atual: 'obras', titulo: `${o.titulo} · ${D.ui.comum.nav.obras} · WeldStaff`, descricao: o.resumo, corpo, lupa: true, tipo: 'article', imagem, imagemAlt: D.alt(o.capa),
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.obras, '/obras'], [o.titulo, caminho]]),
@@ -323,21 +324,20 @@ function obra(D, o, i) {
 }
 
 function servicos(D) {
-  const T = D.ui.servicos;
+  const T = D.ui.servicos, C = D.ui.comum;
+  const pedir = `${rota(D.l, '/contactos')}#pedir`;
   const corpo = `${capaFoto(D, 'hospital-04', T.sobre, esc(T.h1), T.frase, { foco: '55% 55%' })}
-<section class="seccao seccao--branca seccao--colada"><div class="servicos-lista">${juntar(D.servicos, (s, i) => `<article class="encostada${i % 2 ? ' encostada--esquerda' : ''}">
-  <div class="encostada__texto"><p class="sobretitulo">0${i + 1}</p><h2 class="titulo-seccao">${esc(s.nome)}</h2><p>${esc(s.texto)}</p>
-  ${s.id === 'reforco' ? `<ul class="perfis">${juntar(D.perfis, (p) => `<li><b>${esc(p.nome)}</b> ${esc(p.texto)}</li>`)}</ul>` : ''}</div>
-  ${foto(s.foto, { sizes: '(min-width: 900px) 50vw, 100vw', classe: 'encostada__foto', lazy: i > 0, alt: D.alt(s.foto) })}</article>`)}</div></section>
-<section class="seccao seccao--escura"><div class="dentro">
-  <div class="seccao__cabeca"><div>${sobretitulo(T.todas)}<h2 class="titulo-seccao">${esc(T.todasTitulo)}</h2></div></div>
-  <ul class="garantias">${juntar(D.garantias, (g, i) => `<li>${icone(['escudo', 'documento', 'equipa'][i], 28)}<h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p></li>`)}</ul>
+<section class="seccao"><div class="dentro">${juntar(D.servicos, (s, i) => `<article class="zz${i % 2 ? ' zz--esquerda' : ''}" id="${s.id}">
+  ${foto(s.foto, { sizes: '(min-width: 760px) 48vw, 100vw', classe: 'zz__foto', lazy: i > 0, alt: D.alt(s.foto) })}
+  <div class="zz__texto">${traco}<h2>${esc(s.nome)}</h2><p>${esc(s.texto)}</p>${s.id === 'reforco' ? `<ul class="perfis">${juntar(D.perfis, (p) => `<li><b>${esc(p.nome)}</b>${esc(p.texto)}</li>`)}</ul>` : ''}${ligacao(pedir, C.pedirUma)}</div>
+</article>`)}</div></section>
+<section class="seccao seccao--escura"><div class="dentro">${traco}<h2>${esc(T.todasTitulo)}</h2>
+  <ul class="garantias">${juntar(D.garantias, (g) => `<li><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p></li>`)}</ul>
 </div></section>
-<section class="seccao seccao--branca"><div class="encostada encostada--esquerda">
-  <div class="encostada__texto">${sobretitulo(T.quemSobre)}<h2 class="titulo-seccao">${esc(T.quemTitulo)}</h2><p>${esc(T.quemTexto)}</p>
-    <a class="botao botao--escuro" href="${rota(D.l, '/contactos')}#pedir">${esc(T.falar)}</a></div>
-  ${foto('hospital-03', { sizes: '(min-width: 900px) 50vw, 100vw', classe: 'encostada__foto', foco: '55% 60%', alt: D.alt('hospital-03') })}
-</div></section>`;
+<section class="seccao"><div class="dentro"><article class="zz zz--esquerda">
+  ${foto('hospital-03', { sizes: '(min-width: 760px) 48vw, 100vw', classe: 'zz__foto', foco: '55% 60%', alt: D.alt('hospital-03') })}
+  <div class="zz__texto">${traco}<h2>${esc(T.quemTitulo)}</h2><p>${esc(T.quemTexto)}</p>${ligacao(pedir, T.falar)}</div>
+</article></div></section>`;
   return pagina(D, { caminho: '/servicos', atual: 'servicos', titulo: T.titulo, descricao: T.descricao, corpo,
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.servicos, '/servicos']])] });
 }
@@ -345,31 +345,29 @@ function servicos(D) {
 function carreiras(D) {
   const T = D.ui.carreiras, n = D.vagas.length;
   const corpo = `${capaFoto(D, 'hospital-02', T.sobre, esc(T.h1), T.frase, { foco: '50% 40%' })}
-<section class="seccao seccao--branca seccao--colada"><div class="dentro">
-  <div class="seccao__cabeca"><div>${sobretitulo(trocar(T.abertas, { n }))}<h2 class="titulo-seccao">${esc(T.escolha)}</h2></div></div>
-  <ul class="vagas">${juntar(D.vagas, (v) => `<li><a class="vaga" href="#candidatura" data-vaga="${v.id}"><span class="vaga__nome">${esc(v.nome)}</span><span class="vaga__texto">${esc(v.texto)}</span><span class="etiquetas">${juntar(v.etiquetas, etiqueta)}</span><span class="vaga__seta">${icone('seta', 20)}</span></a></li>`)}</ul>
+<section class="seccao"><div class="dentro">${traco}<h2>${esc(T.escolha)}</h2><p class="vagas__conta">${esc(trocar(T.abertas, { n }))}</p>
+  <ul class="vagas">${juntar(D.vagas, (v) => `<li><a class="vaga" href="#candidatura" data-vaga="${v.id}"><span class="vaga__nome">${esc(v.nome)}</span><span class="vaga__texto">${esc(v.texto)}</span><span class="etiquetas">${juntar(v.etiquetas, etiqueta)}</span>${seta(22)}</a></li>`)}</ul>
 </div></section>
-<section class="seccao seccao--escura" id="candidatura"><div class="dentro dividida dividida--form">
-  <div class="dividida__texto">${sobretitulo(T.candSobre)}<h2 class="titulo-seccao">${esc(T.candTitulo)}</h2><p>${esc(T.candFrase)}</p>
-    <ul class="lista lista--clara">${juntar(T.req, (r) => `<li>${icone('certo', 20)}${esc(r)}</li>`)}</ul></div>
-  <div class="cartao-form">${formCandidatura(D)}</div>
+<section class="seccao seccao--escura" id="candidatura"><div class="dentro duas">
+  <div>${traco}<h2>${esc(T.candTitulo)}</h2><p>${esc(T.candFrase)}</p><ul class="tracos">${juntar(T.req, (r) => `<li>${esc(r)}</li>`)}</ul></div>
+  <div>${formCandidatura(D)}</div>
 </div></section>`;
   return pagina(D, { caminho: '/careers', atual: 'carreiras', titulo: T.titulo, descricao: T.descricao, corpo, formularios: true,
     ld: [migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.carreiras, '/careers']])] });
 }
 
 function contactos(D) {
-  const T = D.ui.contactos;
+  const T = D.ui.contactos, K = SITE.contactos;
   const corpo = `${capaFoto(D, 'hospital-07', T.sobre, esc(T.h1), T.frase, { foco: '50% 45%' })}
-<section class="seccao seccao--branca seccao--colada" id="pedir"><div class="dentro dividida dividida--form">
-  <div class="dividida__texto">${sobretitulo(T.faleSobre)}<h2 class="titulo-seccao">${esc(T.diretos)}</h2>
-    <ul class="canais">
-      <li>${icone('telefone', 22)}<span>${telefone(D)}</span></li>
-      <li>${icone('email', 22)}<a href="mailto:${SITE.contactos.email}">${SITE.contactos.email}</a></li>
-      <li>${icone('local', 22)}<a href="${SITE.contactos.mapa}" target="_blank" rel="noopener noreferrer">${esc(SITE.contactos.morada)}</a></li>
-    </ul>
-    <p class="nota">${esc(T.procura)} <a class="ligacao" href="${rota(D.l, '/careers')}">${esc(T.veja)} ${seta()}</a></p></div>
-  <div class="cartao-form cartao-form--claro">${formPedido(D)}</div>
+<section class="seccao" id="pedir"><div class="dentro duas">
+  <div>${traco}<h2>${esc(T.diretos)}</h2>
+    <dl class="canais">
+      <div><dt>${esc(T.rotulos.telefone)}</dt><dd>${telefone(D)}</dd></div>
+      <div><dt>${esc(T.rotulos.email)}</dt><dd><a href="mailto:${K.email}">${K.email}</a></dd></div>
+      <div><dt>${esc(T.rotulos.morada)}</dt><dd><a href="${K.mapa}" target="_blank" rel="noopener noreferrer">${esc(K.morada)}</a></dd></div>
+    </dl>
+    <p class="nota">${esc(T.procura)} ${ligacao(rota(D.l, '/careers'), T.veja)}</p></div>
+  <div>${formPedido(D)}</div>
 </div></section>`;
   return pagina(D, { caminho: '/contactos', atual: 'contactos', titulo: T.titulo, descricao: T.descricao, corpo, formularios: true,
     ld: [ORGANIZACAO, migalhas(D, [['WeldStaff', '/'], [D.ui.comum.nav.contactos, '/contactos']])] });
@@ -381,8 +379,8 @@ function legal(D, chave) {
   // de 2026 (fixa: com a data do build, cada publicação dizia que a política tinha mudado)
   const mes = trocar(U.mesAno, { mes: U.meses[COOKIES_MUDOU.getMonth()], ano: COOKIES_MUDOU.getFullYear() });
   const data = chave === 'cookies' ? trocar(U.atualizado, { mes }) : P.atualizado;
-  const corpo = `<section class="seccao seccao--branca legal"><div class="dentro dentro--texto">
-  <h1 class="titulo-seccao">${esc(P.titulo)}</h1>${data ? `<p class="legal__data">${esc(data)}</p>` : ''}
+  const corpo = `<section class="seccao legal"><div class="dentro dentro--texto">
+  <h1>${esc(P.titulo)}</h1>${data ? `<p class="legal__data">${esc(data)}</p>` : ''}
   ${juntar(P.seccoes, (s) => `<section><h2>${esc(s.titulo)}</h2>${s.intro ? `<p>${s.intro}</p>` : ''}${s.texto ? `<p>${s.texto}</p>` : ''}${s.itens ? `<ul>${juntar(s.itens, (x) => `<li>${x}</li>`)}</ul>` : ''}${s.contacto ? `<p>${s.contacto}</p>` : ''}</section>`)}
 </div></section>`;
   return pagina(D, { caminho: LEGAIS[chave], atual: '', titulo: `${P.titulo} · WeldStaff`, descricao: P.descricao, indexavel: false, semCapa: true, corpo });
@@ -390,9 +388,9 @@ function legal(D, chave) {
 
 function naoExiste() {
   const D = L.pt, T = D.ui.naoExiste;
-  const corpo = `<section class="seccao seccao--branca legal"><div class="dentro dentro--texto nao-existe">
-  <p class="sobretitulo">404</p><h1 class="titulo-seccao">${esc(T.titulo)}</h1><p>${esc(T.texto)}</p>
-  <p class="botoes"><a class="botao botao--escuro" href="/">${esc(T.voltar)}</a></p>
+  const corpo = `<section class="seccao legal"><div class="dentro dentro--texto nao-existe">
+  ${sobre('404', ' sobre--cinza')}<h1>${esc(T.titulo)}</h1><p>${esc(T.texto)}</p>
+  ${ligacao('/', T.voltar)}
   <ul class="nao-existe__linguas">${juntar(['en', 'fr', 'es'], (l) => `<li lang="${L[l].ui.lingua.html}"><a href="${rota(l)}">${esc(L[l].ui.naoExiste.voltar)} (${L[l].ui.lingua.nome})</a></li>`)}</ul>
 </div></section>`;
   return pagina(D, { caminho: '/', atual: '', titulo: `${T.titulo} · WeldStaff`, descricao: T.texto, indexavel: false, semCapa: true, corpo }).replace(/<link rel="canonical"[^>]*>\n/, '');

@@ -21,6 +21,9 @@
       "contactos": "Contact"
     },
     "pedirEquipa": "Demander une équipe",
+    "pedirUma": "Demander une équipe",
+    "procuro": "Je cherche du travail",
+    "verObra": "Voir la réalisation",
     "verObras": "Voir les réalisations",
     "chamada": "(Appel vers le réseau mobile national)",
     "frase": "Soudage, tuyauterie et équipes industrielles, au Portugal et en Europe.",
@@ -45,12 +48,10 @@
     "titulo": "WeldStaff · Soudeurs, tuyauteurs et chantiers de tuyauterie industrielle",
     "descricao": "Soudeurs, tuyauteurs et chaudronniers pour votre chantier, et travaux de soudage et de tuyauterie industriels au Portugal et en Europe.",
     "sobre": "Soudage et tuyauterie industriels",
-    "h1": [
-      "Nous soudons ce dont votre chantier a ",
-      "besoin",
-      "."
-    ],
-    "frase": "Des équipes de soudeurs, tuyauteurs et chaudronniers, et des travaux de soudage et de tuyauterie, au Portugal et partout en Europe.",
+    "h1": "Soudage. Tuyauterie. Équipes.",
+    "frase": "Pour votre chantier, au Portugal et en Europe.",
+    "introTexto": "Nous renforçons votre chantier avec des soudeurs, tuyauteurs et chaudronniers, ou réalisons le travail avec une équipe et un chef d'équipe WeldStaff.",
+    "carCurta": "{n} postes ouverts, au Portugal et à l'étranger.",
     "videoAria": "Vidéo de soudage",
     "obrasSobre": "Réalisations",
     "obrasTitulo": "Réalisations récentes",
@@ -118,6 +119,7 @@
     ]
   },
   "contactos": {
+    "rotulos": { "telefone": "Téléphone", "email": "E-mail", "morada": "Adresse" },
     "titulo": "Contact · WeldStaff",
     "descricao": "Demandez une équipe de soudeurs et tuyauteurs ou un devis pour votre chantier. Téléphone, e-mail et adresse de WeldStaff.",
     "sobre": "Contact",

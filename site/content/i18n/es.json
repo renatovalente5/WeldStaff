@@ -21,6 +21,9 @@
       "contactos": "Contacto"
     },
     "pedirEquipa": "Solicitar equipo",
+    "pedirUma": "Solicitar un equipo",
+    "procuro": "Busco trabajo",
+    "verObra": "Ver la obra",
     "verObras": "Ver obras",
     "chamada": "(Llamada a la red móvil nacional)",
     "frase": "Soldadura, tubería y equipos industriales, en Portugal y en Europa.",
@@ -45,12 +48,10 @@
     "titulo": "WeldStaff · Soldadores, tuberos y obras de tubería industrial",
     "descricao": "Soldadores, tuberos y caldereros para su obra, y trabajos de soldadura y tubería industrial en Portugal y en Europa.",
     "sobre": "Soldadura y tubería industrial",
-    "h1": [
-      "Soldamos lo que su obra ",
-      "necesita",
-      "."
-    ],
-    "frase": "Equipos de soldadores, tuberos y caldereros, y trabajos de soldadura y tubería, en Portugal y en toda Europa.",
+    "h1": "Soldadura. Tubería. Equipos.",
+    "frase": "Para su obra, en Portugal y en Europa.",
+    "introTexto": "Reforzamos su obra con soldadores, tuberos y caldereros, o hacemos el trabajo con equipo y encargado de WeldStaff.",
+    "carCurta": "{n} vacantes abiertas, en Portugal y en el extranjero.",
     "videoAria": "Vídeo de soldadura",
     "obrasSobre": "Obras",
     "obrasTitulo": "Obras recientes",
@@ -118,6 +119,7 @@
     ]
   },
   "contactos": {
+    "rotulos": { "telefone": "Teléfono", "email": "Email", "morada": "Dirección" },
     "titulo": "Contacto · WeldStaff",
     "descricao": "Solicite un equipo de soldadores y tuberos o un presupuesto para su obra. Teléfono, correo y dirección de WeldStaff.",
     "sobre": "Contacto",

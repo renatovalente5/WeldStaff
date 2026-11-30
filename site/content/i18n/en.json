@@ -21,6 +21,9 @@
       "contactos": "Contact"
     },
     "pedirEquipa": "Request a team",
+    "pedirUma": "Request a team",
+    "procuro": "I'm looking for work",
+    "verObra": "View project",
     "verObras": "See projects",
     "chamada": "(Call charged at the national mobile rate)",
     "frase": "Industrial welding, piping and teams, in Portugal and across Europe.",
@@ -45,12 +48,10 @@
     "titulo": "WeldStaff · Welders, pipefitters and industrial piping projects",
     "descricao": "Welders, pipefitters and steel fabricators for your project, and industrial welding and piping work in Portugal and across Europe.",
     "sobre": "Industrial welding and piping",
-    "h1": [
-      "We weld what your project ",
-      "needs",
-      "."
-    ],
-    "frase": "Teams of welders, pipefitters and steel fabricators, and welding and piping work, in Portugal and across Europe.",
+    "h1": "Welding. Piping. Teams.",
+    "frase": "For your project, in Portugal and across Europe.",
+    "introTexto": "We reinforce your project with welders, pipefitters and steel fabricators, or carry out the work with a WeldStaff team and foreman.",
+    "carCurta": "{n} open positions, in Portugal and abroad.",
     "videoAria": "Welding video",
     "obrasSobre": "Projects",
     "obrasTitulo": "Recent projects",
@@ -118,6 +119,7 @@
     ]
   },
   "contactos": {
+    "rotulos": { "telefone": "Phone", "email": "Email", "morada": "Address" },
     "titulo": "Contact · WeldStaff",
     "descricao": "Request a team of welders and pipefitters or a quote for your project. WeldStaff phone, email and address.",
     "sobre": "Contact",

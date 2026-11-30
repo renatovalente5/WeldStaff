@@ -7,7 +7,11 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // ── Cabeçalho ──
 const marcarTopo = () => document.documentElement.toggleAttribute('data-desceu', scrollY > 8);
 addEventListener('scroll', marcarTopo, { passive: true });
+// Quem chega a meio da página (/contactos#pedir, o «Voltar» do browser) nem sempre dispara um «scroll»: sem isto o
+// cabeçalho ficava transparente — e o logótipo branco invisível — por cima de uma secção branca
+for (const ev of ['load', 'pageshow', 'hashchange']) addEventListener(ev, marcarTopo);
 marcarTopo();
+requestAnimationFrame(marcarTopo);
 
 // ── Menu do telemóvel (um <dialog>: o foco fica lá dentro e o Esc fecha) ──
 const menu = document.getElementById('menu');
@@ -114,11 +118,36 @@ $$('form[data-previa]').forEach((f) => f.addEventListener('submit', (e) => {
   clearTimeout(aviso._t); aviso._t = setTimeout(() => aviso.remove(), 5000);
 }));
 
-// ── Escolher a vaga no formulário da candidatura ──
+// ── Escolher a vaga no formulário da candidatura (com um clique na lista, ou vindo do início com «?vaga=») ──
 $$('[data-vaga]').forEach((b) => b.addEventListener('click', () => {
   const sel = document.getElementById('cand-vaga');
   if (sel) sel.value = b.dataset.vaga;
 }));
+{
+  const sel = document.getElementById('cand-vaga');
+  const pedida = new URLSearchParams(location.search).get('vaga');
+  if (sel && pedida && [...sel.options].some((o) => o.value === pedida)) sel.value = pedida;
+}
+
+// ── Separadores (os serviços no início): clique e setas do teclado, um painel de cada vez ──
+$$('[role="tablist"]').forEach((lista) => {
+  const sep = $$('[role="tab"]', lista);
+  const escolher = (i, focar) => sep.forEach((b, j) => {
+    b.setAttribute('aria-selected', String(i === j));
+    b.tabIndex = i === j ? 0 : -1;
+    document.getElementById(b.getAttribute('aria-controls')).hidden = i !== j;
+    if (i === j && focar) b.focus();
+  });
+  sep.forEach((b, i) => {
+    b.addEventListener('click', () => escolher(i, false));
+    b.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); escolher((i + k + sep.length) % sep.length, true); }
+      if (e.key === 'Home') { e.preventDefault(); escolher(0, true); }
+      if (e.key === 'End') { e.preventDefault(); escolher(sep.length - 1, true); }
+    });
+  });
+});
 
 // ── A barra das propostas sai de cena quando a última linha do rodapé lhe chega ──
 const barra = document.querySelector('.barra-propostas');
