@@ -311,9 +311,6 @@
     }
   },
   "alts": {
-    "hospital-01": "Technicien WeldStaff, de dos, montant une tuyauterie au pied des centrales de traitement d'air",
-    "hospital-02": "Technicien WeldStaff en tee-shirt noir travaillant sur la tuyauterie du local technique",
-    "hospital-03": "Technicien WeldStaff à genoux près de la tuyauterie et des manomètres",
     "hospital-04": "Soudage d'une tuyauterie près d'une centrale de traitement d'air",
     "hospital-05": "Soudeur en haut d'un escabeau soudant la tuyauterie d'une centrale de traitement d'air",
     "hospital-06": "Tuyauterie montée avec vannes et manomètres dans le local technique",
@@ -333,7 +330,9 @@
     "trabalho-07": "Soudure bout à bout entre un tube et une bride",
     "trabalho-08": "Soudeur soudant sous une structure de tubes",
     "trabalho-09": "Tube inox soudé et marqué, avec des raccords à côté",
-    "trabalho-10": "Cordon de soudure sur un tube en acier"
+    "trabalho-10": "Cordon de soudure sur un tube en acier",
+    "trabalho-11": "Soudeur masqué soudant au TIG le dessous d'un tube",
+    "trabalho-12": "Soudeur allongé, en train de souder sous une paroi de tubes"
   },
   "videos": {
     "hospital-v1": "La tuyauterie montée par WeldStaff dans un local technique",

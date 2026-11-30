@@ -311,9 +311,6 @@
     }
   },
   "alts": {
-    "hospital-01": "Técnico de WeldStaff, de espaldas, montando tubería junto a las unidades de tratamiento de aire",
-    "hospital-02": "Técnico de WeldStaff con camiseta negra trabajando en la tubería de la sala técnica",
-    "hospital-03": "Técnico de WeldStaff de rodillas junto a la tubería y los manómetros",
     "hospital-04": "Soldadura de tubería junto a una unidad de tratamiento de aire",
     "hospital-05": "Soldador en lo alto de una escalera soldando la tubería de una unidad de tratamiento de aire",
     "hospital-06": "Tubería montada con válvulas y manómetros en la sala técnica",
@@ -333,7 +330,9 @@
     "trabalho-07": "Soldadura a tope entre un tubo y una brida",
     "trabalho-08": "Soldador soldando bajo una estructura de tubos",
     "trabalho-09": "Tubo de acero inoxidable soldado y marcado, con accesorios al lado",
-    "trabalho-10": "Cordón de soldadura en un tubo de acero"
+    "trabalho-10": "Cordón de soldadura en un tubo de acero",
+    "trabalho-11": "Soldador con careta soldando con TIG la parte inferior de un tubo",
+    "trabalho-12": "Soldador tumbado soldando por debajo de una pared de tubos"
   },
   "videos": {
     "hospital-v1": "La tubería montada por WeldStaff en una sala técnica",

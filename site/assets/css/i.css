@@ -352,9 +352,10 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
   .i .rodape__nav { grid-row: auto; }
   .i .rodape__contactos { text-align: left; padding-top: 0; }
 }
-/* Computador com a janela baixa (portátil de 1366×768: ~650 px de altura útil): o texto da capa do vídeo começa a meio da
-   altura, onde o desvanecido ainda é claro (3,7:1 num fotograma claro). O mesmo desvanecido, a começar um pouco acima. */
-@media (min-width: 761px) and (max-height: 800px) { .i .capa--video .capa__veu { top: -25%; } }
+/* Computador com a janela baixa (portátil de 1366×768: ~650 px de altura útil): o texto das capas começa a meio da altura,
+   onde o desvanecido ainda é claro (3,7:1 num fotograma claro do vídeo, 4,0:1 na capa das carreiras). O mesmo desvanecido,
+   a começar um pouco acima. */
+@media (min-width: 761px) and (max-height: 800px) { .i .capa__veu { top: -25%; } }
 /* Os três factos lado a lado só a partir de 1100 px: abaixo disso «ISO 9606» não cabe num terço (medido a 901–1000 px) */
 @media (max-width: 1099px) { .i .factos { grid-template-columns: none; } }
 @media (max-width: 374px) {

@@ -60,7 +60,7 @@ const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href=
 const MENU = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
 // No início, os separadores dos serviços levam fotografias que não se repetem na página (as da página dos serviços
 // são a da capa da obra do hospital e a da faixa das vagas)
-const FOTOS_SEPARADORES = { reforco: 'hospital-01', execucao: 'hospital-13', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
+const FOTOS_SEPARADORES = { reforco: 'hospital-04', execucao: 'hospital-13', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
 
 function trocaLingua(D, caminho, classe) {
   const atual = D.ui.lingua;
@@ -286,7 +286,7 @@ function servicos(D) {
   <ul class="garantias">${juntar(D.garantias, (g) => `<li><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p></li>`)}</ul>
 </div></section>
 <section class="seccao"><div class="dentro"><article class="zz zz--esquerda">
-  ${foto('hospital-03', { sizes: '(min-width: 760px) 48vw, 100vw', classe: 'zz__foto', foco: '55% 60%', alt: D.alt('hospital-03') })}
+  ${foto('trabalho-12', { sizes: '(min-width: 760px) 48vw, 100vw', classe: 'zz__foto', alt: D.alt('trabalho-12') })}
   <div class="zz__texto">${traco}<h2>${esc(T.quemTitulo)}</h2><p>${esc(T.quemTexto)}</p>${ligacao(pedir, T.falar)}</div>
 </article></div></section>`;
   return pagina(D, { caminho: '/servicos', atual: 'servicos', titulo: T.titulo, descricao: T.descricao, corpo,
@@ -295,7 +295,7 @@ function servicos(D) {
 
 function carreiras(D) {
   const T = D.ui.carreiras, n = D.vagas.length;
-  const corpo = `${capaFoto(D, 'hospital-02', T.sobre, esc(T.h1), T.frase, { foco: '50% 40%' })}
+  const corpo = `${capaFoto(D, 'trabalho-11', T.sobre, esc(T.h1), T.frase, { foco: '50% 4%' })}
 <section class="seccao"><div class="dentro">${traco}<h2>${esc(T.escolha)}</h2><p class="vagas__conta">${esc(trocar(T.abertas, { n }))}</p>
   <ul class="vagas">${juntar(D.vagas, (v) => `<li><a class="vaga" href="#candidatura" data-vaga="${v.id}"><span class="vaga__nome">${esc(v.nome)}</span><span class="vaga__texto">${esc(v.texto)}</span><span class="etiquetas">${juntar(v.etiquetas, etiqueta)}</span>${seta(22)}</a></li>`)}</ul>
 </div></section>

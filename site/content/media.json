@@ -1,24 +1,12 @@
 {
   "fotos": {
-    "hospital-01": {
-      "alt": "Técnico da WeldStaff, de costas, a montar tubagem junto às unidades de tratamento de ar",
-      "foco": "50% 55%"
-    },
-    "hospital-02": {
-      "alt": "Técnico da WeldStaff de camisola preta a trabalhar na tubagem da central técnica",
-      "foco": "50% 55%"
-    },
-    "hospital-03": {
-      "alt": "Técnico da WeldStaff ajoelhado junto à tubagem e aos manómetros",
-      "foco": "50% 60%"
-    },
     "hospital-04": {
       "alt": "Soldadura de tubagem junto a uma unidade de tratamento de ar",
       "foco": "55% 60%"
     },
     "hospital-05": {
       "alt": "Soldador no alto do escadote a soldar a tubagem de uma unidade de tratamento de ar",
-      "foco": "45% 40%"
+      "foco": "45% 8%"
     },
     "hospital-06": {
       "alt": "Tubagem montada com válvulas e manómetros na central técnica",
@@ -91,6 +79,14 @@
     "trabalho-10": {
       "alt": "Cordão de soldadura num tubo de aço",
       "foco": "50% 50%"
+    },
+    "trabalho-11": {
+      "alt": "Soldador de máscara a soldar um tubo por baixo, com a tocha TIG",
+      "foco": "50% 20%"
+    },
+    "trabalho-12": {
+      "alt": "Soldador deitado a soldar por baixo de uma parede de tubos",
+      "foco": "35% 45%"
     }
   },
   "videos": {
@@ -155,10 +151,10 @@
     }
   },
   "galeria": [
+    "trabalho-11",
     "trabalho-01",
     "trabalho-02",
     "trabalho-03",
-    "hospital-01",
     "trabalho-04",
     "trabalho-05",
     "trabalho-06",
@@ -167,16 +163,16 @@
     "trabalho-08",
     "hospital-13",
     "trabalho-09",
-    "hospital-07",
+    "trabalho-12",
     "trabalho-10",
     "hospital-05"
   ],
   "inicio": [
-    "trabalho-01",
+    "trabalho-11",
     "trabalho-02",
-    "trabalho-03",
-    "trabalho-04",
+    "trabalho-06",
+    "trabalho-01",
     "trabalho-05",
-    "trabalho-06"
+    "trabalho-03"
   ]
 }

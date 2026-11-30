@@ -311,9 +311,6 @@
     }
   },
   "alts": {
-    "hospital-01": "WeldStaff technician, seen from behind, installing pipework next to the air handling units",
-    "hospital-02": "WeldStaff technician in a black shirt working on the plant-room pipework",
-    "hospital-03": "WeldStaff technician kneeling by the pipework and pressure gauges",
     "hospital-04": "Welding pipework next to an air handling unit",
     "hospital-05": "Welder at the top of a stepladder welding the pipework of an air handling unit",
     "hospital-06": "Installed pipework with valves and pressure gauges in the plant room",
@@ -333,7 +330,9 @@
     "trabalho-07": "Butt weld between a pipe and a flange",
     "trabalho-08": "Welder welding underneath a pipe structure",
     "trabalho-09": "Welded and marked stainless steel pipe, with fittings alongside",
-    "trabalho-10": "Weld bead on a steel pipe"
+    "trabalho-10": "Weld bead on a steel pipe",
+    "trabalho-11": "Masked welder TIG welding the underside of a pipe",
+    "trabalho-12": "Welder lying down, welding underneath a wall of tubes"
   },
   "videos": {
     "hospital-v1": "Pipework installed by WeldStaff in a plant room",
