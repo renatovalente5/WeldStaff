@@ -106,11 +106,6 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 .i .duas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 .i .duas p + p { margin-top: 12px; }
 
-/* Intro do início: texto à esquerda, fotografia a sangrar para a margem direita */
-.i .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: var(--espaco);
-  padding-left: max(var(--margem), (100% - var(--largura)) / 2); }
-.i .intro__texto p { margin-top: 26px; font-size: 1.2rem; max-width: 34ch; }
-.i .intro__foto { display: block; aspect-ratio: 4 / 3; border-radius: var(--raio) 0 0 var(--raio); overflow: hidden; }
 
 /* Separadores (serviços no início) */
 .i .separadores { display: flex; gap: 10px; margin-top: 36px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
@@ -142,15 +137,10 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 .i .perfis b { display: block; color: var(--texto); font-family: var(--titulos); font-weight: 500; font-size: 1.15rem; }
 .i [data-obra][hidden] { display: none; }
 
-/* Carreiras no início: fotografia escura a toda a largura e as vagas */
-.i .faixa-vagas { position: relative; overflow: hidden; background: var(--escuro); color: #fff; }
-.i .faixa-vagas__foto { position: absolute; inset: 0; }
-.i .faixa-vagas__veu { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17, 17, 16, .92) 0%, rgba(17, 17, 16, .8) 45%, rgba(17, 17, 16, .58) 100%); }
-.i .faixa-vagas .duas { position: relative; padding-block: var(--espaco); }
-.i .faixa-vagas h2 { color: #fff; }
-.i .faixa-vagas p { margin-top: 18px; color: var(--claro); }
-.i .vagas-linhas li + li { border-top: 1px solid var(--linha-escura); }
-.i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--titulos); font-weight: 500; font-size: 1.3rem; color: #fff; }
+/* As vagas no início, em branco: o nome de cada vaga numa linha, com a seta */
+.i .vagas-linhas { border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+.i .vagas-linhas li + li { border-top: 1px solid var(--linha); }
+.i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--titulos); font-weight: 500; font-size: 1.3rem; color: var(--texto); }
 
 /* Filtros das obras */
 .i .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -301,7 +291,6 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
   .i .capa--foto { height: clamp(400px, 60svh, 560px); }
   .i .capa--foto h1 { font-size: clamp(2.3rem, 10vw, 3.1rem); }
   .i .capa__ligacoes { flex-direction: column; gap: 0; }
-  .i .intro { grid-template-columns: none; padding-left: var(--margem); }
   .i .duas, .i .painel, .i .zz, .i .zz--esquerda, .i .obra-corpo { grid-template-columns: none; gap: 24px; }
   .i .zz--esquerda .zz__foto { order: 0; }
   .i .cabeca-seccao { flex-direction: column; align-items: flex-start; }

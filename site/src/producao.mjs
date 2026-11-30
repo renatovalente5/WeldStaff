@@ -247,8 +247,8 @@ function inicio(D) {
   <div class="capa__texto dentro">${sobre(T.sobre)}<h1>${esc(T.h1)}</h1><p class="capa__frase">${esc(T.frase)}</p>
     <p class="capa__ligacoes">${ligacao(`${rota(D.l, '/contactos')}#pedir`, C.pedirUma)}${ligacao(rota(D.l, '/careers'), C.procuro)}</p></div>
 </section>`;
-  const intro = `<section class="intro"><div class="intro__texto">${traco}<h2>${esc(T.oqueTitulo)}</h2><p>${esc(T.introTexto)}</p></div>
-  ${foto('hospital-03', { sizes: '(min-width: 760px) 50vw, 100vw', classe: 'intro__foto', foco: '55% 55%', alt: D.alt('hospital-03') })}</section>`;
+  // (A secção «Do primeiro tubo à última soldadura» saiu a 30 nov, a pedido do Renato. Sem ela, para as faixas
+  // alternarem: capa escura → obras em branco → serviços em escuro → vagas em branco → rodapé preto.)
   const servicos = `<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>
   <div class="separadores" role="tablist" aria-label="${esc(T.oqueSobre)}">${juntar(D.servicos, (s, i) => `<button type="button" role="tab" id="sep-${s.id}" aria-controls="pai-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.nome)}</button>`)}</div>
   ${juntar(D.servicos, (s, i) => { const f = FOTOS_SEPARADORES[s.id] || s.foto; return `<div class="painel" role="tabpanel" id="pai-${s.id}" aria-labelledby="sep-${s.id}"${i ? ' hidden' : ''}>${foto(f, { sizes: '(min-width: 760px) 46vw, 100vw', classe: 'painel__foto', alt: D.alt(f) })}
@@ -258,8 +258,7 @@ function inicio(D) {
   <div class="cabeca-seccao"><div>${traco}<h2>${esc(T.obrasSobre)}</h2></div>${ligacao(rota(D.l, '/obras'), T.todasObras)}</div>
   ${juntar(D.obras, (o, i) => obraLinha(D, o, i))}
 </div></section>`;
-  const vagas = `<section class="faixa-vagas">${foto('caldeira-06', { sizes: '100vw', classe: 'faixa-vagas__foto', foco: '50% 50%', alt: D.alt('caldeira-06') })}<div class="faixa-vagas__veu" aria-hidden="true"></div>
-  <div class="dentro duas"><div>${traco}<h2>${esc(D.ui.carreiras.h1)}</h2><p>${esc(trocar(T.carCurta, { n }))}</p></div>
+  const vagas = `<section class="seccao" id="vagas"><div class="dentro duas"><div>${traco}<h2>${esc(D.ui.carreiras.h1)}</h2><p>${esc(trocar(T.carCurta, { n }))}</p></div>
   <ul class="vagas-linhas">${juntar(D.vagas, (v) => `<li><a href="${rota(D.l, '/careers')}?vaga=${v.id}#candidatura">${esc(v.nome)}${seta()}</a></li>`)}<li><a href="${rota(D.l, '/careers')}#candidatura">${esc(D.ui.form.espontanea)}${seta()}</a></li></ul></div>
 </section>`;
   return pagina(D, {
@@ -267,7 +266,7 @@ function inicio(D) {
     ld: [ORGANIZACAO, { '@type': 'WebSite', name: 'WeldStaff', url: `${DOMINIO}/`, inLanguage: D.ui.lingua.html, publisher: { '@id': ORGANIZACAO['@id'] } }],
     preloads: [`as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
       `as="image" href="/media/${R.poster}.webp" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"`],
-    corpo: capa + intro + servicos + obras + vagas,
+    corpo: capa + obras + servicos + vagas,
   });
 }
 
