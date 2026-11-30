@@ -3,67 +3,94 @@
    cima dos títulos, o sublinhado do sobretítulo, as setas, o separador escolhido, a barra do fim), fotografias grandes
    em ziguezague, ligações com seta em vez de botões. O logótipo de letras brancas, sem bloco por trás: o cabeçalho
    (ao descer e nas páginas sem capa), o menu e o rodapé são escuros. Sem cartões, sombras nem ícones em círculos.
-   Títulos e menu na Fira Sans Condensed (o menu em maiúsculas espaçadas), texto na Fira Sans.
+   Títulos e menu na Saira (o menu em maiúsculas espaçadas), texto na Archivo, e o que se carrega (ligações com seta,
+   separadores, botões) na Barlow Condensed: as livres mais parecidas com as três da Kiewit. Os tamanhos são os deles.
    Contrastes: #282826 sobre #FFF = 15,1:1 · #4A4A46 sobre #FFF = 9,0:1 · #D2D2CD sobre #1B1B19 = 12,4:1 ·
    #A8A8A2 sobre #1B1B19 = 7,6:1 · #1B1B19 sobre o laranja #F78A1D = 7,0:1 · #B35C00 sobre #FFF = 5,1:1 ·
-   branco sobre o véu das capas (≥ 62 % de preto por trás do texto e do logótipo) ≥ 7:1. */
+   o texto branco das capas e do cabeçalho, medido contra o fundo por baixo de cada linha (as fotografias e o vídeo
+   de 2 em 2 s, de 360×640 a 1920×1080, sem contar 2 % de píxeis soltos): ≥ 4,5:1, e ≥ 3:1 nos títulos grandes. */
+/* As letras, à maneira da Kiewit (Industry + Acumin Pro, da Adobe, pagas): Saira nos títulos e no menu, Archivo no
+   texto. Livres (SIL OFL 1.1, licença em /assets/fontes/OFL.txt), alojadas aqui, de peso variável. */
+@font-face { font-family: 'Saira'; src: url('/assets/fontes/saira.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('/assets/fontes/archivo.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fontes/barlow-condensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 .i {
   --branco: #fff; --texto: #282826; --texto-2: #4a4a46; --cinza: #7a7a74; --escuro: #1b1b19; --preto: #111110; --claro: #d2d2cd; --claro-2: #a8a8a2;
   --campo: #f3f2ef; --campo-escuro: #2b2b28; --laranja: #f78a1d; --laranja-2: #ff9d3d; --laranja-texto: #b35c00;
   --linha: #e4e2dd; --linha-escura: rgba(255, 255, 255, .16);
   --margem: clamp(18px, 4.4vw, 64px); --largura: 1280px; --espaco: clamp(72px, 8.5vw, 128px); --raio: 16px; --alto-topo: 96px;
-  --titulos: 'Fira Sans Condensed', 'Arial Narrow', Arial, sans-serif;
-  background: var(--branco); color: var(--texto); font-size: 1.125rem;
+  --titulos: 'Saira', 'Arial Narrow', Arial, sans-serif; --letra: 'Archivo', Arial, sans-serif; --condensada: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  /* Os tamanhos da Kiewit (as regras deles, 30 nov 2026): crescem com a largura e param no máximo a partir de ~1200 px */
+  --t-capa: clamp(3rem, 2.286rem + 2.286vw, 4rem);            /* o título da capa (e das legais): 48 → 64 px */
+  --t-h2: clamp(2.25rem, 1.196rem + 2.571vw, 3.125rem);       /* os títulos das secções: 36 → 50 px */
+  --t-h2-bloco: clamp(2.063rem, 1.75rem + 1vw, 2.5rem);       /* os títulos dos blocos em ziguezague: 33 → 40 px */
+  --t-h3: clamp(1.75rem, 1.438rem + 1vw, 2.13rem);            /* 28 → 34 px */
+  --t-entrada: clamp(1.2rem, .643rem + 1.143vw, 1.4rem);      /* a frase da capa: 19,2 → 22,4 px */
+  --t-texto: clamp(1rem, .821rem + .571vw, 1.25rem);          /* o texto, as listas e o rodapé: 16 → 20 px */
+  --t-texto-menor: clamp(1rem, .911rem + .286vw, 1.125rem);   /* o texto dos separadores e das vagas: 16 → 18 px */
+  --t-ligacao: clamp(1.438rem, 1.036rem + 1.286vw, 1.625rem); /* as ligações com seta: 23 → 26 px */
+  --t-separador: 1.875rem;                                     /* os separadores: 30 px */
+  --t-botao: 1.3rem;                                           /* os botões e as escolhas: 20,8 px */
+  --t-miudo: .9375rem;                                         /* os rótulos dos campos e as notas: 15 px */
+  background: var(--branco); color: var(--texto); font-family: var(--letra); font-weight: 300; font-size: var(--t-texto);
 }
 .i ::selection { background: var(--laranja); color: var(--escuro); }
 .i .dentro { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
 .i .dentro--texto { max-width: 760px; }
 
 /* ── Letras ── */
-.i h1, .i h2, .i h3 { font-family: var(--titulos); letter-spacing: -.005em; text-wrap: balance; }
-.i h1 { font-weight: 600; }
-.i h2 { font-weight: 500; font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1.02; }
-.i h3 { font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; }
-.i p { color: var(--texto-2); line-height: 1.6; }
+.i h1, .i h2, .i h3 { font-family: var(--titulos); letter-spacing: 0; text-wrap: balance; }
+.i h1 { font-weight: 700; font-size: var(--t-capa); line-height: 1.2; }
+.i h2 { font-weight: 500; font-size: var(--t-h2); line-height: 1.2; }
+.i h3 { font-weight: 500; font-size: var(--t-h3); line-height: 1.2; }
+.i p { color: var(--texto-2); line-height: 1.7; font-size: var(--t-texto); }
 .i .escura p, .i .seccao--escura p { color: var(--claro); }
 .i .traco { display: block; width: 72px; height: 3px; background: var(--laranja); margin-bottom: 22px; }
-.i .sobre { display: inline-block; font-family: var(--titulos); font-weight: 500; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase;
+.i .sobre { display: inline-block; font-family: var(--titulos); font-weight: 400; font-size: .9rem; letter-spacing: .1667em; text-transform: uppercase;
   color: #fff; padding-bottom: 6px; border-bottom: 2px solid var(--laranja); }
-.i .sobre--cinza { color: var(--cinza); border: 0; padding: 0; font-size: .85rem; }
+.i .sobre--cinza { color: var(--cinza); border: 0; padding: 0; }
 .i .seccao--escura .sobre--cinza { color: var(--claro-2); }
 .i .seta { color: var(--laranja); transition: transform .2s; flex: none; }
 .i a:hover > .seta, .i a:focus-visible > .seta { transform: translateX(4px); }
-.i .ligacao { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--titulos); font-weight: 500; font-size: 1.25rem; color: var(--texto); }
+.i .ligacao { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--condensada); font-weight: 600; font-size: var(--t-ligacao); line-height: 1.5; color: var(--texto); }
 .i .seccao--escura .ligacao, .i .capa .ligacao { color: #fff; }
 .i .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
 .i .etiqueta { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border: 1px solid var(--linha); border-radius: 6px; font-size: .9rem; color: var(--texto); }
 .i .seccao--escura .etiqueta { border-color: var(--linha-escura); color: #fff; }
 .i .tracos { display: grid; gap: 10px; }
-.i .tracos li { position: relative; padding-left: 26px; color: var(--texto-2); line-height: 1.5; }
+.i .tracos li { position: relative; padding-left: 26px; color: var(--texto-2); line-height: 1.7; }
 .i .tracos li::before { content: ''; position: absolute; left: 0; top: .72em; width: 14px; height: 2px; background: var(--laranja); }
 .i .seccao--escura .tracos li { color: var(--claro); }
 
 /* ── Botões (só nos formulários: o resto são ligações com seta) ── */
 .i .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 30px; border-radius: 6px; border: 0;
-  font-family: var(--titulos); font-weight: 600; font-size: 1.15rem; letter-spacing: .02em; white-space: nowrap; transition: background-color .2s; }
+  font-family: var(--condensada); font-weight: 600; font-size: var(--t-botao); white-space: nowrap; transition: background-color .2s; }
 .i .botao--principal { background: var(--laranja); color: var(--escuro); }
 .i .botao--principal:hover { background: var(--laranja-2); }
 
 /* ── Cabeçalho: transparente por cima da capa, escuro ao descer; menu em maiúsculas espaçadas ── */
 .i .topo { position: fixed; top: 0; left: 0; right: 0; z-index: 40; transition: background-color .25s; }
+/* A sombra de cima da Kiewit (de rgba(0,0,0,.8) a transparente), mas a descer até 1,7× a altura do cabeçalho: as
+   nossas fotografias são mais claras em cima do que as deles e, só com a altura do cabeçalho, o menu ficava abaixo de
+   4,5:1 onde a fotografia é quase branca (medido a 30 nov: 3,0:1 no pior sítio). */
+.i .topo::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--alto-topo) * 1.7); z-index: -1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, .8)); transition: opacity .25s; }
 html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
+html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 .i .topo__dentro { display: flex; align-items: center; gap: 34px; height: var(--alto-topo); }
 .i .topo__marca { display: flex; align-items: center; min-height: 44px; }
 .i .topo__marca .logo { height: 40px; width: auto; }
 .i .topo__nav { margin-left: auto; display: flex; gap: 36px; }
-.i .topo__nav a, .i .linguas summary { font-family: var(--titulos); font-weight: 500; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.i .topo__nav a, .i .linguas summary { font-family: var(--titulos); font-weight: 400; font-size: .9rem; letter-spacing: .1667em; text-transform: uppercase; color: #fff; }
 .i .topo__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
 .i .topo__nav a::after { content: ''; position: absolute; left: 0; right: .16em; bottom: 6px; height: 2px; background: var(--laranja); transform: scaleX(0); transform-origin: left; transition: transform .2s; }
 .i .topo__nav a:hover::after, .i .topo__nav a[aria-current]::after { transform: none; }
 .i .linguas { position: relative; padding-left: 28px; border-left: 1px solid rgba(255, 255, 255, .35); }
-.i .linguas summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; color: var(--laranja); }
+/* A língua em branco (como o resto do menu) e a seta em laranja: o «PT» a laranja por cima das fotografias claras
+   ficava a 1,8:1. */
+.i .linguas summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 .i .linguas summary::-webkit-details-marker { display: none; }
-.i .linguas summary::after { content: ''; width: 6px; height: 6px; margin: 0 0 4px 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.i .linguas summary::after { content: ''; width: 6px; height: 6px; margin: 0 0 4px 9px; border-right: 1.5px solid var(--laranja); border-bottom: 1.5px solid var(--laranja); transform: rotate(45deg); }
 .i .linguas ul { position: absolute; right: 0; top: calc(100% + 8px); min-width: 170px; padding: 8px 0; background: var(--preto); border: 1px solid var(--linha-escura); }
 .i .linguas a { display: block; padding: 11px 18px; color: #fff; }
 .i .linguas a:hover { color: var(--laranja); }
@@ -77,28 +104,28 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 .i .menu__topo .logo { height: 36px; width: auto; }
 .i .menu__topo button { display: inline-grid; place-items: center; width: 48px; height: 48px; margin-right: -8px; color: #fff; }
 .i .menu__nav { display: grid; margin-top: 36px; }
-.i .menu__nav a { display: flex; align-items: center; min-height: 64px; border-bottom: 1px solid var(--linha-escura); font-family: var(--titulos); font-weight: 500; font-size: 1.7rem; letter-spacing: .1em; text-transform: uppercase; }
+/* Como o menu do telemóvel da Kiewit: 16 px em maiúsculas, com 3 px entre as letras */
+.i .menu__nav a { display: flex; align-items: center; min-height: 60px; border-bottom: 1px solid var(--linha-escura); font-family: var(--titulos); font-weight: 400; font-size: 1rem; letter-spacing: .1875em; text-transform: uppercase; }
 .i .menu__nav a[aria-current] { color: var(--laranja); }
 .i .menu__linguas { display: flex; gap: 24px; margin-top: auto; font-family: var(--titulos); letter-spacing: .14em; }
 .i .menu__linguas > * { min-height: 44px; display: inline-flex; align-items: center; color: #fff; }
 .i .menu__linguas b { color: var(--laranja); }
 
 /* ── Capas: o vídeo no início, uma fotografia nas outras páginas ── */
-.i .capa { position: relative; overflow: hidden; background: var(--escuro); }
-.i .capa--video { height: 100svh; min-height: 600px; }
-.i .capa--foto { height: clamp(440px, 66svh, 680px); }
+/* A capa cresce com o texto (um título comprido, em francês, num telemóvel pequeno, não chega ao cabeçalho) */
+.i .capa { position: relative; overflow: hidden; background: var(--escuro); display: flex; align-items: flex-end; }
+.i .capa--video { min-height: max(600px, 100svh); }
+.i .capa--foto { min-height: clamp(480px, 70svh, 720px); }  /* mais perto das da Kiewit (a toda a altura) e o sobretítulo mais abaixo, onde o desvanecido já é escuro */
 .i .capa__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.i .capa__veu { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17, 17, 16, .84) 0%, rgba(17, 17, 16, .46) 40%, rgba(17, 17, 16, .25) 66%, rgba(17, 17, 16, .62) 100%); }
-.i .capa__texto { position: absolute; left: 0; right: 0; bottom: clamp(44px, 9vh, 104px); }
-.i .capa h1 { margin-top: 22px; color: #fff; font-size: clamp(2.9rem, 6.4vw, 5.9rem); line-height: .98; max-width: 14em; }
-.i .capa--foto h1 { font-size: clamp(2.6rem, 5.4vw, 4.9rem); }
+.i .capa__veu { position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0), rgb(25, 25, 25)); }
+.i .capa__texto { position: relative; padding-block: calc(var(--alto-topo) + 28px) clamp(44px, 9vh, 104px); }
+.i .capa h1 { margin-top: 22px; color: #fff; max-width: 16em; }
 /* As fotografias de topo das páginas (de telemóvel, ampliadas a toda a largura) levam um desfoque (o Renato, 30 nov):
    esconde o grão da ampliação e dá leitura ao título. Ampliadas um pouco para o bordo desfocado não mostrar o fundo. */
 .i .capa--foto .capa__fundo img { filter: blur(7px); transform: scale(1.08); }
-.i .capa__frase { margin-top: 18px; color: rgba(255, 255, 255, .9) !important; font-size: clamp(1.1rem, 1.6vw, 1.4rem); max-width: 40ch; }
+.i .capa__frase { margin-top: 18px; color: rgba(255, 255, 255, .92) !important; font-size: var(--t-entrada); font-weight: 300; line-height: 1.5; max-width: 44ch; }
 .i .capa__ligacoes { display: flex; flex-wrap: wrap; gap: 4px 40px; margin-top: 24px; }
-.i .capa__ligacoes .ligacao { font-size: 1.3rem; }
-.i .migalhas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: .95rem; color: rgba(255, 255, 255, .85); }
+.i .migalhas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: var(--t-miudo); color: rgba(255, 255, 255, .85); }
 .i .migalhas a { text-decoration: underline; text-underline-offset: 3px; color: #fff; }
 
 /* ── Secções ── */
@@ -113,14 +140,14 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 /* Separadores (serviços no início) */
 .i .separadores { display: flex; gap: 10px; margin-top: 36px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .i .separadores::-webkit-scrollbar { display: none; }
-.i .separadores button { flex: none; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .55);
-  font-family: var(--titulos); font-weight: 500; font-size: 1.15rem; color: #fff; transition: background-color .2s, color .2s, border-color .2s; }
+.i .separadores button { flex: none; min-height: 52px; padding: 2px 22px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .55);
+  font-family: var(--condensada); font-weight: 600; font-size: var(--t-separador); line-height: 1.3; color: #fff; transition: background-color .2s, color .2s, border-color .2s; }
 .i .separadores button:hover { border-color: #fff; }
 .i .separadores button[aria-selected="true"] { background: var(--laranja); border-color: var(--laranja); color: var(--escuro); }
 .i .painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: 40px; }
 .i .painel[hidden] { display: none; }
 .i .painel__foto { display: block; aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; }
-.i .painel__texto p { margin-top: 18px; max-width: 38ch; }
+.i .painel__texto p { margin-top: 18px; max-width: 38ch; font-size: var(--t-texto-menor); line-height: 1.6; }
 .i .painel__texto .ligacao { margin-top: 22px; }
 
 /* Linhas em ziguezague (obras, serviços, «quem somos», obra seguinte) */
@@ -132,18 +159,19 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 .i a.zz__foto img, .i .zz a picture img { transition: transform .5s; }
 .i a.zz__foto:hover img { transform: scale(1.03); }
 .i .zz__texto h2, .i .zz__texto h3 { margin-top: 10px; }
+.i .zz__texto h2 { font-size: var(--t-h2-bloco); }
 .i .zz__texto > p:not(.sobre) { margin-top: 16px; max-width: 40ch; }
 .i .zz__texto .ligacao { margin-top: 18px; }
 .i .zz__texto .tracos, .i .zz__texto .perfis { margin-top: 20px; }
 .i .perfis { display: grid; gap: 10px; }
-.i .perfis li { color: var(--texto-2); line-height: 1.5; padding-top: 10px; border-top: 1px solid var(--linha); }
-.i .perfis b { display: block; color: var(--texto); font-family: var(--titulos); font-weight: 500; font-size: 1.15rem; }
+.i .perfis li { color: var(--texto-2); line-height: 1.7; padding-top: 10px; border-top: 1px solid var(--linha); }
+.i .perfis b { display: block; color: var(--texto); font-family: var(--letra); font-weight: 500; }
 .i [data-obra][hidden] { display: none; }
 
 /* As vagas no início, em branco: o nome de cada vaga numa linha, com a seta */
 .i .vagas-linhas { border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 .i .vagas-linhas li + li { border-top: 1px solid var(--linha); }
-.i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--titulos); font-weight: 500; font-size: 1.3rem; color: var(--texto); }
+.i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--condensada); font-weight: 600; font-size: var(--t-ligacao); color: var(--texto); }
 
 /* Filtros das obras */
 .i .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -178,22 +206,21 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 /* Serviços: as garantias, em colunas com o traço laranja */
 .i .garantias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 4vw, 56px); }
 .i .garantias li { padding-top: 22px; border-top: 3px solid var(--laranja); }
-.i .garantias h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); }
 .i .garantias p { margin-top: 12px; }
 
 /* Carreiras: as vagas numa lista */
 .i .vagas { display: grid; margin-top: clamp(32px, 4vw, 48px); }
 .i .vaga { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; align-items: center; gap: 10px 32px; padding-block: 26px; border-top: 1px solid var(--linha); }
 .i .vagas li:last-child .vaga { border-bottom: 1px solid var(--linha); }
-.i .vaga__nome { font-family: var(--titulos); font-weight: 500; font-size: 1.55rem; line-height: 1.1; }
-.i .vaga__texto { color: var(--texto-2); line-height: 1.5; }
+.i .vaga__nome { font-family: var(--titulos); font-weight: 500; font-size: var(--t-h3); line-height: 1.2; }
+.i .vaga__texto { color: var(--texto-2); font-size: var(--t-texto-menor); line-height: 1.6; }
 .i .vaga .etiquetas { grid-column: 2; }
 .i .vaga .seta { grid-column: 3; grid-row: 1 / span 2; }
 
 /* Contactos */
 .i .canais { display: grid; gap: 22px; margin-top: 32px; }
-.i .canais dt { font-family: var(--titulos); font-size: .85rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cinza); }
-.i .canais dd { margin-top: 4px; font-size: 1.2rem; }
+.i .canais dt { font-family: var(--titulos); font-size: .9rem; letter-spacing: .1667em; text-transform: uppercase; color: var(--cinza); }
+.i .canais dd { margin-top: 4px; font-size: var(--t-texto); }
 .i .canais a { text-decoration: underline; text-decoration-color: var(--laranja); text-underline-offset: 5px; }
 .i .nota { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 
@@ -201,35 +228,35 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 .i .formulario { display: grid; gap: 20px; }
 .i .formulario__linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .i .campo { display: grid; gap: 8px; min-width: 0; border: 0; padding: 0; margin: 0; }
-.i .campo label, .i .campo legend { padding: 0; font-weight: 500; font-size: .98rem; color: var(--texto); }
+.i .campo label, .i .campo legend { padding: 0; font-weight: 400; font-size: var(--t-miudo); color: var(--texto); }
 .i .opcional { color: var(--cinza); font-weight: 400; }
-.i .campo input, .i .campo select, .i .campo textarea { width: 100%; min-height: 54px; padding: 13px 16px; border: 1.5px solid transparent; border-radius: 6px; background: var(--campo); color: var(--texto); }
+.i .campo input, .i .campo select, .i .campo textarea { width: 100%; min-height: 60px; padding: 16px; border: 1.5px solid transparent; border-radius: 6px; background: var(--campo); color: var(--texto); font-weight: 400; }
 .i .campo input:focus, .i .campo select:focus, .i .campo textarea:focus { outline: none; border-color: var(--laranja); background: #fff; }
 .i .campo textarea { resize: vertical; }
 .i .campo input[type='file'] { padding: 10px 12px; }
 .i .campo input[type='file']::file-selector-button { margin-right: 14px; padding: 9px 16px; border: 0; border-radius: 6px; background: var(--texto); color: #fff; font-weight: 600; cursor: pointer; }
-.i .campo__ajuda { font-size: .9rem; color: var(--cinza); }
+.i .campo__ajuda { font-size: var(--t-miudo); color: var(--cinza); }
 .i .escolhas legend { float: left; width: 100%; margin-bottom: 10px; }
 .i .escolhas legend + * { clear: both; }
 .i .escolhas__lista { display: flex; flex-wrap: wrap; gap: 8px; }
 .i .escolhas .escolha { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #c9c7c1; cursor: pointer;
-  font-family: var(--titulos); font-weight: 500; font-size: 1.05rem; color: var(--texto); }
+  font-family: var(--condensada); font-weight: 600; font-size: var(--t-botao); color: var(--texto); }
 .i .escolha input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .i .escolhas .escolha:has(input:checked) { background: var(--laranja); border-color: var(--laranja); color: var(--escuro); }
 .i .escolha:has(input:focus-visible) { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
-.i .consentimento { display: flex; gap: 12px; align-items: flex-start; font-size: .95rem; color: var(--texto-2); }
+.i .consentimento { display: flex; gap: 12px; align-items: flex-start; font-size: var(--t-miudo); color: var(--texto-2); }
 .i .consentimento input { accent-color: var(--laranja); width: 20px; height: 20px; margin-top: 3px; flex: none; }
 .i .consentimento a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
 .i .formulario .botao { justify-self: start; min-width: 220px; }
 .i .formulario .botao:disabled { opacity: .6; cursor: progress; }
 .i .isca { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .i .formulario__robo:empty { display: none; }
-.i .formulario__estado { font-size: .95rem; color: var(--texto-2); }
+.i .formulario__estado { font-size: var(--t-miudo); color: var(--texto-2); }
 .i .formulario__estado:empty { display: none; }
 .i .formulario__estado[data-tipo='erro'] { color: #b42318; font-weight: 500; }
 .i .formulario__ok { display: grid; gap: 14px; justify-items: start; padding: 8px 0; }
 .i .formulario__ok svg { color: var(--laranja); }
-.i .formulario__ok p { font-size: 1.2rem; color: var(--texto); }
+.i .formulario__ok p { font-size: var(--t-entrada); color: var(--texto); }
 .i .formulario__ok:focus { outline: none; }
 /* no escuro */
 .i .seccao--escura .campo label, .i .seccao--escura .campo legend { color: #fff; }
@@ -247,10 +274,10 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 
 /* ── Páginas sem capa: legais e 404 ── */
 .i .legal { padding-top: calc(var(--alto-topo) + clamp(48px, 6vw, 88px)); }
-.i .legal h1 { font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 1.04; margin-bottom: 12px; }
-.i .legal__data { margin-bottom: 32px; font-size: .95rem; color: var(--cinza); }
-.i .legal section { margin-top: 30px; }
-.i .legal h2 { font-size: 1.55rem; margin-bottom: 8px; }
+.i .legal h1 { margin-bottom: 12px; }
+.i .legal__data { margin-bottom: 32px; font-size: var(--t-miudo); color: var(--cinza); }
+.i .legal section { margin-top: clamp(36px, 4vw, 56px); }
+.i .legal h2 { margin-bottom: 12px; }
 .i .legal p + p { margin-top: 10px; }
 .i .legal ul { list-style: disc; padding-left: 22px; display: grid; gap: 6px; margin-top: 8px; color: var(--texto-2); }
 .i .legal a { color: var(--laranja-texto); text-decoration: underline; text-underline-offset: 3px; }
@@ -268,13 +295,13 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 .i .redes a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
 .i .redes a:hover { border-color: var(--laranja); color: var(--laranja); }
 .i .rodape__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 36px; padding-top: 6px; }
-.i .rodape__nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--titulos); font-weight: 500; font-size: 1.15rem; }
+.i .rodape__nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--letra); font-weight: 300; font-size: var(--t-texto); }
 .i .rodape__nav a:hover { color: var(--laranja); }
 .i .rodape__contactos { display: grid; gap: 8px; padding-top: 14px; color: var(--claro-2); text-align: right; }
 .i .rodape__contactos a { color: #fff; }
 .i .rodape__contactos a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .i .rodape__barra { background: var(--laranja); color: var(--escuro); }
-.i .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 18px 20px; font-size: .95rem; }
+.i .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 18px 20px; font-size: var(--t-texto); }
 .i .rodape__copy { font-weight: 700; white-space: nowrap; }
 .i .rodape__barra .legais a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -288,12 +315,15 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
   .i .rodape__nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
 }
 @media (max-width: 760px) {
-  .i { font-size: 1.0625rem; }
-  .i .capa__texto { bottom: 40px; }
-  .i .capa--video h1 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
-  .i .capa--foto { height: clamp(400px, 60svh, 560px); }
-  .i .capa--foto h1 { font-size: clamp(2.3rem, 10vw, 3.1rem); }
+  .i .capa__texto { padding-bottom: 40px; }
+  /* No telemóvel o texto da capa ocupa mais de metade da altura e o sobretítulo fica onde o desvanecido ainda é claro
+     (a 3,1:1 num fotograma claro do vídeo, a 360×640): o mesmo desvanecido, a começar um pouco acima da capa. */
+  .i .capa__veu { top: -45%; }
+  /* Mais alta do que antes: o título vai a 48 px (o mínimo da Kiewit) e não pode chegar ao cabeçalho */
+  .i .capa--foto { min-height: clamp(460px, 64svh, 600px); }
   .i .capa__ligacoes { flex-direction: column; gap: 0; }
+  /* No telemóvel a Kiewit troca os separadores por uma lista de 20 px: ficam as pílulas, a 20 px */
+  .i .separadores button { min-height: 48px; padding: 0 18px; font-size: 1.25rem; }
   .i .duas, .i .painel, .i .zz, .i .zz--esquerda, .i .obra-corpo { grid-template-columns: none; gap: 24px; }
   .i .zz--esquerda .zz__foto { order: 0; }
   .i .cabeca-seccao { flex-direction: column; align-items: flex-start; }
@@ -311,7 +341,13 @@ html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
   .i .rodape__nav { grid-row: auto; }
   .i .rodape__contactos { text-align: left; padding-top: 0; }
 }
-@media (max-width: 374px) { .i .topo__marca .logo, .i .menu__topo .logo { height: 32px; } }
+@media (max-width: 374px) {
+  .i .topo__marca .logo, .i .menu__topo .logo { height: 32px; }
+  /* No ecrã mais pequeno (320 px) o texto da capa começa a um quarto da altura: o desvanecido começa ainda mais acima
+     e o vídeo fica um pouco mais escuro (num fotograma claro, o sobretítulo ficava a 3,7:1) */
+  .i .capa__veu { top: -70%; }
+  .i .capa--video .capa__fundo { filter: brightness(.85); }
+}
 
 /* Acertos */
 .i a.zz__foto > picture { display: block; width: 100%; height: 100%; }

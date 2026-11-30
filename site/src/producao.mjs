@@ -148,8 +148,8 @@ ${juntar(LINGUAS.filter((l) => l !== D.l), (l) => `<meta property="og:locale:alt
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fontes/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fontes/FiraSansCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fontes/saira.woff2" as="font" type="font/woff2" crossorigin>
 ${juntar(preloads, (p) => `<link rel="preload" ${p}>\n`)}<link rel="stylesheet" href="/assets/css/base.css?v=${V.css}">
 <link rel="stylesheet" href="/assets/css/i.css?v=${V.css}">
 <script type="module" src="/assets/js/site.js?v=${V.js}"></script>
@@ -252,7 +252,9 @@ function inicio(D) {
   return pagina(D, {
     caminho: '/', atual: 'inicio', titulo: T.titulo, descricao: T.descricao,
     ld: [ORGANIZACAO, { '@type': 'WebSite', name: 'WeldStaff', url: `${DOMINIO}/`, inLanguage: D.ui.lingua.html, publisher: { '@id': ORGANIZACAO['@id'] } }],
-    preloads: [`as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
+    // A Barlow Condensed só aparece logo à vista aqui (as ligações da capa): carrega-se à frente só nesta página
+    preloads: ['href="/assets/fontes/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin',
+      `as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
       `as="image" href="/media/${R.poster}.webp" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"`],
     corpo: capa + obras + servicos + vagas, lupa: true,
   });

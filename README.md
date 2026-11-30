@@ -62,7 +62,7 @@ site/content/i18n/          textos da interface; o en, o fr e o es trazem també
 site/content/legal/         privacidade, cookies e termos, nas 4 línguas
 site/src/producao.mjs       gera as páginas, o sitemap, o robots.txt e a 404
 site/src/comum.mjs          peças comuns: fotografia, vídeo, ícones, logótipo
-site/assets/                CSS, JavaScript (menu, vídeos, formulários), fontes Fira Sans, logótipos
+site/assets/                CSS, JavaScript (menu, vídeos, formulários), letras, logótipos
 site/media/                 os originais: fotografias e vídeos das obras, e o vídeo da capa
 site/web/media/             as versões para a web (AVIF, WebP, JPEG e MP4), feitas pelo media.py
 site/publico/               vai para a raiz do site: favicons, CNAME, chave do IndexNow, og.jpg
@@ -84,6 +84,21 @@ Uma página que muda de endereço (uma obra com outro nome, por exemplo) deixa a
 `REENCAMINHAR`, no `producao.mjs`: sai uma página mínima com `noindex` que leva à nova, nas 4 línguas.
 É história: uma morada que já existiu nunca sai dali. O `producao.mjs` recusa pôr um reencaminhamento
 por cima de uma página.
+
+### Letras
+
+À maneira da Kiewit (o modelo do site): as letras deles são da Adobe (pagas), por isso usamos as livres mais
+parecidas, alojadas em `site/assets/fontes/` com a licença (SIL OFL 1.1, em `OFL.txt`):
+
+- **Saira** (no lugar da Industry): títulos, menu e sobretítulos.
+- **Archivo** (no lugar da Acumin Pro): o texto.
+- **Barlow Condensed** (no lugar da Acumin Pro Condensed): o que se carrega, isto é, as ligações com seta, os
+  separadores, os botões e as escolhas dos formulários.
+
+Os tamanhos são os da Kiewit, medidos no site deles a 30 nov 2026: estão no início do `i.css` (`--t-capa`, `--t-h2`,
+`--t-texto`…), crescem com a largura do ecrã e param no máximo a partir de ~1200 px (o título da capa vai de 48 a
+64 px, os títulos das secções de 36 a 50 px, o texto de 16 a 20 px). Um tamanho novo entra aí, não solto numa regra.
+As Fira Sans que ainda estão na pasta são da marca (o manual e as redes) e não se carregam no site.
 
 ### Fotografias e vídeos
 
