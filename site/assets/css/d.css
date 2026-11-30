@@ -232,7 +232,8 @@ html[data-desceu] .d .topo__menu { color: var(--texto); background: var(--nevoa)
 .d .escolhas legend { float: left; width: 100%; margin-bottom: 10px; }
 .d .escolhas legend + * { clear: both; }
 .d .escolhas__lista { display: flex; flex-wrap: wrap; gap: 8px; }
-.d .escolha { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #d0cfca; background: #fff; cursor: pointer; font-weight: 500; font-size: .95rem; }
+/* .d .escolhas .escolha e não .d .escolha: a regra .d .campo label (0,2,1) tirava-lhe o padding */
+.d .escolhas .escolha { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #d0cfca; background: #fff; cursor: pointer; font-weight: 500; font-size: .95rem; }
 .d .escolha input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .d .escolha:has(input:checked) { background: var(--texto); border-color: var(--texto); color: #fff; }
 .d .escolha:has(input:focus-visible) { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
