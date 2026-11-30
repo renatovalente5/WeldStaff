@@ -303,7 +303,6 @@
     }
   },
   "alts": {
-    "hospital-04": "Welding pipework next to an air handling unit",
     "hospital-05": "Welder at the top of a stepladder welding the pipework of an air handling unit",
     "hospital-06": "Installed pipework with valves and pressure gauges in the plant room",
     "hospital-07": "Finished pipework with valves and blue strainers next to the air handling units",
@@ -324,9 +323,7 @@
     "trabalho-09": "Welded and marked stainless steel pipe, with fittings alongside",
     "trabalho-10": "Weld bead on a steel pipe",
     "trabalho-11": "Masked welder TIG welding the underside of a pipe",
-    "trabalho-12": "Welder lying down, welding underneath a wall of tubes",
-    "sede-01": "The stairs up to the office in the WeldStaff warehouse, with the company sign",
-    "sede-02": "The WeldStaff office in Santa Maria da Feira"
+    "trabalho-12": "Welder lying down, welding underneath a wall of tubes"
   },
   "videos": {
     "hospital-v1": "Pipework installed by WeldStaff in a plant room",

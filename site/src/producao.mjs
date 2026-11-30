@@ -60,7 +60,7 @@ const redes = () => `<ul class="redes">${juntar(SITE.redes, (r) => `<li><a href=
 const MENU = [['obras', '/obras'], ['servicos', '/servicos'], ['carreiras', '/careers'], ['contactos', '/contactos']];
 // No início, os separadores dos serviços levam fotografias que não se repetem na página (as da página dos serviços
 // são a da capa da obra do hospital e a da faixa das vagas)
-const FOTOS_SEPARADORES = { reforco: 'hospital-04', execucao: 'hospital-13', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
+const FOTOS_SEPARADORES = { reforco: 'trabalho-12', execucao: 'hospital-13', recrutamento: 'trabalho-08', equipamentos: 'trabalho-09' };
 
 function trocaLingua(D, caminho, classe) {
   const atual = D.ui.lingua;
@@ -238,10 +238,8 @@ function inicio(D) {
   // A ordem (30 nov, «vê como é que grandes empresas desta área o fazem»): o que fazemos na capa, quem somos com os
   // factos (como os números da Kiewit e da Bilfinger), os serviços, o trabalho feito e as vagas. Faixas: capa → branco →
   // escuro → branco → branco (sem o espaço a dobrar) → rodapé preto. Só factos confirmados pelo Jorge.
-  const quem = `<section class="seccao" id="quem"><div class="dentro quem">
-  <div class="quem__texto">${traco}<h2>${esc(T.quemTitulo)}</h2>
-    <ul class="factos">${juntar(T.factos, (f) => `<li><b class="factos__valor">${esc(f.valor)}</b> <span class="factos__texto">${esc(f.texto)}</span></li>`)}</ul></div>
-  <div class="quem__fotos">${foto('sede-01', { sizes: '(min-width: 1100px) 30vw, 66vw', classe: 'quem__foto quem__foto--grande', alt: D.alt('sede-01') })}${foto('sede-02', { sizes: '(min-width: 1100px) 22vw, 48vw', classe: 'quem__foto quem__foto--pequena', alt: D.alt('sede-02') })}</div>
+  const quem = `<section class="seccao" id="quem"><div class="dentro quem"><div>${traco}<h2>${esc(T.quemTitulo)}</h2></div>
+  <ul class="factos">${juntar(T.factos, (f) => `<li><b class="factos__valor">${esc(f.valor)}</b> <span class="factos__texto">${esc(f.texto)}</span></li>`)}</ul>
 </div></section>`;
   const servicos =`<section class="seccao seccao--escura" id="servicos"><div class="dentro">${traco}<h2>${esc(T.oqueSobre)}</h2>
   <div class="separadores" role="tablist" aria-label="${esc(T.oqueSobre)}">${juntar(D.servicos, (s, i) => `<button type="button" role="tab" id="sep-${s.id}" aria-controls="pai-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${esc(s.nome)}</button>`)}</div>
@@ -279,7 +277,7 @@ function obras(D) {
 function servicos(D) {
   const T = D.ui.servicos, C = D.ui.comum;
   const pedir = `${rota(D.l, '/contactos')}#pedir`;
-  const corpo = `${capaFoto(D, 'hospital-04', T.sobre, esc(T.h1), T.frase, { foco: '55% 55%' })}
+  const corpo = `${capaFoto(D, 'trabalho-06', T.sobre, esc(T.h1), T.frase, { foco: '72% 60%' })}
 <section class="seccao"><div class="dentro">${juntar(D.servicos, (s, i) => `<article class="zz${i % 2 ? ' zz--esquerda' : ''}" id="${s.id}">
   ${foto(s.foto, { sizes: '(min-width: 760px) 48vw, 100vw', classe: 'zz__foto', lazy: i > 0, alt: D.alt(s.foto) })}
   <div class="zz__texto">${traco}<h2>${esc(s.nome)}</h2><p>${esc(s.texto)}</p>${s.id === 'reforco' ? `<ul class="perfis">${juntar(D.perfis, (p) => `<li><b>${esc(p.nome)}</b>${esc(p.texto)}</li>`)}</ul>` : ''}${ligacao(pedir, C.pedirUma)}</div>
