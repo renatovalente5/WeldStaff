@@ -13,29 +13,21 @@
     "fecharMenu": "Fechar o menu",
     "inicioAria": "WeldStaff Industrial Services, início",
     "lingua": "Língua",
-    "estasEm": "Estás em",
     "nav": {
       "obras": "Obras",
       "servicos": "Serviços",
       "carreiras": "Carreiras",
       "contactos": "Contactos"
     },
-    "pedirEquipa": "Pedir equipa",
     "pedirUma": "Pedir uma equipa",
     "procuro": "Procuro trabalho",
-    "verObra": "Ver a obra",
-    "verObras": "Ver obras",
-    "chamada": "(Chamada para a rede móvel nacional)",
     "frase": "Soldadura, tubagem e equipas industriais, em Portugal e na Europa.",
     "fotosGrande": "Fotografias em grande",
     "fechar": "Fechar",
     "anterior": "Fotografia anterior",
     "seguinte": "Fotografia seguinte",
     "rodape": {
-      "empresa": "Empresa",
-      "fale": "Fale connosco",
-      "pedir": "Pedir equipa ou orçamento",
-      "candidatura": "Enviar candidatura"
+      "empresa": "Empresa"
     },
     "legais": {
       "privacidade": "Privacidade",
@@ -61,53 +53,30 @@
         "texto": "soldadores certificados, conferidos antes de cada obra"
       }
     ],
-    "introTexto": "Reforçamos a sua obra com soldadores, tubistas e serralheiros, ou fazemos o trabalho com equipa e encarregado da WeldStaff.",
-    "carCurta": "{n} vagas abertas, em Portugal e no estrangeiro.",
+    "carCurta": {
+      "um": "{n} vaga aberta.",
+      "varios": "{n} vagas abertas, em Portugal e no estrangeiro."
+    },
     "videoAria": "Vídeo de soldadura em obra",
     "obrasSobre": "Obras",
-    "obrasTitulo": "Obras recentes",
     "todasObras": "Todas as obras",
     "oqueSobre": "O que fazemos",
-    "oqueTitulo": "Do primeiro tubo à última soldadura",
-    "oqueFrase": "Reforçamos a sua obra com profissionais certificados ou fazemos o trabalho com equipa e encarregado da WeldStaff.",
-    "verServicos": "Ver serviços",
-    "carSobre": "Carreiras",
-    "carTitulo": "Soldador/a, tubista ou serralheiro/a?",
-    "carFrase": "Temos {n} vagas abertas para obras em Portugal e no estrangeiro. Candidate-se em dois minutos, com o CV e os certificados.",
-    "verVagas": "Ver as {n} vagas"
+    "verServicos": "Ver serviços"
   },
   "obras": {
     "titulo": "Obras · WeldStaff",
     "descricao": "Trabalhos de soldadura e tubagem da equipa WeldStaff, em fotografias de obra feita.",
     "sobre": "Obras",
     "h1": "As nossas obras",
-    "frase": "Soldadura e tubagem da nossa equipa, com mais de 20 anos de ofício.",
-    "pais": "País",
-    "setor": "Setor",
-    "todosPaises": "Todos os países",
-    "todosSetores": "Todos os setores",
-    "conta1": "1 obra",
-    "contaN": "{n} obras",
-    "tambem": "Também fizemos"
-  },
-  "obra": {
-    "local": "Local",
-    "setor": "Setor",
-    "ano": "Ano",
-    "estado": "Estado",
-    "oque": "O que fizemos",
-    "fotografias": "Fotografias",
-    "seguinte": "Obra seguinte"
+    "frase": "Soldadura e tubagem da nossa equipa, com mais de 20 anos de ofício."
   },
   "servicos": {
     "titulo": "Serviços · WeldStaff",
-    "descricao": "Reforço de equipas, execução de trabalhos de soldadura e tubagem, recrutamento de soldadores e equipamentos.",
+    "descricao": "Reforço de equipas, execução de trabalhos de soldadura e tubagem, recrutamento de soldadores e fornecimento de equipamentos.",
     "sobre": "Serviços",
     "h1": "Do primeiro tubo à última soldadura",
     "frase": "Profissionais certificados para a sua obra, ou o trabalho feito por nós.",
-    "todas": "Em todas as obras",
     "todasTitulo": "Certificados e segurança desde o primeiro dia",
-    "quemSobre": "Quem somos",
     "quemTitulo": "Uma equipa de Santa Maria da Feira, em obras por toda a Europa",
     "quemTexto": "O Jorge Maia e a equipa da WeldStaff juntam mais de 20 anos de soldadura e tubagem industrial. Escolhemos cada profissional como se fosse para a nossa própria obra.",
     "falar": "Falar connosco"
@@ -118,9 +87,11 @@
     "sobre": "Carreiras",
     "h1": "Trabalhe connosco",
     "frase": "Obras em Portugal e no estrangeiro para quem gosta de trabalho bem feito.",
-    "abertas": "{n} vagas abertas",
+    "abertas": {
+      "um": "{n} vaga aberta",
+      "varios": "{n} vagas abertas"
+    },
     "escolha": "Escolha a sua vaga",
-    "candSobre": "Candidatura",
     "candTitulo": "Envie o CV e os certificados",
     "candFrase": "Escolha a vaga ou envie uma candidatura espontânea. Respondemos a quem tiver o perfil de uma obra.",
     "req": [
@@ -140,7 +111,6 @@
     "sobre": "Contactos",
     "h1": "Pedir equipa",
     "frase": "Diga-nos de quem precisa, onde e quando. Respondemos com a equipa e os prazos.",
-    "faleSobre": "Fale connosco",
     "diretos": "Contactos diretos",
     "procura": "Procura trabalho?",
     "veja": "Veja as vagas"

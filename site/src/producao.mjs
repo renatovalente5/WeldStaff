@@ -21,6 +21,8 @@ const HOJE = new Date();
 const COOKIES_MUDOU = new Date(2026, 10, 30);   // mudar quando a política de cookies mudar
 const ler = (f) => JSON.parse(readFileSync(RAIZ + f, 'utf8'));
 const trocar = (texto, valores) => texto.replace(/\{(\w+)\}/g, (_, k) => valores[k] ?? `{${k}}`);
+// «1 vaga aberta» / «6 vagas abertas»: o texto pode vir como { um, varios }
+const contar = (texto, n) => trocar(typeof texto === 'string' ? texto : texto[n === 1 ? 'um' : 'varios'], { n });
 const LIVRO = 'https://www.livroreclamacoes.pt/Inicio/';
 
 // ── O conteúdo de cada língua, já arrumado ──
@@ -64,7 +66,7 @@ const FOTOS_SEPARADORES = { reforco: 'trabalho-12', execucao: 'trabalho-04', rec
 
 function trocaLingua(D, caminho, classe) {
   const atual = D.ui.lingua;
-  return `<details class="${classe}"><summary aria-label="${esc(D.ui.comum.lingua)}: ${esc(atual.nome)}">${atual.curto}</summary><ul>${juntar(LINGUAS, (l) => {
+  return `<details class="${classe}"><summary aria-label="${esc(D.ui.comum.lingua)}${D.l === 'fr' ? '\u00a0:' : ':'} ${esc(atual.nome)}">${atual.curto}</summary><ul>${juntar(LINGUAS, (l) => {
     const u = L[l].ui.lingua;
     return `<li><a href="${rota(l, caminho)}" hreflang="${u.hreflang}" lang="${u.html}"${l === D.l ? ' aria-current="true"' : ''}>${u.nome}</a></li>`;
   })}</ul></details>`;
@@ -250,7 +252,7 @@ function inicio(D) {
   <div class="cabeca-seccao"><div>${traco}<h2>${esc(T.obrasSobre)}</h2></div>${ligacao(rota(D.l, '/obras'), T.todasObras)}</div>
   <div class="galeria galeria--inicio" data-galeria>${juntar(MEDIA.inicio, (n) => itemGaleria(D, n, '(min-width: 760px) 32vw, 50vw'))}</div>
 </div></section>`;
-  const vagas = `<section class="seccao" id="vagas"><div class="dentro duas"><div>${traco}<h2>${esc(D.ui.carreiras.h1)}</h2><p>${esc(trocar(T.carCurta, { n }))}</p></div>
+  const vagas = `<section class="seccao" id="vagas"><div class="dentro duas"><div>${traco}<h2>${esc(D.ui.carreiras.h1)}</h2><p>${esc(contar(T.carCurta, n))}</p></div>
   <ul class="vagas-linhas">${juntar(D.vagas, (v) => `<li><a href="${rota(D.l, '/careers')}?vaga=${v.id}#candidatura">${esc(v.nome)}${seta()}</a></li>`)}<li><a href="${rota(D.l, '/careers')}#candidatura">${esc(D.ui.form.espontanea)}${seta()}</a></li></ul></div>
 </section>`;
   return pagina(D, {
@@ -296,7 +298,7 @@ function servicos(D) {
 function carreiras(D) {
   const T = D.ui.carreiras, n = D.vagas.length;
   const corpo = `${capaFoto(D, 'trabalho-08', T.sobre, esc(T.h1), T.frase, { foco: '50% 45%' })}
-<section class="seccao"><div class="dentro">${traco}<h2>${esc(T.escolha)}</h2><p class="vagas__conta">${esc(trocar(T.abertas, { n }))}</p>
+<section class="seccao"><div class="dentro">${traco}<h2>${esc(T.escolha)}</h2><p class="vagas__conta">${esc(contar(T.abertas, n))}</p>
   <ul class="vagas">${juntar(D.vagas, (v) => `<li><a class="vaga" href="#candidatura" data-vaga="${v.id}"><span class="vaga__nome">${esc(v.nome)}</span><span class="vaga__texto">${esc(v.texto)}</span><span class="etiquetas">${juntar(v.etiquetas, etiqueta)}</span>${seta(22)}</a></li>`)}</ul>
 </div></section>
 <section class="seccao seccao--escura" id="candidatura"><div class="dentro duas">

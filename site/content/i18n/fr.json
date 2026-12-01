@@ -13,35 +13,27 @@
     "fecharMenu": "Fermer le menu",
     "inicioAria": "WeldStaff Industrial Services, accueil",
     "lingua": "Langue",
-    "estasEm": "Vous êtes ici",
     "nav": {
       "obras": "Réalisations",
       "servicos": "Services",
       "carreiras": "Carrières",
       "contactos": "Contact"
     },
-    "pedirEquipa": "Demander une équipe",
     "pedirUma": "Demander une équipe",
     "procuro": "Je cherche du travail",
-    "verObra": "Voir la réalisation",
-    "verObras": "Voir les réalisations",
-    "chamada": "(Appel vers le réseau mobile national)",
     "frase": "Soudage, tuyauterie et équipes industrielles, au Portugal et en Europe.",
     "fotosGrande": "Photos en grand",
     "fechar": "Fermer",
     "anterior": "Photo précédente",
     "seguinte": "Photo suivante",
     "rodape": {
-      "empresa": "Entreprise",
-      "fale": "Nous contacter",
-      "pedir": "Demander une équipe ou un devis",
-      "candidatura": "Envoyer une candidature"
+      "empresa": "Entreprise"
     },
     "legais": {
       "privacidade": "Confidentialité",
       "cookies": "Cookies",
       "termos": "Conditions",
-      "livro": "Livre de Réclamations"
+      "livro": "Livre de réclamations"
     }
   },
   "inicio": {
@@ -61,70 +53,49 @@
         "texto": "soudeurs certifiés, vérifiés avant chaque chantier"
       }
     ],
-    "introTexto": "Nous renforçons votre chantier avec des soudeurs, tuyauteurs et chaudronniers, ou réalisons le travail avec une équipe et un chef d'équipe WeldStaff.",
-    "carCurta": "{n} postes ouverts, au Portugal et à l'étranger.",
-    "videoAria": "Vidéo de soudage",
+    "carCurta": {
+      "um": "{n} poste ouvert.",
+      "varios": "{n} postes ouverts, au Portugal et à l'étranger."
+    },
+    "videoAria": "Vidéo de soudage sur chantier",
     "obrasSobre": "Réalisations",
-    "obrasTitulo": "Réalisations récentes",
     "todasObras": "Toutes les réalisations",
     "oqueSobre": "Ce que nous faisons",
-    "oqueTitulo": "Du premier tube à la dernière soudure",
-    "oqueFrase": "Nous renforçons votre chantier avec des professionnels certifiés, ou réalisons les travaux avec une équipe et un chef d'équipe WeldStaff.",
-    "verServicos": "Voir les services",
-    "carSobre": "Carrières",
-    "carTitulo": "Soudeur, tuyauteur ou chaudronnier ?",
-    "carFrase": "Nous avons {n} postes ouverts sur des chantiers au Portugal et à l'étranger. Postulez en deux minutes avec votre CV et vos certificats.",
-    "verVagas": "Voir les {n} postes"
+    "verServicos": "Voir les services"
   },
   "obras": {
     "titulo": "Réalisations · WeldStaff",
     "descricao": "Travaux de soudage et de tuyauterie de l'équipe WeldStaff, en photos de chantiers réalisés.",
     "sobre": "Réalisations",
     "h1": "Nos réalisations",
-    "frase": "Soudage et tuyauterie par notre équipe, avec plus de 20 ans de métier.",
-    "pais": "Pays",
-    "setor": "Secteur",
-    "todosPaises": "Tous les pays",
-    "todosSetores": "Tous les secteurs",
-    "conta1": "1 réalisation",
-    "contaN": "{n} réalisations",
-    "tambem": "Nous avons aussi réalisé"
-  },
-  "obra": {
-    "local": "Lieu",
-    "setor": "Secteur",
-    "ano": "Année",
-    "estado": "Statut",
-    "oque": "Ce que nous avons fait",
-    "fotografias": "Photos",
-    "seguinte": "Réalisation suivante"
+    "frase": "Soudage et tuyauterie par notre équipe, avec plus de 20 ans de métier."
   },
   "servicos": {
     "titulo": "Services · WeldStaff",
-    "descricao": "Renfort d'équipes, travaux de soudage et de tuyauterie, recrutement de soudeurs et équipements.",
+    "descricao": "Renfort d'équipes, travaux de soudage et de tuyauterie, recrutement de soudeurs et fourniture d'équipements.",
     "sobre": "Services",
     "h1": "Du premier tube à la dernière soudure",
-    "frase": "Des professionnels certifiés pour votre chantier, ou les travaux réalisés par nous.",
-    "todas": "Sur chaque chantier",
-    "todasTitulo": "Certifiés et en sécurité dès le premier jour",
-    "quemSobre": "Qui sommes-nous",
+    "frase": "Des professionnels certifiés pour votre chantier, ou les travaux réalisés par nos soins.",
+    "todasTitulo": "Certifications et sécurité dès le premier jour",
     "quemTitulo": "Une équipe de Santa Maria da Feira, sur des chantiers dans toute l'Europe",
-    "quemTexto": "Jorge Maia et l'équipe WeldStaff réunissent plus de 20 ans de soudage et de tuyauterie industriels. Nous choisissons chaque professionnel comme pour notre propre chantier.",
+    "quemTexto": "Jorge Maia et l'équipe WeldStaff cumulent plus de 20 ans d'expérience en soudage et en tuyauterie industriels. Nous choisissons chaque professionnel comme pour notre propre chantier.",
     "falar": "Nous contacter"
   },
   "carreiras": {
     "titulo": "Carrières · WeldStaff",
-    "descricao": "Offres pour soudeurs, tuyauteurs et chaudronniers sur des chantiers au Portugal et à l'étranger. Postulez avec votre CV et vos certificats.",
+    "descricao": "Offres d'emploi pour soudeurs, tuyauteurs et chaudronniers sur des chantiers au Portugal et à l'étranger. Postulez avec votre CV et vos certificats.",
     "sobre": "Carrières",
     "h1": "Travaillez avec nous",
     "frase": "Des chantiers au Portugal et à l'étranger pour ceux qui aiment le travail bien fait.",
-    "abertas": "{n} postes ouverts",
+    "abertas": {
+      "um": "{n} poste ouvert",
+      "varios": "{n} postes ouverts"
+    },
     "escolha": "Choisissez votre poste",
-    "candSobre": "Candidature",
     "candTitulo": "Envoyez votre CV et vos certificats",
     "candFrase": "Choisissez un poste ou envoyez une candidature spontanée. Nous répondons aux profils qui correspondent à un chantier.",
     "req": [
-      "Certificats de soudage (EN ISO 9606-1)",
+      "Certificats de qualification de soudeur (EN ISO 9606-1)",
       "Documents pour travailler dans l'UE",
       "Expérience de chantier"
     ]
@@ -139,27 +110,26 @@
     "descricao": "Demandez une équipe de soudeurs et tuyauteurs ou un devis pour votre chantier. Téléphone, e-mail et adresse de WeldStaff.",
     "sobre": "Contact",
     "h1": "Demander une équipe",
-    "frase": "Dites-nous de qui vous avez besoin, où et quand. Nous répondons avec l'équipe et les délais.",
-    "faleSobre": "Écrivez-nous",
+    "frase": "Dites-nous de qui vous avez besoin, où et quand. Nous vous proposons une équipe et des délais.",
     "diretos": "Contacts directs",
-    "procura": "Vous cherchez du travail ?",
+    "procura": "Vous cherchez du travail\u00a0?",
     "veja": "Voir les postes"
   },
   "form": {
-    "deQuem": "De qui avez-vous besoin ?",
-    "local": "Où se trouve le chantier ?",
+    "deQuem": "De qui avez-vous besoin\u00a0?",
+    "local": "Où se trouve le chantier\u00a0?",
     "localEx": "Ville et pays",
-    "inicio": "Quand commence-t-il ?",
-    "inicioEx": "Ex. : mars 2027",
+    "inicio": "Quand commence-t-il\u00a0?",
+    "inicioEx": "Ex.\u00a0: mars 2027",
     "pormenores": "Plus de détails",
-    "pormenoresEx": "Combien de personnes, procédés de soudage, matériaux, durée…",
+    "pormenoresEx": "Nombre de personnes, procédés de soudage, matériaux, durée…",
     "opcional": "(facultatif)",
     "empresa": "Entreprise",
     "seuNome": "Votre nom",
-    "nome": "Nom",
+    "nome": "Nom et prénom",
     "email": "E-mail",
     "telefone": "Téléphone",
-    "consentPedido": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que mes données soient utilisées pour répondre à cette demande.",
+    "consentPedido": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que mes données soient traitées pour répondre à cette demande.",
     "enviarPedido": "Envoyer la demande",
     "vaga": "Poste",
     "espontanea": "Candidature spontanée",
@@ -167,15 +137,15 @@
     "ficheirosAjuda": "Jusqu'à 3 fichiers (PDF, Word ou photo), 5 Mo chacun.",
     "consentCand": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que ma candidature soit conservée pendant 12 mois.",
     "enviarCand": "Envoyer la candidature",
-    "aVerificar": "Vérification que vous n'êtes pas un robot…",
+    "aVerificar": "Vérification anti-robot en cours…",
     "aEnviar": "Envoi en cours…",
-    "okPedido": "Merci ! Nous avons bien reçu votre demande et nous répondrons avec l'équipe et les délais.",
-    "okCand": "Merci ! Nous avons bien reçu votre candidature.",
+    "okPedido": "Merci\u00a0! Nous avons bien reçu votre demande et nous vous proposerons une équipe et des délais.",
+    "okCand": "Merci\u00a0! Nous avons bien reçu votre candidature.",
     "erro": "L'envoi a échoué. Réessayez ou écrivez à geral@weldstaff.pt.",
     "erroBot": "La vérification anti-spam n'a pas répondu. Réessayez.",
     "erroMuitos": "Envoyez 3 fichiers au maximum.",
-    "erroGrande": "« {f} » dépasse 5 Mo.",
-    "erroTipo": "« {f} » n'est pas accepté. Envoyez un PDF, un fichier Word ou une photo.",
+    "erroGrande": "«\u00a0{f}\u00a0» dépasse 5 Mo.",
+    "erroTipo": "«\u00a0{f}\u00a0» n'est pas accepté. Envoyez un PDF, un fichier Word ou une photo.",
     "naoPreencher": "Ne pas remplir"
   },
   "naoExiste": {
@@ -184,7 +154,7 @@
     "voltar": "Retour à l'accueil"
   },
   "legal": {
-    "atualizado": "Dernière mise à jour : {mes}",
+    "atualizado": "Dernière mise à jour\u00a0: {mes}",
     "meses": [
       "janvier",
       "février",
@@ -205,11 +175,11 @@
     "servicos": {
       "reforco": {
         "nome": "Renfort d'équipes",
-        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer votre chantier, aussi longtemps que nécessaire."
+        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer vos équipes sur chantier, aussi longtemps que nécessaire."
       },
       "execucao": {
         "nome": "Exécution de travaux",
-        "texto": "Montage de tuyauteries, soudage et supports, avec une équipe et un chef d'équipe WeldStaff."
+        "texto": "Montage de tuyauteries, soudage et supportage, avec une équipe et un chef d'équipe WeldStaff."
       },
       "recrutamento": {
         "nome": "Recrutement",
@@ -271,7 +241,7 @@
       },
       "tubistas": {
         "nome": "Tuyauteur (H/F)",
-        "texto": "Montage de tuyauteries industrielles sur des projets suivis.",
+        "texto": "Montage de tuyauteries industrielles sur des missions de longue durée.",
         "etiquetas": [
           "Tuyauterie",
           "Longue durée"
@@ -313,11 +283,11 @@
     "trabalho-01": "Tuyauteries jaunes installées au plafond d'un local technique",
     "trabalho-02": "Soudure d'un tube de grand diamètre sur une bride",
     "trabalho-03": "Soudeur meulant une bride, au milieu des étincelles",
-    "trabalho-04": "Silos en inox vus d’en bas, contre le ciel",
+    "trabalho-04": "Silos en inox vus d'en bas, sur fond de ciel",
     "trabalho-05": "Cordon de soudure sur une bride de grand diamètre",
     "trabalho-06": "Soudeur au travail entre les tubes d'une chaudière",
     "trabalho-07": "Soudure bout à bout entre un tube et une bride",
-    "trabalho-08": "Soudeur soudant sous une structure de tubes",
+    "trabalho-08": "Soudeur au travail sous une structure de tubes",
     "trabalho-09": "Tube inox soudé et marqué, avec des raccords à côté",
     "trabalho-10": "Cordon de soudure sur un tube en acier",
     "trabalho-12": "Soudeur allongé, en train de souder sous une paroi de tubes"

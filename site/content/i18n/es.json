@@ -13,35 +13,27 @@
     "fecharMenu": "Cerrar el menú",
     "inicioAria": "WeldStaff Industrial Services, inicio",
     "lingua": "Idioma",
-    "estasEm": "Está en",
     "nav": {
       "obras": "Obras",
       "servicos": "Servicios",
       "carreiras": "Empleo",
       "contactos": "Contacto"
     },
-    "pedirEquipa": "Solicitar equipo",
     "pedirUma": "Solicitar un equipo",
     "procuro": "Busco trabajo",
-    "verObra": "Ver la obra",
-    "verObras": "Ver obras",
-    "chamada": "(Llamada a la red móvil nacional)",
-    "frase": "Soldadura, tubería y equipos industriales, en Portugal y en Europa.",
+    "frase": "Soldadura, tubería y profesionales para la industria, en Portugal y en Europa.",
     "fotosGrande": "Fotos en grande",
     "fechar": "Cerrar",
     "anterior": "Foto anterior",
     "seguinte": "Foto siguiente",
     "rodape": {
-      "empresa": "Empresa",
-      "fale": "Contacto",
-      "pedir": "Solicitar equipo o presupuesto",
-      "candidatura": "Enviar candidatura"
+      "empresa": "Empresa"
     },
     "legais": {
       "privacidade": "Privacidad",
       "cookies": "Cookies",
       "termos": "Términos",
-      "livro": "Libro de Reclamaciones"
+      "livro": "Libro de reclamaciones"
     }
   },
   "inicio": {
@@ -61,55 +53,32 @@
         "texto": "soldadores certificados, comprobados antes de cada obra"
       }
     ],
-    "introTexto": "Reforzamos su obra con soldadores, tuberos y caldereros, o hacemos el trabajo con equipo y encargado de WeldStaff.",
-    "carCurta": "{n} vacantes abiertas, en Portugal y en el extranjero.",
-    "videoAria": "Vídeo de soldadura",
+    "carCurta": {
+      "um": "{n} vacante abierta.",
+      "varios": "{n} vacantes abiertas, en Portugal y en el extranjero."
+    },
+    "videoAria": "Vídeo de soldadura en obra",
     "obrasSobre": "Obras",
-    "obrasTitulo": "Obras recientes",
     "todasObras": "Todas las obras",
     "oqueSobre": "Lo que hacemos",
-    "oqueTitulo": "Del primer tubo a la última soldadura",
-    "oqueFrase": "Reforzamos su obra con profesionales certificados o hacemos el trabajo con equipo y encargado de WeldStaff.",
-    "verServicos": "Ver servicios",
-    "carSobre": "Empleo",
-    "carTitulo": "¿Soldador/a, tubero/a o calderero/a?",
-    "carFrase": "Tenemos {n} vacantes abiertas para obras en Portugal y en el extranjero. Inscríbase en dos minutos, con su CV y sus certificados.",
-    "verVagas": "Ver las {n} vacantes"
+    "verServicos": "Ver servicios"
   },
   "obras": {
     "titulo": "Obras · WeldStaff",
     "descricao": "Trabajos de soldadura y tubería del equipo WeldStaff, en fotos de obra terminada.",
     "sobre": "Obras",
     "h1": "Nuestras obras",
-    "frase": "Soldadura y tubería de nuestro equipo, con más de 20 años de oficio.",
-    "pais": "País",
-    "setor": "Sector",
-    "todosPaises": "Todos los países",
-    "todosSetores": "Todos los sectores",
-    "conta1": "1 obra",
-    "contaN": "{n} obras",
-    "tambem": "También hemos hecho"
-  },
-  "obra": {
-    "local": "Lugar",
-    "setor": "Sector",
-    "ano": "Año",
-    "estado": "Estado",
-    "oque": "Lo que hicimos",
-    "fotografias": "Fotos",
-    "seguinte": "Obra siguiente"
+    "frase": "Soldadura y tubería de nuestro equipo, con más de 20 años de oficio."
   },
   "servicos": {
     "titulo": "Servicios · WeldStaff",
-    "descricao": "Refuerzo de equipos, trabajos de soldadura y tubería, selección de soldadores y equipos.",
+    "descricao": "Refuerzo de equipos, trabajos de soldadura y tubería, selección de soldadores y suministro de equipamiento.",
     "sobre": "Servicios",
     "h1": "Del primer tubo a la última soldadura",
     "frase": "Profesionales certificados para su obra, o el trabajo hecho por nosotros.",
-    "todas": "En todas las obras",
     "todasTitulo": "Certificados y seguridad desde el primer día",
-    "quemSobre": "Quiénes somos",
     "quemTitulo": "Un equipo de Santa Maria da Feira, en obras por toda Europa",
-    "quemTexto": "Jorge Maia y el equipo de WeldStaff suman más de 20 años de soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
+    "quemTexto": "Jorge Maia y el equipo de WeldStaff suman más de 20 años de experiencia en soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
     "falar": "Hablar con nosotros"
   },
   "carreiras": {
@@ -118,11 +87,13 @@
     "sobre": "Empleo",
     "h1": "Trabaje con nosotros",
     "frase": "Obras en Portugal y en el extranjero para quien disfruta del trabajo bien hecho.",
-    "abertas": "{n} vacantes abiertas",
+    "abertas": {
+      "um": "{n} vacante abierta",
+      "varios": "{n} vacantes abiertas"
+    },
     "escolha": "Elija su vacante",
-    "candSobre": "Candidatura",
     "candTitulo": "Envíe su CV y sus certificados",
-    "candFrase": "Elija la vacante o envíe una candidatura espontánea. Respondemos a quien tenga el perfil de una obra.",
+    "candFrase": "Elija la vacante o envíe una candidatura espontánea. Respondemos a quienes encajen en el perfil de alguna obra.",
     "req": [
       "Certificados de soldadura (EN ISO 9606-1)",
       "Documentos para trabajar en la UE",
@@ -132,15 +103,14 @@
   "contactos": {
     "rotulos": {
       "telefone": "Teléfono",
-      "email": "Email",
+      "email": "Correo electrónico",
       "morada": "Dirección"
     },
     "titulo": "Contacto · WeldStaff",
     "descricao": "Solicite un equipo de soldadores y tuberos o un presupuesto para su obra. Teléfono, correo y dirección de WeldStaff.",
     "sobre": "Contacto",
-    "h1": "Solicitar equipo",
+    "h1": "Solicitar un equipo",
     "frase": "Díganos a quién necesita, dónde y cuándo. Respondemos con el equipo y los plazos.",
-    "faleSobre": "Hable con nosotros",
     "diretos": "Contacto directo",
     "procura": "¿Busca trabajo?",
     "veja": "Vea las vacantes"
@@ -159,17 +129,17 @@
     "nome": "Nombre",
     "email": "Correo electrónico",
     "telefone": "Teléfono",
-    "consentPedido": "He leído la <a href=\"{privacidade}\">Política de Privacidad</a> y acepto que traten mis datos para responder a esta solicitud.",
+    "consentPedido": "He leído la <a href=\"{privacidade}\">Política de privacidad</a> y acepto que traten mis datos para responder a esta solicitud.",
     "enviarPedido": "Enviar solicitud",
     "vaga": "Vacante",
     "espontanea": "Candidatura espontánea",
     "ficheiros": "CV y certificados",
     "ficheirosAjuda": "Hasta 3 archivos (PDF, Word o foto), 5 MB cada uno.",
-    "consentCand": "He leído la <a href=\"{privacidade}\">Política de Privacidad</a> y acepto que guarden mi candidatura durante 12 meses.",
+    "consentCand": "He leído la <a href=\"{privacidade}\">Política de privacidad</a> y acepto que guarden mi candidatura durante 12 meses.",
     "enviarCand": "Enviar candidatura",
     "aVerificar": "Comprobando que no es un robot…",
     "aEnviar": "Enviando…",
-    "okPedido": "¡Gracias! Hemos recibido su solicitud y respondemos con el equipo y los plazos.",
+    "okPedido": "¡Gracias! Hemos recibido su solicitud. Le responderemos con el equipo y los plazos.",
     "okCand": "¡Gracias! Hemos recibido su candidatura.",
     "erro": "No se ha podido enviar. Inténtelo de nuevo o escriba a geral@weldstaff.pt.",
     "erroBot": "La verificación antispam no ha respondido. Inténtelo de nuevo.",
@@ -209,14 +179,14 @@
       },
       "execucao": {
         "nome": "Ejecución de trabajos",
-        "texto": "Montaje de tuberías, soldadura y soportes, con equipo y encargado de WeldStaff."
+        "texto": "Montaje de tuberías, soldadura y soportes, con un equipo y un encargado de WeldStaff."
       },
       "recrutamento": {
         "nome": "Selección de personal",
         "texto": "Seleccionamos y evaluamos profesionales certificados para las vacantes de su empresa."
       },
       "equipamentos": {
-        "nome": "Equipos y consumibles",
+        "nome": "Material y consumibles",
         "texto": "Máquinas de soldar, protecciones y consumibles para su taller u obra."
       }
     },
@@ -271,15 +241,15 @@
       },
       "tubistas": {
         "nome": "Tubero/a",
-        "texto": "Montaje de tubería industrial en proyectos de continuidad.",
+        "texto": "Montaje de tubería industrial en proyectos con continuidad.",
         "etiquetas": [
           "Tubería",
           "Larga duración"
         ]
       },
       "encarregado-tubagem": {
-        "nome": "Encargado/a de tuberías",
-        "texto": "Liderazgo de equipo, lectura de isométricos y plazos.",
+        "nome": "Encargado/a de tubería",
+        "texto": "Liderazgo de equipo, lectura de isométricos y cumplimiento de plazos.",
         "etiquetas": [
           "Tubería",
           "Mando"
@@ -294,7 +264,7 @@
         ]
       },
       "administrativo": {
-        "nome": "Asistente administrativo/a",
+        "nome": "Auxiliar administrativo/a",
         "texto": "Apoyo administrativo y gestión documental, en la oficina.",
         "etiquetas": [
           "Oficina"
@@ -317,7 +287,7 @@
     "trabalho-05": "Cordón de soldadura en una brida de gran diámetro",
     "trabalho-06": "Soldador trabajando entre los tubos de una caldera",
     "trabalho-07": "Soldadura a tope entre un tubo y una brida",
-    "trabalho-08": "Soldador soldando bajo una estructura de tubos",
+    "trabalho-08": "Soldador trabajando bajo una estructura de tubos",
     "trabalho-09": "Tubo de acero inoxidable soldado y marcado, con accesorios al lado",
     "trabalho-10": "Cordón de soldadura en un tubo de acero",
     "trabalho-12": "Soldador tumbado soldando por debajo de una pared de tubos"

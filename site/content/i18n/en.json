@@ -13,29 +13,21 @@
     "fecharMenu": "Close menu",
     "inicioAria": "WeldStaff Industrial Services, home",
     "lingua": "Language",
-    "estasEm": "You are here",
     "nav": {
       "obras": "Projects",
       "servicos": "Services",
       "carreiras": "Careers",
       "contactos": "Contact"
     },
-    "pedirEquipa": "Request a team",
     "pedirUma": "Request a team",
     "procuro": "I'm looking for work",
-    "verObra": "View project",
-    "verObras": "See projects",
-    "chamada": "(Call charged at the national mobile rate)",
     "frase": "Industrial welding, piping and teams, in Portugal and across Europe.",
     "fotosGrande": "Large photos",
     "fechar": "Close",
     "anterior": "Previous photo",
     "seguinte": "Next photo",
     "rodape": {
-      "empresa": "Company",
-      "fale": "Get in touch",
-      "pedir": "Request a team or a quote",
-      "candidatura": "Send an application"
+      "empresa": "Company"
     },
     "legais": {
       "privacidade": "Privacy",
@@ -45,7 +37,7 @@
     }
   },
   "inicio": {
-    "titulo": "WeldStaff · Welders, pipefitters and industrial piping projects",
+    "titulo": "WeldStaff · Welders, pipefitters and industrial piping work",
     "descricao": "Welders, pipefitters and steel fabricators for your project, and industrial welding and piping work in Portugal and across Europe.",
     "sobre": "Industrial services",
     "h1": "Welding. Piping. Teams.",
@@ -53,7 +45,7 @@
     "quemTitulo": "From Santa Maria da Feira to projects in Portugal and across Europe",
     "factos": [
       {
-        "valor": "+20",
+        "valor": "20+",
         "texto": "years of industrial welding and piping"
       },
       {
@@ -61,55 +53,32 @@
         "texto": "certified welders, checked before every job"
       }
     ],
-    "introTexto": "We reinforce your project with welders, pipefitters and steel fabricators, or carry out the work with a WeldStaff team and foreman.",
-    "carCurta": "{n} open positions, in Portugal and abroad.",
-    "videoAria": "Welding video",
+    "carCurta": {
+      "um": "{n} open position.",
+      "varios": "{n} open positions, in Portugal and abroad."
+    },
+    "videoAria": "Video of welding on site",
     "obrasSobre": "Projects",
-    "obrasTitulo": "Recent projects",
     "todasObras": "All projects",
     "oqueSobre": "What we do",
-    "oqueTitulo": "From the first pipe to the last weld",
-    "oqueFrase": "We reinforce your project with certified professionals, or carry out the work with a WeldStaff team and foreman.",
-    "verServicos": "See services",
-    "carSobre": "Careers",
-    "carTitulo": "Welder, pipefitter or steel fabricator?",
-    "carFrase": "We have {n} open positions on projects in Portugal and abroad. Apply in two minutes with your CV and certificates.",
-    "verVagas": "See the {n} positions"
+    "verServicos": "See services"
   },
   "obras": {
     "titulo": "Projects · WeldStaff",
-    "descricao": "Welding and piping work by the WeldStaff team, in photos of finished jobs.",
+    "descricao": "Photos of welding and piping work carried out by the WeldStaff team.",
     "sobre": "Projects",
     "h1": "Our projects",
-    "frase": "Welding and piping by our team, with over 20 years in the trade.",
-    "pais": "Country",
-    "setor": "Sector",
-    "todosPaises": "All countries",
-    "todosSetores": "All sectors",
-    "conta1": "1 project",
-    "contaN": "{n} projects",
-    "tambem": "We have also worked on"
-  },
-  "obra": {
-    "local": "Location",
-    "setor": "Sector",
-    "ano": "Year",
-    "estado": "Status",
-    "oque": "What we did",
-    "fotografias": "Photos",
-    "seguinte": "Next project"
+    "frase": "Welding and piping by our team, with over 20 years in the trade."
   },
   "servicos": {
     "titulo": "Services · WeldStaff",
-    "descricao": "Team reinforcement, welding and piping work, welder recruitment and equipment.",
+    "descricao": "Team reinforcement, welding and piping work, welder recruitment and equipment supply.",
     "sobre": "Services",
     "h1": "From the first pipe to the last weld",
-    "frase": "Certified professionals for your project, or the work done by us.",
-    "todas": "On every job",
+    "frase": "Certified professionals for your project, or the work done by our own team.",
     "todasTitulo": "Certified and safe from day one",
-    "quemSobre": "About us",
     "quemTitulo": "A team from Santa Maria da Feira, working across Europe",
-    "quemTexto": "Jorge Maia and the WeldStaff team bring together more than 20 years of industrial welding and piping. We choose every professional as if it were for our own project.",
+    "quemTexto": "Jorge Maia and the WeldStaff team bring together more than 20 years of experience in industrial welding and piping. We choose every professional as if it were for our own project.",
     "falar": "Talk to us"
   },
   "carreiras": {
@@ -118,14 +87,16 @@
     "sobre": "Careers",
     "h1": "Work with us",
     "frase": "Projects in Portugal and abroad for people who like a job well done.",
-    "abertas": "{n} open positions",
+    "abertas": {
+      "um": "{n} open position",
+      "varios": "{n} open positions"
+    },
     "escolha": "Choose your position",
-    "candSobre": "Application",
     "candTitulo": "Send your CV and certificates",
     "candFrase": "Choose a position or send an open application. We reply to candidates whose profile fits a project.",
     "req": [
       "Welding certificates (EN ISO 9606-1)",
-      "Documents to work in the EU",
+      "Right to work in the EU",
       "On-site experience"
     ]
   },
@@ -140,8 +111,7 @@
     "sobre": "Contact",
     "h1": "Request a team",
     "frase": "Tell us who you need, where and when. We'll reply with the team and the timing.",
-    "faleSobre": "Get in touch",
-    "diretos": "Direct contacts",
+    "diretos": "Contact details",
     "procura": "Looking for work?",
     "veja": "See open positions"
   },
@@ -205,10 +175,10 @@
     "servicos": {
       "reforco": {
         "nome": "Team reinforcement",
-        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your project, for as long as you need."
+        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your team on site, for as long as you need."
       },
       "execucao": {
-        "nome": "Contract work",
+        "nome": "Project execution",
         "texto": "Piping installation, welding and supports, with a WeldStaff team and foreman."
       },
       "recrutamento": {
@@ -223,7 +193,7 @@
     "perfis": {
       "soldadores": {
         "nome": "Welders",
-        "texto": "TIG, MIG/MAG and stick, on stainless and carbon steel."
+        "texto": "TIG, MIG/MAG and MMA (stick), on stainless and carbon steel."
       },
       "tubistas": {
         "nome": "Pipefitters",
@@ -278,7 +248,7 @@
         ]
       },
       "encarregado-tubagem": {
-        "nome": "Piping foreman",
+        "nome": "Piping supervisor",
         "texto": "Team leadership, reading isometrics and meeting deadlines.",
         "etiquetas": [
           "Piping",
@@ -312,12 +282,12 @@
     "hospital-14": "Vertical pipework with valves next to an air handling unit",
     "trabalho-01": "Yellow pipework installed along the ceiling of a plant room",
     "trabalho-02": "Weld joining a large-diameter pipe to a flange",
-    "trabalho-03": "Welder grinding a flange among sparks",
+    "trabalho-03": "Welder grinding a flange, sparks flying",
     "trabalho-04": "Stainless steel silos seen from below against the sky",
     "trabalho-05": "Weld bead on a large-diameter flange",
     "trabalho-06": "Welder working among the tubes of a boiler",
     "trabalho-07": "Butt weld between a pipe and a flange",
-    "trabalho-08": "Welder welding underneath a pipe structure",
+    "trabalho-08": "Welder at work beneath a pipe structure",
     "trabalho-09": "Welded and marked stainless steel pipe, with fittings alongside",
     "trabalho-10": "Weld bead on a steel pipe",
     "trabalho-12": "Welder lying down, welding underneath a wall of tubes"

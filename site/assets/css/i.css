@@ -315,6 +315,8 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .rodape__contactos { display: grid; gap: 8px; padding-top: 14px; color: var(--claro-2); text-align: right; }
 .i .rodape__contactos a { color: #fff; }
 .i .rodape__contactos a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* A nota da chamada por baixo do número e, se não couber, parte (em francês, a 1024 px, passava 11 px do ecrã) */
+.i .rodape__contactos .chamada { display: block; white-space: normal; }
 .i .rodape__barra { background: var(--laranja); color: var(--escuro); }
 .i .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 18px 20px; font-size: var(--t-miudo); }  /* 15 px: a 20 px ficava grande (o Renato, 1 dez) */
 .i .rodape__copy { font-weight: 700; white-space: nowrap; }

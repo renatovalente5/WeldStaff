@@ -5,16 +5,16 @@
   "seccoes": [
    {
     "titulo": "1. Data Controller",
-    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>Tax ID (NIF): 519246160<br>Address: Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>"
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>Tax ID (NIF): 519246160<br>Address: Rua Vasco da Gama, n.º 218, 3700-569 Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a>"
    },
    {
     "titulo": "2. Personal Data Collected",
-    "intro": "When using this website, we may collect the following personal data:",
+    "intro": "When you use this website, we may collect the following personal data:",
     "itens": [
      "Name",
      "Email address",
      "Phone number",
-     "Content of messages sent via the contact form",
+     "Content of messages sent via our forms",
      "CV and certificates (for job applications)",
      "Browsing data (IP address, browser type, pages visited)"
     ]
@@ -37,7 +37,7 @@
    },
    {
     "titulo": "6. Data Sharing",
-    "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g., website hosting, email service) or when required by law."
+    "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g. website hosting, email service) or when required by law."
    },
    {
     "titulo": "7. Data Subject Rights",
@@ -48,13 +48,14 @@
      "Request rectification of inaccurate data",
      "Request erasure of your data (\"right to be forgotten\")",
      "Request restriction of processing",
-     "Data portability",
-     "Object to processing"
+     "Request portability of your data",
+     "Object to processing",
+     "Withdraw your consent at any time, without affecting the lawfulness of processing carried out before its withdrawal"
     ]
    },
    {
     "titulo": "8. Security",
-    "texto": "We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, loss, or destruction, including SSL/TLS encryption and secure storage."
+    "texto": "We implement appropriate technical and organisational measures to protect your personal data against unauthorised access, loss, or destruction, including SSL/TLS encryption and secure storage."
    },
    {
     "titulo": "9. Supervisory Authority",
@@ -65,7 +66,7 @@
     "texto": "We reserve the right to update this privacy policy at any time. The date of the last update will always be indicated at the top of this page."
    }
   ],
-  "atualizado": "Last updated: April 2026"
+  "atualizado": "Last updated: December 2026"
  },
  "termos": {
   "titulo": "Terms & Conditions",
@@ -77,7 +78,7 @@
    },
    {
     "titulo": "2. Company Identification",
-    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>Tax ID (NIF): 519246160<br>Headquarters: Rua Vasco da Gama, Nº 218, 3700-569, Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a><br>Legal Form: Private Limited Company (Sociedade por Quotas)<br>Share Capital: €100.00"
+    "texto": "<strong>Weldstaff - Industrial Services, Lda</strong><br>Tax ID (NIF): 519246160<br>Registered office: Rua Vasco da Gama, n.º 218, 3700-569 Arrifana, Santa Maria da Feira, Aveiro, Portugal<br>Email: <a href='mailto:geral@weldstaff.pt'>geral@weldstaff.pt</a><br>Legal Form: Private Limited Company (Sociedade por Quotas)<br>Share Capital: €100.00"
    },
    {
     "titulo": "3. Description of Services",
@@ -85,11 +86,11 @@
    },
    {
     "titulo": "4. Intellectual Property",
-    "texto": "All content on this website, including text, images, logos, design, and code, is the property of Weldstaff - Industrial Services, Lda or of the respective rights holders, and is protected by copyright. Unauthorized reproduction, distribution, or use of any content is strictly prohibited."
+    "texto": "All content on this website, including text, images, logos, design, and code, is the property of Weldstaff - Industrial Services, Lda or of the respective rights holders, and is protected by copyright. Unauthorised reproduction, distribution, or use of any content is strictly prohibited."
    },
    {
     "titulo": "5. Website Usage",
-    "texto": "You agree to use this website lawfully and appropriately, and not to engage in any conduct that may damage, disable, or overload the site, or to use it for illegal or unauthorized purposes."
+    "texto": "You agree to use this website lawfully and appropriately, and not to engage in any conduct that may damage, disable, or overload the site, or to use it for illegal or unauthorised purposes."
    },
    {
     "titulo": "6. Limitation of Liability",
@@ -108,7 +109,7 @@
     "texto": "We reserve the right to modify these Terms and Conditions at any time; changes take effect upon publication on this page."
    }
   ],
-  "atualizado": "Last updated: April 2026"
+  "atualizado": "Last updated: December 2026"
  },
  "cookies": {
   "titulo": "Cookie Policy",
@@ -137,10 +138,6 @@
   ]
  },
  "rodape": {
-  "privacidade": "Privacy Policy",
-  "cookies": "Cookie Policy",
-  "termos": "Terms & Conditions",
-  "livro": "Complaints Book",
-  "chamada": "(Call charged at the national mobile rate)"
+  "chamada": "(Call to a Portuguese mobile network)"
  }
 }
