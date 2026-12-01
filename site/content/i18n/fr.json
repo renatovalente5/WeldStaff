@@ -95,6 +95,7 @@
     "candTitulo": "Envoyez votre CV et vos certificats",
     "candFrase": "Choisissez un poste ou envoyez une candidature spontanée.",
     "req": [
+      "Certificats de soudeur",
       "Documents pour travailler dans l'UE",
       "Expérience de chantier"
     ]
