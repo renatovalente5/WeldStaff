@@ -127,7 +127,7 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
    desvanecido deles por cima. As fotografias deles são escuras em baixo; as nossas (salas técnicas, paredes brancas)
    são claras: a 80 % do brilho, o sobretítulo lê-se a ≥ 4,5:1 em todas (medido a 320–1920 px, nas 4 línguas). */
 .i .capa--foto .capa__fundo img { filter: brightness(.8); }
-.i .capa__frase { margin-top: 18px; color: rgba(255, 255, 255, .92) !important; font-size: var(--t-entrada); font-weight: 300; line-height: 1.5; max-width: 44ch; }
+.i .capa__frase { margin-top: 18px; color: rgba(255, 255, 255, .92) !important; font-size: var(--t-entrada); font-weight: 300; line-height: 1.5; max-width: 44ch; text-wrap: balance; }  /* linhas iguais: sem uma palavra sozinha na última */
 .i .capa__ligacoes { display: flex; flex-wrap: wrap; gap: 4px 40px; margin-top: 24px; }
 .i .migalhas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; font-size: var(--t-miudo); color: rgba(255, 255, 255, .85); }
 .i .migalhas a { text-decoration: underline; text-underline-offset: 3px; color: #fff; }
