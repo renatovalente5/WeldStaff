@@ -18,7 +18,7 @@
   --branco: #fff; --texto: #282826; --texto-2: #4a4a46; --cinza: #7a7a74; --escuro: #1b1b19; --preto: #111110; --claro: #d2d2cd; --claro-2: #a8a8a2;
   --campo: #f3f2ef; --campo-escuro: #2b2b28; --laranja: #f78a1d; --laranja-2: #ff9d3d; --laranja-texto: #b35c00;
   --linha: #e4e2dd; --linha-escura: rgba(255, 255, 255, .16);
-  --margem: clamp(18px, 4.4vw, 64px); --largura: 1280px; --espaco: clamp(72px, 8.5vw, 128px); --raio: 16px; --alto-topo: 96px;
+  --margem: clamp(18px, 4.4vw, 64px); --largura: 1280px; --espaco: clamp(72px, 8.5vw, 128px); --raio: 16px; --alto-topo: 96px; --alto-topo-baixo: 64px; --logo-baixo: 30px;
   --titulos: 'Saira', 'Arial Narrow', Arial, sans-serif; --letra: 'Archivo', Arial, sans-serif; --condensada: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
   /* Os tamanhos da Kiewit (as regras deles, 30 nov 2026): crescem com a largura e param no máximo a partir de ~1200 px */
   --t-capa: clamp(3rem, 2.286rem + 2.286vw, 4rem);            /* o título da capa (e das legais): 48 → 64 px */
@@ -77,9 +77,12 @@
   background: linear-gradient(to top, rgba(0, 0, 0, 0), rgba(0, 0, 0, .8)); transition: opacity .25s; }
 html[data-desceu] .i .topo, .i.sem-capa .topo { background: var(--preto); }
 html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
-.i .topo__dentro { display: flex; align-items: center; gap: 34px; height: var(--alto-topo); }
+.i .topo__dentro { display: flex; align-items: center; gap: 34px; height: var(--alto-topo); transition: height .3s ease; }
 .i .topo__marca { display: flex; align-items: center; min-height: 44px; }
-.i .topo__marca .logo { height: 40px; width: auto; }
+.i .topo__marca .logo { height: 40px; width: auto; transition: height .3s ease; }
+/* Ao descer, o cabeçalho encolhe (o Renato, 1 dez): menos alto e o logótipo mais pequeno; no topo volta ao tamanho todo */
+html[data-desceu] .i .topo__dentro { height: var(--alto-topo-baixo); }
+html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .topo__nav { margin-left: auto; display: flex; gap: 36px; }
 .i .topo__nav a, .i .linguas summary { font-family: var(--titulos); font-weight: 400; font-size: .9rem; letter-spacing: .1667em; text-transform: uppercase; color: #fff; }
 .i .topo__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; }
@@ -319,7 +322,7 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 
 /* ── Tablet e telemóvel ── */
 @media (max-width: 1000px) {
-  .i { --alto-topo: 72px; }
+  .i { --alto-topo: 72px; --alto-topo-baixo: 56px; --logo-baixo: 28px; }
   .i .topo__nav, .i .topo .linguas { display: none; }
   .i .topo__menu { display: inline-grid; }
   .i .topo__marca .logo { height: 36px; }
@@ -361,6 +364,7 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 /* Abaixo de 1100 px o título vai por cima e os factos ficam por baixo, lado a lado enquanto couberem */
 @media (max-width: 1099px) { .i .quem { grid-template-columns: none; } }
 @media (max-width: 374px) {
+  .i { --logo-baixo: 26px; }
   .i .topo__marca .logo, .i .menu__topo .logo { height: 32px; }
   /* No ecrã mais pequeno (320 px) o texto da capa começa a um quarto da altura: o desvanecido começa ainda mais acima
      e o vídeo fica um pouco mais escuro (num fotograma claro, o sobretítulo ficava a 3,7:1) */
