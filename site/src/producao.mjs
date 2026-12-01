@@ -321,8 +321,7 @@ function contactos(D) {
       <div><dt>${esc(T.rotulos.telefone)}</dt><dd>${telefone(D)}</dd></div>
       <div><dt>${esc(T.rotulos.email)}</dt><dd><a href="mailto:${K.email}">${K.email}</a></dd></div>
       <div><dt>${esc(T.rotulos.morada)}</dt><dd><a href="${K.mapa}" target="_blank" rel="noopener noreferrer">${esc(K.morada)}</a></dd></div>
-    </dl>
-    <p class="nota">${esc(T.procura)} ${ligacao(rota(D.l, '/careers'), T.veja)}</p></div>
+    </dl></div>
   <div>${formPedido(D)}</div>
 </div></section>`;
   return pagina(D, { caminho: '/contactos', atual: 'contactos', titulo: T.titulo, descricao: T.descricao, corpo, formularios: true,
