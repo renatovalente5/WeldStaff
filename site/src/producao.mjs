@@ -282,10 +282,12 @@ function servicos(D) {
   // «Pedir uma equipa» só onde se pede gente; no recrutamento e nos equipamentos, «Falar connosco» (o Renato, 1 dez).
   // Vão os dois para a mesma secção dos Contactos: os contactos diretos ao lado do formulário
   const botao = (s) => (['reforco', 'execucao'].includes(s.id) ? C.pedirUma : T.falar);
+  // Na lista do reforço só os perfis com texto: os encarregados ficam só no formulário dos Contactos (o Renato, 1 dez)
+  const perfis = D.perfis.filter((p) => p.texto);
   const corpo = `${capaFoto(D, 'trabalho-06', T.sobre, esc(T.h1), T.frase, { foco: '72% 60%' })}
 <section class="seccao"><div class="dentro">${juntar(D.servicos, (s, i) => `<article class="zz${i % 2 ? ' zz--esquerda' : ''}" id="${s.id}">
   ${foto(s.foto, { sizes: '(min-width: 760px) 48vw, 100vw', classe: 'zz__foto', lazy: i > 0, alt: D.alt(s.foto) })}
-  <div class="zz__texto">${traco}<h2>${esc(s.nome)}</h2><p>${esc(s.texto)}</p>${s.id === 'reforco' ? `<ul class="perfis">${juntar(D.perfis, (p) => `<li><b>${esc(p.nome)}</b>${esc(p.texto)}</li>`)}</ul>` : ''}${ligacao(pedir, botao(s))}</div>
+  <div class="zz__texto">${traco}<h2>${esc(s.nome)}</h2><p>${esc(s.texto)}</p>${s.id === 'reforco' ? `<ul class="perfis">${juntar(perfis, (p) => `<li><b>${esc(p.nome)}</b>${esc(p.texto)}</li>`)}</ul>` : ''}${ligacao(pedir, botao(s))}</div>
 </article>`)}</div></section>
 <section class="seccao seccao--escura"><div class="dentro">${traco}<h2>${esc(T.todasTitulo)}</h2>
   <ul class="garantias">${juntar(D.garantias, (g) => `<li><h3>${esc(g.titulo)}</h3><p>${esc(g.texto)}</p></li>`)}</ul>

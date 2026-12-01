@@ -385,7 +385,7 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .nao-existe .ligacao { margin-top: 4px; }
 
 /* A galeria dos trabalhos (a página das obras) e a faixa do início: só o trabalho, sem legendas, sem nomes, sítios nem
-   anos (o Jorge, 30 nov 2026). Na página, ao alto (4:5), como a maior parte das fotografias; no início, quadradas. */
+   anos (pedido do cliente, 30 nov 2026). Na página, ao alto (4:5), como a maior parte das fotografias; no início, quadradas. */
 .i .galeria { margin-top: 0; }
 .i .galeria .galeria__item { position: relative; aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; background: var(--escuro); }
 .i .galeria--inicio .galeria__item { aspect-ratio: 1 / 1; }

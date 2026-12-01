@@ -75,10 +75,10 @@
     "descricao": "Refuerzo de equipos, trabajos de soldadura y tubería, selección de soldadores y suministro de equipamiento.",
     "sobre": "Servicios",
     "h1": "Del primer tubo a la última soldadura",
-    "frase": "Profesionales certificados para su equipo, o un equipo completo para su obra.",
+    "frase": "Profesionales certificados para su equipo.",
     "todasTitulo": "Certificados y seguridad desde el primer día",
     "quemTitulo": "Un equipo de Santa Maria da Feira, en obras por toda Europa",
-    "quemTexto": "Jorge Maia y el equipo de WeldStaff suman más de 20 años de experiencia en soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
+    "quemTexto": "El equipo de WeldStaff suma más de 20 años de experiencia en soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
     "falar": "Hablar con nosotros"
   },
   "carreiras": {
@@ -86,14 +86,14 @@
     "descricao": "Vacantes para soldadores, tuberos y caldereros en obras en Portugal y en el extranjero. Inscríbase con su CV y sus certificados.",
     "sobre": "Empleo",
     "h1": "Trabaje con nosotros",
-    "frase": "Le esperan obras en Portugal y en el extranjero.",
+    "frase": "Vacantes en Portugal y en el extranjero.",
     "abertas": {
       "um": "{n} vacante abierta",
       "varios": "{n} vacantes abiertas"
     },
     "escolha": "Elija su vacante",
     "candTitulo": "Envíe su CV y sus certificados",
-    "candFrase": "Elija la vacante o envíe una candidatura espontánea. Respondemos a quienes encajen en el perfil de alguna obra.",
+    "candFrase": "Elija la vacante o envíe una candidatura espontánea.",
     "req": [
       "Certificados de soldadura (EN ISO 9606-1)",
       "Documentos para trabajar en la UE",
@@ -173,11 +173,11 @@
     "servicos": {
       "reforco": {
         "nome": "Refuerzo de equipos",
-        "texto": "Soldadores, tuberos y caldereros de WeldStaff para reforzar su equipo, durante unas semanas o hasta el final de la obra."
+        "texto": "Soldadores, tuberos y caldereros de WeldStaff para reforzar su equipo."
       },
       "execucao": {
         "nome": "Ejecución de trabajos",
-        "texto": "Montaje de tuberías, soldadura y soportes, con un equipo y un encargado de WeldStaff."
+        "texto": "Montaje de tuberías, soldadura y soportes."
       },
       "recrutamento": {
         "nome": "Selección de personal",
@@ -202,8 +202,7 @@
         "texto": "Estructuras, soportes y calderería."
       },
       "encarregados": {
-        "nome": "Encargados",
-        "texto": "El equipo organizado en obra, del primer al último día."
+        "nome": "Encargados"
       },
       "ajudantes": {
         "nome": "Ayudantes",

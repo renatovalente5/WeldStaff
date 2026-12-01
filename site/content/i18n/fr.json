@@ -75,10 +75,10 @@
     "descricao": "Renfort d'équipes, travaux de soudage et de tuyauterie, recrutement de soudeurs et fourniture d'équipements.",
     "sobre": "Services",
     "h1": "Du premier tube à la dernière soudure",
-    "frase": "Des professionnels certifiés pour votre équipe, ou une équipe complète pour votre chantier.",
+    "frase": "Des professionnels certifiés pour votre équipe.",
     "todasTitulo": "Certifications et sécurité dès le premier jour",
     "quemTitulo": "Une équipe de Santa Maria da Feira, sur des chantiers dans toute l'Europe",
-    "quemTexto": "Jorge Maia et l'équipe WeldStaff cumulent plus de 20 ans d'expérience en soudage et en tuyauterie industriels. Nous choisissons chaque professionnel comme pour notre propre chantier.",
+    "quemTexto": "L'équipe WeldStaff cumule plus de 20 ans d'expérience en soudage et en tuyauterie industriels. Nous choisissons chaque professionnel comme pour notre propre chantier.",
     "falar": "Nous contacter"
   },
   "carreiras": {
@@ -86,14 +86,14 @@
     "descricao": "Offres d'emploi pour soudeurs, tuyauteurs et chaudronniers sur des chantiers au Portugal et à l'étranger. Postulez avec votre CV et vos certificats.",
     "sobre": "Carrières",
     "h1": "Travaillez avec nous",
-    "frase": "Des chantiers vous attendent au Portugal et à l'étranger.",
+    "frase": "Offres d'emploi au Portugal et à l'étranger.",
     "abertas": {
       "um": "{n} poste ouvert",
       "varios": "{n} postes ouverts"
     },
     "escolha": "Choisissez votre poste",
     "candTitulo": "Envoyez votre CV et vos certificats",
-    "candFrase": "Choisissez un poste ou envoyez une candidature spontanée. Nous répondons aux profils qui correspondent à un chantier.",
+    "candFrase": "Choisissez un poste ou envoyez une candidature spontanée.",
     "req": [
       "Certificats de qualification de soudeur (EN ISO 9606-1)",
       "Documents pour travailler dans l'UE",
@@ -173,11 +173,11 @@
     "servicos": {
       "reforco": {
         "nome": "Renfort d'équipes",
-        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer vos équipes, pour quelques semaines ou jusqu'à la fin du chantier."
+        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer vos équipes."
       },
       "execucao": {
         "nome": "Exécution de travaux",
-        "texto": "Montage de tuyauteries, soudage et supportage, avec une équipe et un chef d'équipe WeldStaff."
+        "texto": "Montage de tuyauteries, soudage et supportage."
       },
       "recrutamento": {
         "nome": "Recrutement",
@@ -202,8 +202,7 @@
         "texto": "Structures, supports et chaudronnerie."
       },
       "encarregados": {
-        "nome": "Chefs d'équipe",
-        "texto": "L'équipe organisée sur le chantier, du premier au dernier jour."
+        "nome": "Chefs d'équipe"
       },
       "ajudantes": {
         "nome": "Aides-monteurs",

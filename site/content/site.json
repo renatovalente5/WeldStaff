@@ -73,8 +73,7 @@
     },
     {
       "id": "encarregados",
-      "nome": "Encarregados",
-      "texto": "A equipa organizada em obra, do primeiro ao último dia."
+      "nome": "Encarregados"
     },
     {
       "id": "ajudantes",
@@ -86,13 +85,13 @@
     {
       "id": "reforco",
       "nome": "Reforço de equipas",
-      "texto": "Soldadores, tubistas e serralheiros da WeldStaff para reforçar a sua equipa, por umas semanas ou até ao fim da obra.",
+      "texto": "Soldadores, tubistas e serralheiros da WeldStaff para reforçar a sua equipa.",
       "foto": "trabalho-03"
     },
     {
       "id": "execucao",
       "nome": "Execução de trabalhos",
-      "texto": "Montagem de tubagem, soldadura e suportes, com equipa e encarregado da WeldStaff.",
+      "texto": "Montagem de tubagem, soldadura e suportes.",
       "foto": "trabalho-01"
     },
     {

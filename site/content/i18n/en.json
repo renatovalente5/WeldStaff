@@ -75,10 +75,10 @@
     "descricao": "Team reinforcement, welding and piping work, welder recruitment and equipment supply.",
     "sobre": "Services",
     "h1": "From the first pipe to the last weld",
-    "frase": "Certified professionals for your team, or a complete team for your project.",
+    "frase": "Certified professionals for your team.",
     "todasTitulo": "Certified and safe from day one",
     "quemTitulo": "A team from Santa Maria da Feira, working across Europe",
-    "quemTexto": "Jorge Maia and the WeldStaff team bring together more than 20 years of experience in industrial welding and piping. We choose every professional as if it were for our own project.",
+    "quemTexto": "The WeldStaff team brings together more than 20 years of experience in industrial welding and piping. We choose every professional as if it were for our own project.",
     "falar": "Talk to us"
   },
   "carreiras": {
@@ -86,14 +86,14 @@
     "descricao": "Jobs for welders, pipefitters and steel fabricators on projects in Portugal and abroad. Apply with your CV and certificates.",
     "sobre": "Careers",
     "h1": "Work with us",
-    "frase": "There are projects waiting for you in Portugal and abroad.",
+    "frase": "Jobs in Portugal and abroad.",
     "abertas": {
       "um": "{n} open position",
       "varios": "{n} open positions"
     },
     "escolha": "Choose your position",
     "candTitulo": "Send your CV and certificates",
-    "candFrase": "Choose a position or send an open application. We reply to candidates whose profile fits a project.",
+    "candFrase": "Choose a position or send an open application.",
     "req": [
       "Welding certificates (EN ISO 9606-1)",
       "Right to work in the EU",
@@ -173,11 +173,11 @@
     "servicos": {
       "reforco": {
         "nome": "Team reinforcement",
-        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your team, for a few weeks or until the job is done."
+        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your team."
       },
       "execucao": {
         "nome": "Project execution",
-        "texto": "Piping installation, welding and supports, with a WeldStaff team and foreman."
+        "texto": "Piping installation, welding and supports."
       },
       "recrutamento": {
         "nome": "Recruitment",
@@ -202,8 +202,7 @@
         "texto": "Structures, supports and boilermaking."
       },
       "encarregados": {
-        "nome": "Foremen",
-        "texto": "The team organised on site, from the first day to the last."
+        "nome": "Foremen"
       },
       "ajudantes": {
         "nome": "Helpers",
