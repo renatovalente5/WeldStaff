@@ -313,7 +313,7 @@ html[data-desceu] .i .topo::before, .i.sem-capa .topo::before { opacity: 0; }
 .i .rodape__contactos a { color: #fff; }
 .i .rodape__contactos a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .i .rodape__barra { background: var(--laranja); color: var(--escuro); }
-.i .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 18px 20px; font-size: var(--t-texto); }
+.i .rodape__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 18px 20px; font-size: var(--t-miudo); }  /* 15 px: a 20 px ficava grande (o Renato, 1 dez) */
 .i .rodape__copy { font-weight: 700; white-space: nowrap; }
 .i .rodape__barra .legais a { text-decoration: underline; text-underline-offset: 3px; }
 
