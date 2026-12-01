@@ -93,12 +93,7 @@
     },
     "escolha": "Elija su vacante",
     "candTitulo": "Envíe su CV y sus certificados",
-    "candFrase": "Elija la vacante o envíe una candidatura espontánea.",
-    "req": [
-      "Certificados de soldadura",
-      "Documentos para trabajar en la UE",
-      "Experiencia en obra"
-    ]
+    "candFrase": "Elija la vacante o envíe una candidatura espontánea."
   },
   "contactos": {
     "rotulos": {

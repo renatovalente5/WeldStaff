@@ -307,7 +307,7 @@ function carreiras(D) {
   <ul class="vagas">${juntar(D.vagas, (v) => `<li><a class="vaga" href="#candidatura" data-vaga="${v.id}"><span class="vaga__nome">${esc(v.nome)}</span><span class="vaga__texto">${esc(v.texto)}</span><span class="etiquetas">${juntar(v.etiquetas, etiqueta)}</span>${seta(22)}</a></li>`)}</ul>
 </div></section>
 <section class="seccao seccao--escura" id="candidatura"><div class="dentro duas">
-  <div>${traco}<h2>${esc(T.candTitulo)}</h2><p>${esc(T.candFrase)}</p><ul class="tracos">${juntar(T.req, (r) => `<li>${esc(r)}</li>`)}</ul></div>
+  <div>${traco}<h2>${esc(T.candTitulo)}</h2><p>${esc(T.candFrase)}</p></div>
   <div>${formCandidatura(D)}</div>
 </div></section>`;
   return pagina(D, { caminho: '/careers', atual: 'carreiras', titulo: T.titulo, descricao: T.descricao, corpo, formularios: true,
