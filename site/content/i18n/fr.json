@@ -68,14 +68,14 @@
     "descricao": "Travaux de soudage et de tuyauterie de l'équipe WeldStaff, en photos de chantiers réalisés.",
     "sobre": "Réalisations",
     "h1": "Nos réalisations",
-    "frase": "Soudage et tuyauterie par notre équipe, avec plus de 20 ans de métier."
+    "frase": "Soudage et tuyauterie par notre équipe, avec plus de 20 ans d'expérience."
   },
   "servicos": {
     "titulo": "Services · WeldStaff",
     "descricao": "Renfort d'équipes, travaux de soudage et de tuyauterie, recrutement de soudeurs et fourniture d'équipements.",
     "sobre": "Services",
     "h1": "Du premier tube à la dernière soudure",
-    "frase": "Des professionnels certifiés pour votre chantier, ou les travaux réalisés par nos soins.",
+    "frase": "Des professionnels certifiés pour votre équipe, ou une équipe complète pour votre chantier.",
     "todasTitulo": "Certifications et sécurité dès le premier jour",
     "quemTitulo": "Une équipe de Santa Maria da Feira, sur des chantiers dans toute l'Europe",
     "quemTexto": "Jorge Maia et l'équipe WeldStaff cumulent plus de 20 ans d'expérience en soudage et en tuyauterie industriels. Nous choisissons chaque professionnel comme pour notre propre chantier.",
@@ -86,7 +86,7 @@
     "descricao": "Offres d'emploi pour soudeurs, tuyauteurs et chaudronniers sur des chantiers au Portugal et à l'étranger. Postulez avec votre CV et vos certificats.",
     "sobre": "Carrières",
     "h1": "Travaillez avec nous",
-    "frase": "Des chantiers au Portugal et à l'étranger pour ceux qui aiment le travail bien fait.",
+    "frase": "Des chantiers vous attendent au Portugal et à l'étranger.",
     "abertas": {
       "um": "{n} poste ouvert",
       "varios": "{n} postes ouverts"
@@ -173,7 +173,7 @@
     "servicos": {
       "reforco": {
         "nome": "Renfort d'équipes",
-        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer vos équipes sur chantier, aussi longtemps que nécessaire."
+        "texto": "Des soudeurs, tuyauteurs et chaudronniers WeldStaff pour renforcer vos équipes, pour quelques semaines ou jusqu'à la fin du chantier."
       },
       "execucao": {
         "nome": "Exécution de travaux",

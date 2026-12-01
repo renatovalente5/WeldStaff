@@ -68,14 +68,14 @@
     "descricao": "Trabalhos de soldadura e tubagem da equipa WeldStaff, em fotografias de obra feita.",
     "sobre": "Obras",
     "h1": "As nossas obras",
-    "frase": "Soldadura e tubagem da nossa equipa, com mais de 20 anos de ofício."
+    "frase": "Soldadura e tubagem da nossa equipa, com mais de 20 anos de experiência."
   },
   "servicos": {
     "titulo": "Serviços · WeldStaff",
     "descricao": "Reforço de equipas, execução de trabalhos de soldadura e tubagem, recrutamento de soldadores e fornecimento de equipamentos.",
     "sobre": "Serviços",
     "h1": "Do primeiro tubo à última soldadura",
-    "frase": "Profissionais certificados para a sua obra, ou o trabalho feito por nós.",
+    "frase": "Profissionais certificados para a sua equipa, ou uma equipa completa para a sua obra.",
     "todasTitulo": "Certificados e segurança desde o primeiro dia",
     "quemTitulo": "Uma equipa de Santa Maria da Feira, em obras por toda a Europa",
     "quemTexto": "O Jorge Maia e a equipa da WeldStaff juntam mais de 20 anos de soldadura e tubagem industrial. Escolhemos cada profissional como se fosse para a nossa própria obra.",
@@ -86,7 +86,7 @@
     "descricao": "Vagas para soldadores, tubistas e serralheiros em obras em Portugal e no estrangeiro. Candidate-se com o CV e os certificados.",
     "sobre": "Carreiras",
     "h1": "Trabalhe connosco",
-    "frase": "Obras em Portugal e no estrangeiro para quem gosta de trabalho bem feito.",
+    "frase": "Há obras à sua espera em Portugal e no estrangeiro.",
     "abertas": {
       "um": "{n} vaga aberta",
       "varios": "{n} vagas abertas"

@@ -68,14 +68,14 @@
     "descricao": "Photos of welding and piping work carried out by the WeldStaff team.",
     "sobre": "Projects",
     "h1": "Our projects",
-    "frase": "Welding and piping by our team, with over 20 years in the trade."
+    "frase": "Welding and piping by our team, with over 20 years of experience."
   },
   "servicos": {
     "titulo": "Services · WeldStaff",
     "descricao": "Team reinforcement, welding and piping work, welder recruitment and equipment supply.",
     "sobre": "Services",
     "h1": "From the first pipe to the last weld",
-    "frase": "Certified professionals for your project, or the work done by our own team.",
+    "frase": "Certified professionals for your team, or a complete team for your project.",
     "todasTitulo": "Certified and safe from day one",
     "quemTitulo": "A team from Santa Maria da Feira, working across Europe",
     "quemTexto": "Jorge Maia and the WeldStaff team bring together more than 20 years of experience in industrial welding and piping. We choose every professional as if it were for our own project.",
@@ -86,7 +86,7 @@
     "descricao": "Jobs for welders, pipefitters and steel fabricators on projects in Portugal and abroad. Apply with your CV and certificates.",
     "sobre": "Careers",
     "h1": "Work with us",
-    "frase": "Projects in Portugal and abroad for people who like a job well done.",
+    "frase": "There are projects waiting for you in Portugal and abroad.",
     "abertas": {
       "um": "{n} open position",
       "varios": "{n} open positions"
@@ -173,7 +173,7 @@
     "servicos": {
       "reforco": {
         "nome": "Team reinforcement",
-        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your team on site, for as long as you need."
+        "texto": "WeldStaff welders, pipefitters and steel fabricators to reinforce your team, for a few weeks or until the job is done."
       },
       "execucao": {
         "nome": "Project execution",

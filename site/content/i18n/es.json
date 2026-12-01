@@ -68,14 +68,14 @@
     "descricao": "Trabajos de soldadura y tubería del equipo WeldStaff, en fotos de obra terminada.",
     "sobre": "Obras",
     "h1": "Nuestras obras",
-    "frase": "Soldadura y tubería de nuestro equipo, con más de 20 años de oficio."
+    "frase": "Soldadura y tubería de nuestro equipo, con más de 20 años de experiencia."
   },
   "servicos": {
     "titulo": "Servicios · WeldStaff",
     "descricao": "Refuerzo de equipos, trabajos de soldadura y tubería, selección de soldadores y suministro de equipamiento.",
     "sobre": "Servicios",
     "h1": "Del primer tubo a la última soldadura",
-    "frase": "Profesionales certificados para su obra, o el trabajo hecho por nosotros.",
+    "frase": "Profesionales certificados para su equipo, o un equipo completo para su obra.",
     "todasTitulo": "Certificados y seguridad desde el primer día",
     "quemTitulo": "Un equipo de Santa Maria da Feira, en obras por toda Europa",
     "quemTexto": "Jorge Maia y el equipo de WeldStaff suman más de 20 años de experiencia en soldadura y tubería industrial. Elegimos a cada profesional como si fuera para nuestra propia obra.",
@@ -86,7 +86,7 @@
     "descricao": "Vacantes para soldadores, tuberos y caldereros en obras en Portugal y en el extranjero. Inscríbase con su CV y sus certificados.",
     "sobre": "Empleo",
     "h1": "Trabaje con nosotros",
-    "frase": "Obras en Portugal y en el extranjero para quien disfruta del trabajo bien hecho.",
+    "frase": "Le esperan obras en Portugal y en el extranjero.",
     "abertas": {
       "um": "{n} vacante abierta",
       "varios": "{n} vacantes abiertas"
@@ -173,7 +173,7 @@
     "servicos": {
       "reforco": {
         "nome": "Refuerzo de equipos",
-        "texto": "Soldadores, tuberos y caldereros de WeldStaff para reforzar su obra, el tiempo que haga falta."
+        "texto": "Soldadores, tuberos y caldereros de WeldStaff para reforzar su equipo, durante unas semanas o hasta el final de la obra."
       },
       "execucao": {
         "nome": "Ejecución de trabajos",
