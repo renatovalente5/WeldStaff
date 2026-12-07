@@ -3,8 +3,9 @@
    cima dos títulos, o sublinhado do sobretítulo, as setas, o separador escolhido, a barra do fim), fotografias grandes
    em ziguezague, ligações com seta em vez de botões. O logótipo de letras brancas, sem bloco por trás: o cabeçalho
    (ao descer e nas páginas sem capa), o menu e o rodapé são escuros. Sem cartões, sombras nem ícones em círculos.
-   Títulos e menu na Saira (o menu em maiúsculas espaçadas), texto na Archivo, e o que se carrega (ligações com seta,
-   separadores, botões) na Barlow Condensed: as livres mais parecidas com as três da Kiewit. Os tamanhos são os deles.
+   Títulos e menu na Saira (o menu em maiúsculas espaçadas), o resto na Archivo: o texto e, em Medium, o que se carrega
+   (ligações com seta, separadores, botões; até 7 dez na Barlow Condensed SemiBold, que o Renato achou grossa demais).
+   Os tamanhos são os da Kiewit, menos os destes, mais pequenos (a Archivo é mais larga).
    Contrastes: #282826 sobre #FFF = 15,1:1 · #4A4A46 sobre #FFF = 9,0:1 · #D2D2CD sobre #1B1B19 = 12,4:1 ·
    #A8A8A2 sobre #1B1B19 = 7,6:1 · #1B1B19 sobre o laranja #F78A1D = 7,0:1 · #B35C00 sobre #FFF = 5,1:1 ·
    o texto branco das capas e do cabeçalho, medido contra o fundo por baixo de cada linha (as fotografias e o vídeo
@@ -13,7 +14,6 @@
    texto. Livres (SIL OFL 1.1, licença em /assets/fontes/OFL.txt), alojadas aqui, de peso variável. */
 @font-face { font-family: 'Saira'; src: url('/assets/fontes/saira.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; }
 @font-face { font-family: 'Archivo'; src: url('/assets/fontes/archivo.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Barlow Condensed'; src: url('/assets/fontes/barlow-condensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 /* «light dark» (aqui e na meta do producao.mjs), sem nenhum estilo escuro: o navegador das apps da Meta no Android,
    com o telemóvel em modo escuro, escurece sozinho as páginas que não o dizem («only light» não chega). Como as cores
    do site são todas explícitas, ele fica como é; o que o browser desenharia em escuro é desenhado aqui. */
@@ -25,7 +25,7 @@
   --campo: #f3f2ef; --campo-escuro: #2b2b28; --laranja: #f78a1d; --laranja-2: #ff9d3d; --laranja-texto: #b35c00;
   --linha: #e4e2dd; --linha-escura: rgba(255, 255, 255, .16);
   --margem: clamp(18px, 4.4vw, 64px); --largura: 1280px; --espaco: clamp(72px, 8.5vw, 128px); --raio: 16px; --alto-topo: 96px; --alto-topo-baixo: 64px; --logo-baixo: 30px;
-  --titulos: 'Saira', 'Arial Narrow', Arial, sans-serif; --letra: 'Archivo', Arial, sans-serif; --condensada: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --titulos: 'Saira', 'Arial Narrow', Arial, sans-serif; --letra: 'Archivo', Arial, sans-serif;
   /* Os tamanhos da Kiewit (as regras deles, 30 nov 2026): crescem com a largura e param no máximo a partir de ~1200 px */
   --t-capa: clamp(3rem, 2.286rem + 2.286vw, 4rem);            /* o título da capa (e das legais): 48 → 64 px */
   --t-h2: clamp(2.25rem, 1.196rem + 2.571vw, 3.125rem);       /* os títulos das secções: 36 → 50 px */
@@ -34,9 +34,9 @@
   --t-entrada: clamp(1.2rem, .643rem + 1.143vw, 1.4rem);      /* a frase da capa: 19,2 → 22,4 px */
   --t-texto: clamp(1rem, .821rem + .571vw, 1.25rem);          /* o texto, as listas e o rodapé: 16 → 20 px */
   --t-texto-menor: clamp(1rem, .911rem + .286vw, 1.125rem);   /* o texto dos separadores e das vagas: 16 → 18 px */
-  --t-ligacao: clamp(1.438rem, 1.036rem + 1.286vw, 1.625rem); /* as ligações com seta: 23 → 26 px */
-  --t-separador: 1.875rem;                                     /* os separadores: 30 px */
-  --t-botao: 1.3rem;                                           /* os botões e as escolhas: 20,8 px */
+  --t-ligacao: clamp(1.15rem, .829rem + 1.029vw, 1.3rem);     /* as ligações com seta: 18,4 → 20,8 px */
+  --t-separador: 1.5rem;                                       /* os separadores: 24 px */
+  --t-botao: 1.0625rem;                                        /* os botões e as escolhas: 17 px */
   --t-miudo: .9375rem;                                         /* os rótulos dos campos e as notas: 15 px */
   background: var(--branco); color: var(--texto); font-family: var(--letra); font-weight: 300; font-size: var(--t-texto);
 }
@@ -58,7 +58,7 @@
 .i .seccao--escura .sobre--cinza { color: var(--claro-2); }
 .i .seta { color: var(--laranja); transition: transform .2s; flex: none; }
 .i a:hover > .seta, .i a:focus-visible > .seta { transform: translateX(4px); }
-.i .ligacao { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--condensada); font-weight: 600; font-size: var(--t-ligacao); line-height: 1.5; color: var(--texto); }
+.i .ligacao { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--letra); font-weight: 500; font-size: var(--t-ligacao); line-height: 1.5; color: var(--texto); }
 .i .seccao--escura .ligacao, .i .capa .ligacao { color: #fff; }
 .i .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
 .i .etiqueta { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border: 1px solid var(--linha); border-radius: 6px; font-size: .9rem; color: var(--texto); }
@@ -66,7 +66,7 @@
 
 /* ── Botões (só nos formulários: o resto são ligações com seta) ── */
 .i .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 30px; border-radius: 6px; border: 0;
-  font-family: var(--condensada); font-weight: 600; font-size: var(--t-botao); white-space: nowrap; transition: background-color .2s; }
+  font-family: var(--letra); font-weight: 500; font-size: var(--t-botao); white-space: nowrap; transition: background-color .2s; }
 .i .botao--principal { background: var(--laranja); color: var(--escuro); }
 .i .botao--principal:hover { background: var(--laranja-2); }
 
@@ -147,7 +147,7 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .separadores { display: flex; gap: 10px; margin-top: 36px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .i .separadores::-webkit-scrollbar { display: none; }
 .i .separadores button { flex: none; min-height: 52px; padding: 2px 22px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .55);
-  font-family: var(--condensada); font-weight: 600; font-size: var(--t-separador); line-height: 1.3; color: #fff; transition: background-color .2s, color .2s, border-color .2s; }
+  font-family: var(--letra); font-weight: 500; font-size: var(--t-separador); line-height: 1.3; color: #fff; transition: background-color .2s, color .2s, border-color .2s; }
 .i .separadores button:hover { border-color: #fff; }
 .i .separadores button[aria-selected="true"] { background: var(--laranja); border-color: var(--laranja); color: var(--escuro); }
 .i .painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: 40px; }
@@ -177,7 +177,7 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 /* As vagas no início, em branco: o nome de cada vaga numa linha, com a seta */
 .i .vagas-linhas { border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 .i .vagas-linhas li + li { border-top: 1px solid var(--linha); }
-.i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--condensada); font-weight: 600; font-size: var(--t-ligacao); color: var(--texto); }
+.i .vagas-linhas a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; font-family: var(--letra); font-weight: 500; font-size: var(--t-ligacao); color: var(--texto); }
 
 /* Quem somos (início): o título à esquerda e os factos ao lado (30 nov, «podes melhorar esta secção»: os factos ao
    centro, por baixo de um título encostado à esquerda, ficavam a flutuar). Cada facto com um filete por cima, como as
@@ -269,7 +269,7 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .escolhas legend + * { clear: both; }
 .i .escolhas__lista { display: flex; flex-wrap: wrap; gap: 8px; }
 .i .escolhas .escolha { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #c9c7c1; cursor: pointer;
-  font-family: var(--condensada); font-weight: 600; font-size: var(--t-botao); color: var(--texto); }
+  font-family: var(--letra); font-weight: 500; font-size: var(--t-botao); color: var(--texto); }
 .i .escolha input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .i .escolhas .escolha:has(input:checked) { background: var(--laranja); border-color: var(--laranja); color: var(--escuro); }
 .i .escolha:has(input:focus-visible) { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
@@ -361,8 +361,8 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
   /* Mais alta do que antes: o título vai a 48 px (o mínimo da Kiewit) e não pode chegar ao cabeçalho */
   .i .capa--foto { min-height: clamp(460px, 64svh, 600px); }
   .i .capa__ligacoes { flex-direction: column; gap: 0; }
-  /* No telemóvel a Kiewit troca os separadores por uma lista de 20 px: ficam as pílulas, a 20 px */
-  .i .separadores button { min-height: 48px; padding: 0 18px; font-size: 1.25rem; }
+  /* No telemóvel a Kiewit troca os separadores por uma lista de 20 px: ficam as pílulas, a 17 px (a Archivo é mais larga) */
+  .i .separadores button { min-height: 48px; padding: 0 18px; font-size: 1.0625rem; }
   .i .duas, .i .painel, .i .zz, .i .zz--esquerda, .i .obra-corpo { grid-template-columns: none; gap: 24px; }
   /* O formulário por baixo dos contactos e da candidatura: mais ar, para não parecer mais uma linha da lista */
   .i #pedir .duas, .i #candidatura .duas { gap: 48px; }

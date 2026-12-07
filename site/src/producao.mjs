@@ -259,9 +259,7 @@ function inicio(D) {
   return pagina(D, {
     caminho: '/', atual: 'inicio', titulo: T.titulo, descricao: T.descricao,
     ld: [ORGANIZACAO, { '@type': 'WebSite', name: 'WeldStaff', url: `${DOMINIO}/`, inLanguage: D.ui.lingua.html, publisher: { '@id': ORGANIZACAO['@id'] } }],
-    // A Barlow Condensed só aparece logo à vista aqui (as ligações da capa): carrega-se à frente só nesta página
-    preloads: ['href="/assets/fontes/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin',
-      `as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
+    preloads: [`as="image" href="/media/${P.poster}.webp" type="image/webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high"`,
       `as="image" href="/media/${R.poster}.webp" type="image/webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"`],
     corpo: capa + quem + servicos + obras + vagas, lupa: true,
   });
