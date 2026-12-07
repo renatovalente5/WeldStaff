@@ -18,6 +18,8 @@
    com o telemóvel em modo escuro, escurece sozinho as páginas que não o dizem («only light» não chega). Como as cores
    do site são todas explícitas, ele fica como é; o que o browser desenharia em escuro é desenhado aqui. */
 :root { color-scheme: light dark; }
+/* No computador em modo escuro, o «light dark» punha a barra de deslocamento escura: fica com as cores da do modo claro. */
+@media (prefers-color-scheme: dark) { :root { scrollbar-color: #c1c1c1 #fafafa; } }
 .i {
   --branco: #fff; --texto: #282826; --texto-2: #4a4a46; --cinza: #7a7a74; --escuro: #1b1b19; --preto: #111110; --claro: #d2d2cd; --claro-2: #a8a8a2;
   --campo: #f3f2ef; --campo-escuro: #2b2b28; --laranja: #f78a1d; --laranja-2: #ff9d3d; --laranja-texto: #b35c00;
