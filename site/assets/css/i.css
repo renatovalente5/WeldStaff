@@ -14,6 +14,10 @@
 @font-face { font-family: 'Saira'; src: url('/assets/fontes/saira.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; }
 @font-face { font-family: 'Archivo'; src: url('/assets/fontes/archivo.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Barlow Condensed'; src: url('/assets/fontes/barlow-condensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+/* «light dark» (aqui e na meta do producao.mjs), sem nenhum estilo escuro: o navegador das apps da Meta no Android,
+   com o telemóvel em modo escuro, escurece sozinho as páginas que não o dizem («only light» não chega). Como as cores
+   do site são todas explícitas, ele fica como é; o que o browser desenharia em escuro é desenhado aqui. */
+:root { color-scheme: light dark; }
 .i {
   --branco: #fff; --texto: #282826; --texto-2: #4a4a46; --cinza: #7a7a74; --escuro: #1b1b19; --preto: #111110; --claro: #d2d2cd; --claro-2: #a8a8a2;
   --campo: #f3f2ef; --campo-escuro: #2b2b28; --laranja: #f78a1d; --laranja-2: #ff9d3d; --laranja-texto: #b35c00;
@@ -242,6 +246,17 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .campo input, .i .campo select, .i .campo textarea { width: 100%; min-height: 60px; padding: 16px; border: 1.5px solid transparent; border-radius: 6px; background: var(--campo); color: var(--texto); font-weight: 400; }
 .i .campo input:focus, .i .campo select:focus, .i .campo textarea:focus { outline: none; border-color: var(--laranja); background: #fff; }
 .i .campo textarea { resize: vertical; }
+/* Com o telemóvel em modo escuro, o browser pintaria de escuro o preenchimento automático e a pega da caixa de texto:
+   ficam como no modo claro. */
+@media (prefers-color-scheme: dark) {
+  .i .campo input:-webkit-autofill, .i .campo input:-webkit-autofill:hover, .i .campo input:-webkit-autofill:focus,
+  .i .campo select:-webkit-autofill, .i .campo textarea:-webkit-autofill {
+    -webkit-text-fill-color: #000; caret-color: #000; box-shadow: inset 0 0 0 100vmax #e8f0fe;
+  }
+  .i .campo textarea::-webkit-resizer {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%2386868D' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
+  }
+}
 .i .campo input[type='file'] { padding: 10px 12px; }
 .i .campo input[type='file']::file-selector-button { margin-right: 14px; padding: 9px 16px; border: 0; border-radius: 6px; background: var(--texto); color: #fff; font-weight: 600; cursor: pointer; }
 .i .campo__ajuda { font-size: var(--t-miudo); color: var(--cinza); }
@@ -254,7 +269,15 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .escolhas .escolha:has(input:checked) { background: var(--laranja); border-color: var(--laranja); color: var(--escuro); }
 .i .escolha:has(input:focus-visible) { outline: 3px solid var(--laranja-texto); outline-offset: 2px; }
 .i .consentimento { display: flex; gap: 12px; align-items: flex-start; font-size: var(--t-miudo); color: var(--texto-2); }
-.i .consentimento input { accent-color: var(--laranja); width: 20px; height: 20px; margin-top: 3px; flex: none; }
+/* A caixa do consentimento desenhada aqui (a do browser ficava escura a quem tem o telemóvel em modo escuro). */
+.i .consentimento input {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: 3px; flex: none; cursor: pointer;
+  border: 1.5px solid var(--cinza); border-radius: 4px; background: #fff center / 17px no-repeat;
+}
+.i .consentimento input:checked {
+  border-color: var(--laranja); background-color: var(--laranja);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1b19' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
 .i .consentimento a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
 .i .formulario .botao { justify-self: start; min-width: 220px; }
 .i .formulario .botao:disabled { opacity: .6; cursor: progress; }

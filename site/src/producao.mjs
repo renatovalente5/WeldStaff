@@ -131,6 +131,7 @@ function cabeca(D, { caminho, titulo, descricao, indexavel = true, imagem, image
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 ${indexavel ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${absoluta(D.l, caminho)}">
