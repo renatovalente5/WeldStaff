@@ -5,7 +5,8 @@ Site da **WeldStaff Industrial Services** — outsourcing de soldadura e recruta
 
 - **Domínio:** [weldstaff.pt](https://weldstaff.pt/)
 - **Site:** HTML estático gerado por um script Node sem dependências (pasta [`site/`](site/)), em
-  português, inglês, francês e espanhol, alojado no **GitHub Pages**.
+  português, inglês, francês e espanhol, servido por um Worker da Cloudflare só de ficheiros
+  (`weldstaff-site`) desde 14 de dezembro de 2026 (antes, o GitHub Pages).
 - **Backend:** Cloudflare Worker `weld-staff-api` (pasta [`worker/`](worker/)), que recebe os pedidos
   de equipa e as candidaturas. Vive fora deste alojamento e é publicado à parte.
 
@@ -20,7 +21,7 @@ os vídeos.
 ```bash
 node site/src/producao.mjs --dev     # constrói em site/_producao, com os formulários para a API falsa
 node site/scripts/api-falsa.mjs      # http://127.0.0.1:8996: aceita os formulários sem enviar nada
-node site/scripts/servir.mjs 8995    # http://localhost:8995, como o GitHub Pages (/rota → rota.html, 404)
+node site/scripts/servir.mjs 8995    # http://localhost:8995, como o site publicado (/rota → rota.html, 404)
 ```
 
 **Sem `--dev`, os formulários vão para o Worker verdadeiro e chegam à `geral@weldstaff.pt`.** Em
@@ -40,12 +41,12 @@ que cada reencaminhamento leva a uma página do sitemap.
 ## Como é publicado
 
 Um push para `main` que mexa em `site/` ou no workflow dispara
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): constrói, confere, publica no GitHub
-Pages e, já com o site novo no ar, avisa o IndexNow (Bing, Yandex, Seznam) de todas as moradas do
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): constrói, confere, publica no Worker
+`weldstaff-site` da Cloudflare e, já com o site novo no ar, avisa o IndexNow (Bing, Yandex, Seznam) de todas as moradas do
 sitemap.
 
-O domínio personalizado (**`weldstaff.pt`**, o apex) está nas definições do Pages; o
-[`site/publico/CNAME`](site/publico/CNAME) vai junto no output. Não mudar para `www` sem alinhar ao
+O domínio (**`weldstaff.pt`**, o apex) é a rota `weldstaff.pt/*` do Worker; o
+[`site/publico/CNAME`](site/publico/CNAME), do tempo do GitHub Pages, ainda vai junto no output. Não mudar para `www` sem alinhar ao
 mesmo tempo os canónicos, o `og:url`, o sitemap e o `ALLOWED_ORIGIN` do Worker: o Worker compara
 origens por string exata e um `www` não declarado bloqueia os formulários.
 

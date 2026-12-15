@@ -1,4 +1,13 @@
-name: Publicar no GitHub Pages
+# A PUBLICAÇÃO do site da WeldStaff num Worker da Cloudflare só de ficheiros (weldstaff-site, na rota weldstaff.pt/*),
+# desde 14 dez 2026. Nenhum site do Renato fica no GitHub Pages (decisão de 14 dez 2026): o Pages serviu-o até aí.
+#
+# A Cloudflare: o segredo CLOUDFLARE_API_TOKEN e as variáveis CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_ZONE_ID (Settings →
+# Secrets and variables → Actions). O Worker dos formulários (weld-staff-api, em worker/) é outro e publica-se à parte.
+#
+# DOIS JOBS: o «build» (sem segredos: constrói, confere e embrulha a site/_producao num artefacto) e o «deploy» (só ele
+# tem o token: sem checkout, confere o embrulho, escreve a configuração do wrangler aqui, publica e avisa o IndexNow).
+# Um commit no repositório nunca chega ao token por outro caminho.
+name: Publicar
 
 # O site (site/) é HTML estático gerado por um script Node, sem dependências: não há npm install.
 # As fotografias e os vídeos para a web já vêm prontos em site/web/media (refazem-se em local com
@@ -9,29 +18,30 @@ on:
     paths: ['site/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 # Uma publicação de cada vez; não cancela a que já está a correr.
 concurrency:
-  group: pages
+  group: publicar
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
-      # As 4 línguas (pt na raiz, /en, /fr, /es): 44 páginas, a 404, o sitemap e o robots.txt.
+      # As 4 línguas (pt na raiz, /en, /fr, /es), a 404, o sitemap e o robots.txt.
       # Cada página sai em <rota>/index.html e em <rota>.html, para /rota responder 200 sem saltar para /rota/.
       - name: Construir o site
         run: node site/src/producao.mjs
@@ -53,23 +63,104 @@ jobs:
           " > /tmp/indexnow.json
           { echo 'payload<<FIM_DO_PAYLOAD'; cat /tmp/indexnow.json; echo 'FIM_DO_PAYLOAD'; } >> "$GITHUB_OUTPUT"
 
-      - uses: actions/configure-pages@v6
-
-      # Com include-hidden-files o .nojekyll vai junto (sem ele o Pages passava o site pelo Jekyll).
-      - uses: actions/upload-pages-artifact@v5
+      # O que o GitHub Pages fazia sozinho (/rota → rota.html, /pasta → /pasta/) passa a estar no _redirects.
+      - name: Preparar para a Cloudflare
+        run: bash site/scripts/preparar-cloudflare.sh site/_producao
+      - name: Embrulhar o site
+        run: tar -czf site.tgz -C site/_producao .
+      - name: Guardar o site construído
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          path: site/_producao
-          include-hidden-files: true
+          name: site
+          path: site.tgz
+          if-no-files-found: error
+          retention-days: 7
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions: {}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Buscar o site construído
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+      - name: Preparar o site
+        env:
+          ZONA_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          test "$(ls -A)" = "site.tgz" || { echo "o artefacto traz mais do que o site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
+          tar -tzf site.tgz > nomes.txt
+          tar -tvzf site.tgz > tipos.txt
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' nomes.txt; then echo "caminhos proibidos no embrulho"; exit 1; fi
+          if grep -Evq '^[-d]' tipos.txt; then echo "ligações ou ficheiros especiais no embrulho"; grep -Ev '^[-d]' tipos.txt; exit 1; fi
+          rm nomes.txt tipos.txt
+          mkdir _site && tar -xzf site.tgz -C _site && rm site.tgz
+          test -f _site/index.html  || { echo "FALTA _site/index.html"; exit 1; }
+          test -f _site/404.html    || { echo "FALTA _site/404.html"; exit 1; }
+          test -f _site/_redirects  || { echo "FALTA _site/_redirects"; exit 1; }
+          test -z "$(find _site -name '*.md')" || { echo ".md NÃO devia ser publicado"; exit 1; }
+          for x in .git .github site scripts src content web publico worker node_modules wrangler.json wrangler.jsonc wrangler.toml .dev.vars .env; do
+            test ! -e "_site/$x" || { echo "$x NÃO devia ser publicado"; exit 1; }
+          done
+          [[ "${ZONA_ID:-}" =~ ^[0-9a-f]{32}$ ]] || { echo "CLOUDFLARE_ZONE_ID em falta ou não parece um id de zona"; exit 1; }
+          # OS VÍDEOS DA CAPA PRECISAM DE PEDIDOS POR INTERVALOS: os ficheiros de um Worker ignoram o Range (a um
+          # «bytes=0-1» respondem 200 com o ficheiro inteiro) e o Safari do iOS só toca vídeo servido por intervalos.
+          # Este script (o do ithos) só corre em /media/* (run_worker_first), e só corta os vídeos (.mp4, .webm, .mov):
+          # as fotografias da mesma pasta saem tal como o ASSETS as dá. Lê o ficheiro pelo ASSETS (com o _headers) e
+          # corta UM intervalo; vários, ou um mal escrito, levam o ficheiro inteiro (RFC 9110, 14.2).
+          cat > intervalos.js <<'JS'
+          export default {
+            async fetch(request, env) {
+              const res = await env.ASSETS.fetch(request);
+              const metodo = request.method;
+              if (res.status !== 200 || (metodo !== 'GET' && metodo !== 'HEAD')) return res;
+              const caminho = new URL(request.url).pathname;
+              if (!caminho.startsWith('/media/') || !/\.(mp4|webm|mov)$/i.test(caminho)) return res;
+              const h = new Headers(res.headers);
+              h.set('accept-ranges', 'bytes');
+              const pedido = request.headers.get('range');
+              const m = pedido ? /^bytes=(\d*)-(\d*)$/.exec(pedido.trim()) : null;
+              if (!m || (m[1] === '' && m[2] === '')) return new Response(metodo === 'HEAD' ? null : res.body, { status: 200, headers: h });
+              const cheio = metodo === 'HEAD' ? await env.ASSETS.fetch(new Request(request.url, { headers: request.headers })) : res;
+              const corpo = await cheio.arrayBuffer();
+              const total = corpo.byteLength;
+              let ini; let fim;
+              if (m[1] === '') { ini = Math.max(0, total - Number(m[2])); fim = total - 1; } else {
+                ini = Number(m[1]);
+                fim = m[2] === '' ? total - 1 : Math.min(Number(m[2]), total - 1);
+              }
+              if (ini > fim || ini >= total) return new Response(null, { status: 416, headers: { 'content-range': `bytes */${total}`, 'accept-ranges': 'bytes' } });
+              h.set('content-range', `bytes ${ini}-${fim}/${total}`);
+              h.set('content-length', String(fim - ini + 1));
+              return new Response(metodo === 'HEAD' ? null : corpo.slice(ini, fim + 1), { status: 206, headers: h });
+            },
+          };
+          JS
+          cat > wrangler.json <<JSON
+          {
+            "name": "weldstaff-site",
+            "compatibility_date": "2026-12-01",
+            "main": "intervalos.js",
+            "assets": { "directory": "./_site", "binding": "ASSETS", "run_worker_first": ["/media/*"], "html_handling": "none", "not_found_handling": "404-page" },
+            "routes": [ { "pattern": "weldstaff.pt/*", "zone_id": "$ZONA_ID" } ],
+            "workers_dev": false,
+            "preview_urls": false
+          }
+          JSON
+          cat wrangler.json
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+      - name: Publicar na Cloudflare
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.145.0'
+          command: deploy --config wrangler.json
 
       # Só depois de o conteúdo novo estar no ar: um aviso antes faria o Bing vir buscar a versão antiga.
       - name: Avisar o IndexNow
