@@ -37,7 +37,8 @@
    },
    {
     "titulo": "6. Data Sharing",
-    "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g. website hosting, email service) or when required by law."
+    "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g. website hosting, email service) or when required by law.",
+    "contacto": "The website and its forms run on servers operated by Cloudflare, Inc. (United States), which also uses Turnstile to check whether a request is spam. Your IP address and anything you send through the forms may therefore be processed in the United States. Cloudflare is on the Data Privacy Framework List, covered by the European Commission's adequacy decision of 10 July 2023 (Article 45 of the GDPR)."
    },
    {
     "titulo": "7. Data Subject Rights",

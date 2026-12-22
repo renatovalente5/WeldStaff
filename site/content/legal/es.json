@@ -37,7 +37,8 @@
    },
    {
     "titulo": "6. Comunicación de datos",
-    "texto": "Sus datos personales no se venden, comparten ni ceden a terceros, excepto cuando sea estrictamente necesario para los servicios prestados (p. ej., alojamiento web, servicio de correo electrónico) o cuando lo exija la ley."
+    "texto": "Sus datos personales no se venden, comparten ni ceden a terceros, excepto cuando sea estrictamente necesario para los servicios prestados (p. ej., alojamiento web, servicio de correo electrónico) o cuando lo exija la ley.",
+    "contacto": "El sitio web y los formularios funcionan en servidores de Cloudflare, Inc. (Estados Unidos), que también comprueba con Turnstile si una solicitud es spam. Por eso, su dirección IP y lo que envía a través de los formularios pueden tratarse en Estados Unidos. Cloudflare figura en la lista del Data Privacy Framework, amparada por la decisión de adecuación de la Comisión Europea de 10 de julio de 2023 (artículo 45 del RGPD)."
    },
    {
     "titulo": "7. Derechos del interesado",
