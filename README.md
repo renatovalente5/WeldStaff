@@ -134,21 +134,27 @@ As Fira Sans que ainda estão na pasta são da marca (o manual e as redes) e nã
 ```bash
 cd worker
 npm ci
-npm test               # o Worker verdadeiro contra um Hostinger falso — não envia email
+npm test               # o Worker verdadeiro com um correio falso — não envia email
 npm run dev            # http://localhost:8787
 npm run deploy         # confirma os segredos e só depois faz `wrangler deploy`
 ```
 
-Os dois pedidos validam o Turnstile e enviam email pela **Hostinger Mail API**, a partir da caixa
-`HOSTINGER_SENDER` (`geral@weldstaff.pt`) para `CONTACT_TO_EMAIL`. Se o envio falhar, o formulário
-responde 502 e o motivo fica nos logs do Worker (Observability no painel da Cloudflare).
+Os dois pedidos validam o Turnstile e enviam email pelo **Email Sending da Cloudflare** (a ligação
+`EMAIL` do `wrangler.jsonc`), de `EMAIL_SENDER` para `EMAIL_RECIPIENT`, os dois a `geral@weldstaff.pt`.
+A ligação só deixa escrever para a `geral@`. Se o envio falhar, o formulário responde 502, a pessoa vê
+o erro com o email do escritório, e o motivo fica nos logs do Worker (Observability no painel da
+Cloudflare). A caixa continua no Hostinger; até 24 dez 2026 o envio também saía pela API dele, que
+pode bloquear o endereço de rede dos Workers.
 
-**Não há Reply-To.** A API do Hostinger não o tem (nem `from`, nem cabeçalhos), por isso o
-«Responder» do programa de email vai para a própria caixa. Cada email traz um botão «Responder a
-&lt;nome&gt;» com o endereço do visitante, e o remetente chama-se «Formulário WeldStaff».
+**Não há Reply-To**, de propósito: com o domínio da própria caixa no remetente e um Reply-To de fora,
+o filtro do Hostinger manda o email para o Spam. Por isso o «Responder» do programa de email vai para
+a própria caixa: cada email traz um botão «Responder a &lt;nome&gt;» com o endereço do visitante, e o
+remetente chama-se «Formulário WeldStaff». Os anexos seguem com o nome em letras simples, sem acentos
+(com eles, a API do Hostinger devolvia o nome vazio); o nome verdadeiro vai no corpo.
 
-Cada envio deixa uma cópia na pasta **Enviados** da `geral@`, com os anexos. A política de
-privacidade promete apagar candidaturas ao fim de 12 meses: essa pasta conta.
+Os envios até 24 dez 2026 deixaram uma cópia na pasta **Enviados** da `geral@`, com os anexos; os
+seguintes só ficam na Entrada. A política de privacidade promete apagar candidaturas ao fim de 12
+meses: as duas pastas contam.
 
 Os segredos estão listados em [`worker/.dev.vars.example`](worker/.dev.vars.example) e definem-se
 com `pbpaste | npx wrangler secret put <NOME>`. **Não estão neste repositório.** As variáveis do

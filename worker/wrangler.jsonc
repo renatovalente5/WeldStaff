@@ -12,8 +12,18 @@
     // `wrangler deploy` — uma variável mudada só no painel perde-se no deploy seguinte.
     "vars": {
         "ALLOWED_ORIGIN": "https://weldstaff.pt,https://weldstaff.com",
-        // A caixa que envia (Hostinger Mail API). O Worker procura-a pelo endereço entre
-        // as que o token vê, e recusa enviar se não a encontrar.
-        "HOSTINGER_SENDER": "geral@weldstaff.pt"
-    }
+        // O remetente. O domínio está ligado no Email Sending da Cloudflare
+        // (`wrangler email sending list`), que só juntou registos em cf-bounce.
+        "EMAIL_SENDER": "geral@weldstaff.pt",
+        "EMAIL_RECIPIENT": "geral@weldstaff.pt"
+    },
+    // Email Sending da Cloudflare. Só deixa escrever para o escritório: aconteça o que
+    // acontecer no código, este Worker público não manda email a mais ninguém. Se
+    // EMAIL_RECIPIENT mudar, muda-se também aqui.
+    "send_email": [
+        {
+            "name": "EMAIL",
+            "allowed_destination_addresses": ["geral@weldstaff.pt"]
+        }
+    ]
 }

@@ -1,6 +1,6 @@
 // Corre antes de `wrangler deploy` (ver "deploy" no package.json). Recusa publicar se
-// faltar um segredo de que o Worker precisa: publicar sem HOSTINGER_API_TOKEN deixava os
-// dois formulários a dar 502.
+// faltar um segredo ou a ligação de email de que o Worker precisa: sem eles, os dois
+// formulários davam 502.
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -24,9 +24,15 @@ function lerJsonc(texto) {
 }
 
 const config = lerJsonc(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
-const PRECISA = ['TURNSTILE_SECRET', 'CONTACT_TO_EMAIL', 'HOSTINGER_API_TOKEN'];
-if (!config.vars?.HOSTINGER_SENDER) {
-    console.error('✗ Falta HOSTINGER_SENDER nas vars do wrangler.jsonc.');
+const PRECISA = ['TURNSTILE_SECRET'];
+for (const nome of ['EMAIL_SENDER', 'EMAIL_RECIPIENT']) {
+    if (config.vars?.[nome]) continue;
+    console.error(`✗ Falta ${nome} nas vars do wrangler.jsonc.`);
+    process.exit(1);
+}
+const ligacao = (config.send_email ?? []).find((l) => l.name === 'EMAIL');
+if (!ligacao?.allowed_destination_addresses?.includes(config.vars.EMAIL_RECIPIENT)) {
+    console.error('✗ A ligação EMAIL (send_email) do wrangler.jsonc tem de existir e de deixar escrever para EMAIL_RECIPIENT.');
     process.exit(1);
 }
 
@@ -47,11 +53,10 @@ if (faltam.length) {
     console.error(`  Pôr primeiro, por exemplo: pbpaste | npx wrangler secret put ${faltam[0]}`);
     process.exit(1);
 }
-const deTeste = ['HOSTINGER_API_BASE'].filter((n) => nomes.includes(n) || config.vars?.[n]);
-if (deTeste.length) console.warn(`⚠ ${deTeste.join(', ')} é só para testes locais; em produção o Worker ignora-o.`);
-// O Resend saiu em 30 set 2026. Um segredo dele que reapareça não faz nada — mas é sinal
-// de que alguém o foi buscar, e a chave devia estar revogada.
-const doResend = ['RESEND_API_KEY', 'CONTACT_FROM_EMAIL'].filter((n) => nomes.includes(n));
-if (doResend.length) console.warn(`⚠ ${doResend.join(', ')} ainda existe(m) no Worker e já não é usado(s): apagar com npx wrangler secret delete.`);
+// O Resend saiu em 30 set 2026 e a API do Hostinger em 24 dez 2026, dia em que o destino passou
+// para o wrangler.jsonc. Estes segredos já não fazem nada aqui, e o do Hostinger lê e apaga tudo
+// nas caixas que abrange.
+const antigos = ['RESEND_API_KEY', 'CONTACT_FROM_EMAIL', 'CONTACT_TO_EMAIL', 'HOSTINGER_API_TOKEN', 'HOSTINGER_API_BASE'].filter((n) => nomes.includes(n));
+if (antigos.length) console.warn(`⚠ ${antigos.join(', ')} ainda existe(m) no Worker e já não é usado(s): apagar com npx wrangler secret delete.`);
 
-console.log(`✓ Hostinger (${config.vars.HOSTINGER_SENDER}); segredos presentes: ${PRECISA.join(', ')}`);
+console.log(`✓ Email da Cloudflare (${config.vars.EMAIL_SENDER} → ${config.vars.EMAIL_RECIPIENT}); segredos presentes: ${PRECISA.join(', ')}`);

@@ -1,5 +1,5 @@
 // Bateria do Worker dos formulários: corre o Worker VERDADEIRO (wrangler unstable_dev)
-// contra um Hostinger falso, que grava cada pedido. Nenhum email sai.
+// com uma ligação EMAIL falsa (worker-de-ensaio.ts), que grava cada email. Nenhum email sai.
 //
 //   cd worker && npm test
 //
@@ -11,14 +11,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { unstable_dev } from 'wrangler';
 import { readFileSync } from 'node:fs';
 
-// ── O Hostinger falso (e uma armadilha para qualquer pedido ao Resend) ─────────
-const CAIXAS_WELDSTAFF = [
-    { resourceId: 'AC-jorge', address: 'jorgemaia@weldstaff.pt' },
-    { resourceId: 'AC-geral', address: 'geral@weldstaff.pt' },
-    { resourceId: 'AC-rh', address: 'rh@weldstaff.pt' },
-];
-const estado = { caixas: CAIXAS_WELDSTAFF, respostaSend: 204, respostaMe: 200 };
-const TOKEN_CERTO = 'Bearer token-de-teste';
+// ── O correio falso (e uma armadilha para qualquer pedido à Hostinger ou ao Resend) ──
+const estado = { recusa: false };
 let registo = [];
 
 const falso = createServer((req, res) => {
@@ -28,32 +22,12 @@ const falso = createServer((req, res) => {
         const bruto = Buffer.concat(partes).toString('utf8');
         let corpo = null;
         try { corpo = bruto ? JSON.parse(bruto) : null; } catch { corpo = bruto; }
-        registo.push({ metodo: req.method, caminho: req.url, auth: req.headers.authorization, corpo });
-
-        // Como o verdadeiro: sem o token certo, 401 — o /me e o /send não respondem a qualquer um.
-        if (req.url.startsWith('/api/') && req.headers.authorization !== TOKEN_CERTO) {
-            res.writeHead(401, { 'Content-Type': 'application/json' });
-            return res.end(JSON.stringify({ code: 'ERR_UNAUTHORIZED', error: 'Missing or invalid credentials.', params: {} }));
-        }
-        if (req.method === 'GET' && req.url === '/api/v1/me') {
-            if (estado.respostaMe !== 200) { res.writeHead(estado.respostaMe); return res.end('{}'); }
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            return res.end(JSON.stringify({ data: { orderResourceId: 'OR-teste', mailboxes: estado.caixas } }));
-        }
-        if (req.method === 'POST' && /^\/api\/v1\/mailboxes\/[^/]+\/send$/.test(req.url)) {
-            if (estado.respostaSend === 204) { res.writeHead(204); return res.end(); }
-            res.writeHead(estado.respostaSend, { 'Content-Type': 'application/json' });
-            return res.end(JSON.stringify({ code: 'ERR_TESTE', error: 'falha simulada com geral@carimbodigital.pt', params: {} }));
-        }
-        // O Resend saiu; se alguma coisa ainda lhe bater, fica registado aqui.
-        if (req.method === 'POST' && req.url === '/emails') {
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            return res.end(JSON.stringify({ id: 'resend-teste' }));
-        }
-        res.writeHead(404); res.end();
+        registo.push({ metodo: req.method, caminho: req.url, corpo });
+        if (req.url === '/correio' && !estado.recusa) { res.writeHead(200); return res.end('{}'); }
+        res.writeHead(500); res.end('falha simulada para geral@weldstaff.pt');
     });
 });
-await new Promise((r) => falso.listen({ port: 0, host: '::', ipv6Only: false }, r));
+await new Promise((r) => falso.listen({ port: 0, host: '127.0.0.1' }, r));
 const BASE_FALSA = `http://127.0.0.1:${falso.address().port}`;
 
 // ── Afirmações ───────────────────────────────────────────────────────────────
@@ -63,18 +37,15 @@ function certo(condicao, descricao, detalhe) {
     else { falhas++; console.log(`  ✗ ${descricao}${detalhe !== undefined ? `\n      ${JSON.stringify(detalhe).slice(0, 400)}` : ''}`); }
 }
 const sha = (b) => createHash('sha256').update(b).digest('hex');
-const sends = () => registo.filter((r) => /\/send$/.test(r.caminho));
-const mes = () => registo.filter((r) => r.caminho === '/api/v1/me');
+const sends = () => registo.filter((r) => r.caminho === '/correio');
 
 // ── Workers ──────────────────────────────────────────────────────────────────
 const SEGREDOS = {
     TURNSTILE_SECRET: '1x0000000000000000000000000000000AA',
-    CONTACT_TO_EMAIL: 'geral@weldstaff.pt',
-    HOSTINGER_API_TOKEN: 'token-de-teste',
-    HOSTINGER_API_BASE: BASE_FALSA,
+    CORREIO_FALSO: BASE_FALSA,
 };
 async function arrancar(extra = {}) {
-    return unstable_dev('src/index.ts', {
+    return unstable_dev('test/worker-de-ensaio.ts', {
         config: 'wrangler.jsonc',
         vars: { ...SEGREDOS, ...extra },
         local: true,
@@ -127,30 +98,28 @@ try {
     const raiz = new URL('../../', import.meta.url);
     const doWorker = Object.keys(Function(`return ${readFileSync(new URL('worker/src/index.ts', raiz), 'utf8')
         .match(/const TIPOS_ANEXO[^=]*=\s*(\{[\s\S]*?\n\});/)[1]}`)()).sort();
-    const tsModal = readFileSync(new URL('src/app/pages/careers/job-application-modal/job-application-modal.ts', raiz), 'utf8');
-    const daInterface = Function(`return ${tsModal.match(/const EXTENSOES_ACEITES = (\[[^\]]*\])/)[1]}`)().slice().sort();
-    const htmlModal = readFileSync(new URL('src/app/pages/careers/job-application-modal/job-application-modal.html', raiz), 'utf8');
-    const doAccept = htmlModal.match(/accept="([^"]+)"/)[1].split(',').map((x) => x.trim().replace(/^\./, '')).sort();
+    const daInterface = Function(`return ${readFileSync(new URL('site/assets/js/formularios.js', raiz), 'utf8')
+        .match(/const TIPOS = new Set\((\[[^\]]*\])\)/)[1]}`)().slice().sort();
+    const doAccept = readFileSync(new URL('site/src/producao.mjs', raiz), 'utf8')
+        .match(/accept="([^"]+)"/)[1].split(',').map((x) => x.trim().replace(/^\./, '')).sort();
     certo(doWorker.length >= 5 && JSON.stringify(doWorker) === JSON.stringify(daInterface),
-        `Worker (TIPOS_ANEXO) = interface (EXTENSOES_ACEITES): ${doWorker.length} extensões`, { doWorker, daInterface });
+        `Worker (TIPOS_ANEXO) = formulário do site (TIPOS): ${doWorker.length} extensões`, { doWorker, daInterface });
     certo(JSON.stringify(doWorker) === JSON.stringify(doAccept), 'Worker = `accept` do seletor de ficheiros', { doWorker, doAccept });
 
-    // ═══ 1. Hostinger, caminho normal ═══════════════════════════════════════
-    console.log('\n1. Contacto pelo Hostinger');
+    // ═══ 1. O caminho normal ═══════════════════════════════════════════════
+    console.log('\n1. Contacto');
     let w = await arrancar();
     let r = await contacto(w);
     let j = await r.json();
     certo(r.status === 200 && j.ok === true, 'responde 200 {ok:true}', { status: r.status, j });
-    certo(mes().length === 1, 'pergunta ao /me de quem é o token (1 vez)', mes().length);
-    certo(sends().length === 1, 'faz exatamente um /send', sends().length);
+    certo(sends().length === 1 && registo.length === 1, 'manda exatamente um email e não fala com mais ninguém', registo.map((x) => x.caminho));
     let s = sends()[0];
-    certo(s?.caminho === '/api/v1/mailboxes/AC-geral/send', 'envia pela caixa de geral@, escolhida pelo endereço (não a primeira da lista)', s?.caminho);
-    certo(s?.auth === 'Bearer token-de-teste', 'leva o token no Authorization', s?.auth);
-    certo(JSON.stringify(s?.corpo?.to) === '["geral@weldstaff.pt"]', 'destinatário é geral@weldstaff.pt', s?.corpo?.to);
-    certo(s?.corpo?.displayName === 'Formulário WeldStaff', 'remetente chama-se «Formulário WeldStaff» (não o nome do visitante)', s?.corpo?.displayName);
-    certo(s?.corpo?.subject === '[WeldStaff] Orçamento para soldadura', 'assunto igual ao de antes (os filtros dependem dele)', s?.corpo?.subject);
-    certo(!('replyTo' in (s?.corpo ?? {})) && !('from' in (s?.corpo ?? {})) && !('attachments' in (s?.corpo ?? {})),
-        'não inventa campos que a API não tem, nem anexos vazios', Object.keys(s?.corpo ?? {}));
+    certo(s?.corpo?.to === 'geral@weldstaff.pt', 'destinatário é geral@weldstaff.pt', s?.corpo?.to);
+    certo(JSON.stringify(s?.corpo?.from) === '{"email":"geral@weldstaff.pt","name":"Formulário WeldStaff"}',
+        'vem de geral@ e chama-se «Formulário WeldStaff» (não o nome do visitante)', s?.corpo?.from);
+    certo(s?.corpo?.subject === '[WeldStaff] Orçamento para soldadura', 'assunto igual ao de antes (os filtros e a Secretária dependem dele)', s?.corpo?.subject);
+    certo(!('replyTo' in (s?.corpo ?? {})) && !('attachments' in (s?.corpo ?? {})),
+        'sem «Responder para» (de fora, com o domínio da própria caixa no remetente, ia para o Spam) nem anexos vazios', Object.keys(s?.corpo ?? {}));
     const assuntoContacto = '[WeldStaff] Orçamento para soldadura';
     const mailtoEsperado = `mailto:joao.silva@exemplo.pt?subject=${encodeURIComponent('Re: ' + assuntoContacto)}`;
     certo(s?.corpo?.html.includes(`href="${mailtoEsperado}"`), 'HTML tem o botão «Responder» com o mailto certo', mailtoEsperado);
@@ -164,14 +133,9 @@ try {
         certo(s?.corpo?.text.includes(valor), `texto simples inclui «${valor.slice(0, 20)}…»`);
     }
 
-    console.log('\n2. Segundo contacto: o id da caixa fica em cache');
-    r = await contacto(w);
-    certo(r.status === 200, 'responde 200', r.status);
-    certo(mes().length === 1 && sends().length === 2, 'não volta a perguntar ao /me', { me: mes().length, sends: sends().length });
-
     console.log('\n3. Candidatura com 3 anexos no limite');
     const ficheiros = [
-        { nome: 'Currículo João – versão final.pdf', tipo: 'application/pdf', bytes: randomBytes(5 * 1024 * 1024 - 1) },
+        { nome: 'Currículo João – versão final.pdf', noAnexo: 'Curriculo Joao - versao final.pdf', tipo: 'application/pdf', bytes: randomBytes(5 * 1024 * 1024 - 1) },
         { nome: 'certificado.png', tipo: 'image/png', bytes: randomBytes(5 * 1024 * 1024 - 1) },
         { nome: 'carta.docx', tipo: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', bytes: randomBytes(5 * 1024 * 1024 - 1) },
     ];
@@ -184,21 +148,23 @@ try {
     certo(Array.isArray(s?.corpo?.attachments) && s.corpo.attachments.length === 3, 'leva os 3 anexos', s?.corpo?.attachments?.length);
     ficheiros.forEach((f, i) => {
         const a = s?.corpo?.attachments?.[i];
-        certo(a?.filename === f.nome && a?.contentType === f.tipo, `anexo ${i + 1}: nome e tipo «${f.nome}»`, a && { filename: a.filename, contentType: a.contentType });
-        certo(a && sha(Buffer.from(a.content, 'base64')) === sha(f.bytes), `anexo ${i + 1}: o base64 devolve exatamente os mesmos bytes (${f.bytes.length} B)`);
+        certo(a?.filename === (f.noAnexo ?? f.nome) && a?.type === f.tipo && a?.disposition === 'attachment', `anexo ${i + 1}: nome e tipo «${f.noAnexo ?? f.nome}»`, a && { filename: a.filename, type: a.type, disposition: a.disposition });
+        certo(a?.emBytes === true, `anexo ${i + 1}: vai em bytes (em texto base64, a Cloudflare entrega-o estragado)`, a?.emBytes);
+        certo(a && sha(Buffer.from(a.content, 'base64')) === sha(f.bytes), `anexo ${i + 1}: chegam exatamente os mesmos bytes (${f.bytes.length} B)`);
     });
     certo(s?.corpo?.text.includes('Anexos: Currículo João – versão final.pdf (5.0 MB), certificado.png (5.0 MB), carta.docx (5.0 MB)'),
-        'o corpo lista os anexos', s?.corpo?.text.split('\n').find((l) => l.startsWith('Anexos')));
+        'o corpo lista os anexos com o nome verdadeiro, acentos incluídos', s?.corpo?.text.split('\n').find((l) => l.startsWith('Anexos')));
 
-    const tamanhoJson = JSON.stringify(s?.corpo ?? {}).length;
-    certo(tamanhoJson > 20_000_000 && tamanhoJson < 35_000_000, `o pedido ao /send tem ${(tamanhoJson / 1e6).toFixed(1)} MB — o pior caso real, dentro dos 35 MB`, tamanhoJson);
+    // O pior caso: 3 anexos no limite. Em base64, com uma mudança de linha a cada 76 caracteres.
+    const naMensagem = ficheiros.reduce((n, f) => n + Math.ceil(f.bytes.length / 3) * 4 * (78 / 76), 0);
+    certo(naMensagem > 20_000_000 && naMensagem < 24 * 1024 * 1024, `a mensagem fica com ${(naMensagem / 1024 / 1024).toFixed(1)} MiB, abaixo dos 25 MiB da Cloudflare`, naMensagem);
 
     console.log('\n3b. Tipos e nomes de anexo');
     registo = [];
     r = await candidatura(w, [{ nome: 'cv.pdf', tipo: 'text/html', bytes: Buffer.from('%PDF-1.4') }]);
     s = sends()[0];
-    certo(r.status === 200 && s?.corpo?.attachments?.[0]?.contentType === 'application/pdf',
-        'o tipo MIME sai da extensão, não do que o browser diz (text/html → application/pdf)', s?.corpo?.attachments?.[0]?.contentType);
+    certo(r.status === 200 && s?.corpo?.attachments?.[0]?.type === 'application/pdf',
+        'o tipo MIME sai da extensão, não do que o browser diz (text/html → application/pdf)', s?.corpo?.attachments?.[0]?.type);
     for (const nome of ['fatura.exe', 'cv.html', 'curriculo', 'fotos.zip', 'cv.pdf.js', 'virus.constructor', 'x.__proto__', 'x.tostring']) {
         registo = [];
         r = await candidatura(w, [{ nome, tipo: 'application/pdf', bytes: Buffer.from('x') }]);
@@ -217,6 +183,14 @@ try {
     certo(r.status === 200 && s?.corpo?.attachments?.[0]?.filename === 'CVfdp.xxx.doc',
         'o U+202E sai do nome do ficheiro: «CV‮fdp.xxx.doc» não se mostra como «…pdf»', s?.corpo?.attachments?.[0]?.filename);
     certo(!/[\u202A-\u202E\u2066-\u2069\u200E\u200F]/.test(s?.corpo?.subject ?? '\u202E'), 'nem fica no assunto', s?.corpo?.subject);
+    // Com acentos, a Cloudflare escreve o nome em RFC 2231 e a API do Hostinger devolve-o vazio: a Secretária ficava sem o nome do CV.
+    for (const [nome, noAnexo] of [['Certidão nº 2 «final».pdf', 'Certidao no 2 final.pdf'], ['Резюме.pdf', 'anexo-1.pdf'], ['ＣＶ＂x／y.pdf', 'CV_x_y.pdf']]) {
+        registo = [];
+        r = await candidatura(w, [{ nome, tipo: 'application/pdf', bytes: Buffer.from('x') }]);
+        s = sends()[0];
+        certo(r.status === 200 && s?.corpo?.attachments?.[0]?.filename === noAnexo && s.corpo.text.includes(`Anexos: ${nome} (`),
+            `«${nome}» segue como «${noAnexo}», e o corpo diz o nome verdadeiro`, { status: r.status, nome: s?.corpo?.attachments?.[0]?.filename, corpo: s?.corpo?.text?.split('\n').find((l) => l.startsWith('Anexos')) });
+    }
     registo = [];
     const nomeLongo = 'Á'.repeat(200) + '📄.pdf';
     r = await candidatura(w, [{ nome: nomeLongo, tipo: 'application/pdf', bytes: Buffer.from('x') }]);
@@ -230,7 +204,7 @@ try {
     certo(r.status === 413, '4 ficheiros → 413', r.status);
     r = await candidatura(w, [{ nome: 'grande.pdf', tipo: 'application/pdf', bytes: randomBytes(5 * 1024 * 1024) }]);
     certo(r.status === 413, 'um ficheiro de exatamente 5 MiB → 413 (a interface exige menos de 5 MiB)', r.status);
-    certo(sends().length === 0, 'nenhum destes chegou ao /send', sends().length);
+    certo(sends().length === 0, 'nenhum destes foi enviado', sends().length);
 
     // Os dois que respondem antes de ler o corpo inteiro correm cada um num Worker só
     // seu. O proxy local do wrangler (não o Worker) responde 503 «Your worker restarted
@@ -288,52 +262,28 @@ try {
     certo(r.status === 400 && (await r.json()).error === 'Campos obrigatórios em falta', 'sem mensagem → 400 «Campos obrigatórios em falta»');
     r = await contacto(w, { email: 'isto-nao-e-email' });
     certo(r.status === 400 && (await r.json()).error === 'Email inválido', 'email inválido → 400 «Email inválido»');
-    certo(sends().length === 0, 'nenhum destes chegou ao /send', sends().length);
+    certo(sends().length === 0, 'nenhum destes foi enviado', sends().length);
 
-    console.log('\n7. O Hostinger recusa o envio');
-    registo = []; estado.respostaSend = 422;
+    console.log('\n7. A Cloudflare recusa o envio');
+    registo = []; estado.recusa = true;
     r = await contacto(w);
     j = await r.json();
-    certo(r.status === 502 && j.error === 'Falha ao enviar email', '422 do Hostinger → 502 «Falha ao enviar email»', { status: r.status, j });
-    certo(!JSON.stringify(j).includes('carimbodigital') && !('details' in j), 'o erro do Hostinger NÃO chega ao browser', j);
-    estado.respostaSend = 401;
+    certo(r.status === 502 && j.error === 'Falha ao enviar email', 'a pessoa vê o erro: 502 «Falha ao enviar email»', { status: r.status, j });
+    certo(!JSON.stringify(j).includes('simulada') && !('details' in j), 'o motivo fica nos registos e NÃO chega ao browser', j);
+    certo(registo.length === 1, 'não tenta por outro lado: um «aceite» que não chega é pior do que um erro', registo.map((x) => x.caminho));
+    estado.recusa = false;
     r = await contacto(w);
-    certo(r.status === 502, '401 → 502', r.status);
-    estado.respostaSend = 204;
-    const mesAntes = mes().length;
-    r = await contacto(w);
-    certo(r.status === 200 && mes().length === mesAntes + 1, 'depois de um 401 volta a perguntar ao /me (a cache caiu)', { status: r.status, me: mes().length - mesAntes });
-    estado.respostaSend = 404;
-    r = await contacto(w);
-    estado.respostaSend = 204;
-    const mesAntes404 = mes().length;
-    r = await contacto(w);
-    certo(r.status === 200 && mes().length === mesAntes404 + 1, 'depois de um 404 (caixa apagada) também volta a perguntar', mes().length - mesAntes404);
+    certo(r.status === 200, 'e à segunda tentativa, já sem a falha, passa', r.status);
     await w.stop();
 
-    console.log('\n7b. O /me falha, ou o token está errado');
-    registo = []; estado.respostaMe = 500;
-    w = await arrancar();
-    r = await contacto(w);
-    certo(r.status === 502 && sends().length === 0, '/me com 500 → 502 e nenhum envio', { status: r.status, sends: sends().length });
-    await w.stop(); estado.respostaMe = 200;
+    console.log('\n7b. Sem a ligação EMAIL');
     registo = [];
-    w = await arrancar({ HOSTINGER_API_TOKEN: 'token-errado' });
+    w = await arrancar({ SEM_EMAIL: '1' });
     r = await contacto(w);
-    certo(r.status === 502 && sends().length === 0 && mes().length === 1 && mes()[0].auth === 'Bearer token-errado',
-        'token errado → o /me recusa (401) → 502 e nenhum envio', { status: r.status, me: mes().map((x) => x.auth) });
+    certo(r.status === 502 && registo.length === 0, '502 e nenhum envio, nunca um falso «enviado»', { status: r.status, pedidos: registo.length });
     await w.stop();
 
-    console.log('\n7c. Moradas de teste não valem fora da máquina local');
-    registo = [];
-    // [::1] chega ao falso (que ouve em IPv6), mas não está na lista — tem de ser ignorado.
-    w = await arrancar({ HOSTINGER_API_BASE: `http://[::1]:${falso.address().port}` });
-    r = await contacto(w);
-    certo(r.status === 502 && registo.length === 0,
-        'HOSTINGER_API_BASE fora da lista é ignorada: vai ao Hostinger verdadeiro (que recusa o token falso) e o falso, que estava ao alcance, não recebe nada', { status: r.status, pedidosAoFalso: registo.length });
-    await w.stop();
-
-    console.log('\n7d. Turnstile a sério: com a chave que falha sempre');
+    console.log('\n7c. Turnstile a sério: com a chave que falha sempre');
     registo = [];
     w = await arrancar({ TURNSTILE_SECRET: '2x0000000000000000000000000000000AA' });
     r = await contacto(w);
@@ -343,32 +293,15 @@ try {
     certo(r.status === 403 && registo.length === 0, 'candidatura → 403 e nada é enviado', r.status);
     await w.stop();
 
-    // ═══ 8. O token é de outra encomenda ═════════════════════════════════════
-    console.log('\n8. Token de outra encomenda (a armadilha do Carimbo Digital)');
-    registo = []; estado.caixas = [{ resourceId: 'AC-carimbo', address: 'geral@carimbodigital.pt' }];
-    w = await arrancar();
-    r = await contacto(w);
-    j = await r.json();
-    certo(r.status === 502 && j.error === 'Falha ao enviar email', 'recusa enviar → 502', { status: r.status, j });
-    certo(sends().length === 0, 'NÃO envia pela caixa de outro negócio, mesmo sendo a única que o token vê', sends().map((x) => x.caminho));
-    certo(!JSON.stringify(j).includes('carimbodigital'), 'e não diz ao browser que caixas o token vê', j);
-    await w.stop();
-    estado.caixas = CAIXAS_WELDSTAFF;
-
-    // ═══ 9. O Resend saiu: nem com as variáveis antigas lá postas ═══════════
-    // O código publica-se antes de os segredos do Resend serem apagados. Nesse intervalo
-    // (ou se alguém os voltar a pôr), o Worker tem de os ignorar.
-    console.log('\n9. Variáveis antigas do Resend ainda definidas não mudam nada');
+    // ═══ 8. A Hostinger e o Resend saíram: nem com as variáveis antigas lá postas ═══
+    // O segredo da Hostinger continua no Worker até alguém o apagar: o Worker tem de o ignorar.
+    console.log('\n8. Variáveis antigas ainda definidas não mudam nada');
     registo = [];
-    w = await arrancar({ EMAIL_PROVIDER: 'resend', EMAIL_FALLBACK: 'resend', RESEND_API_KEY: 're_antiga',
-        RESEND_API_BASE: BASE_FALSA, CONTACT_FROM_EMAIL: 'no-reply@weldstaff.pt' });
+    w = await arrancar({ HOSTINGER_API_TOKEN: 'token-antigo', HOSTINGER_API_BASE: BASE_FALSA, HOSTINGER_SENDER: 'geral@weldstaff.pt', CONTACT_TO_EMAIL: 'outra@exemplo.pt',
+        RESEND_API_KEY: 're_antiga', RESEND_API_BASE: BASE_FALSA, CONTACT_FROM_EMAIL: 'no-reply@weldstaff.pt' });
     r = await contacto(w);
-    certo(r.status === 200 && sends().length === 1, 'envia pelo Hostinger', { status: r.status, sends: sends().length });
-    certo(!registo.some((x) => x.caminho === '/emails'), 'e nunca contacta o Resend', registo.map((x) => x.caminho));
-    estado.respostaSend = 422; registo = [];
-    r = await contacto(w);
-    certo(r.status === 502 && !registo.some((x) => x.caminho === '/emails'), 'nem quando o Hostinger falha (já não há reserva): 502', { status: r.status, pedidos: registo.map((x) => x.caminho) });
-    estado.respostaSend = 204;
+    certo(r.status === 200 && sends().length === 1 && registo.length === 1, 'envia só pela ligação EMAIL', registo.map((x) => x.caminho));
+    certo(sends()[0]?.corpo?.to === 'geral@weldstaff.pt', 'e para o endereço da configuração, não para o do segredo antigo', sends()[0]?.corpo?.to);
     await w.stop();
 } catch (erro) {
     falhas++; falhouTudo.push(erro);

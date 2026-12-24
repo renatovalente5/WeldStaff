@@ -1,23 +1,31 @@
-import { Buffer } from 'node:buffer';
-
 export interface Env {
     TURNSTILE_SECRET: string;
-    CONTACT_TO_EMAIL: string;
     ALLOWED_ORIGIN: string;
 
-    // Hostinger Mail API. O token é da encomenda de email weldstaff.pt (hPanel >
-    // Emails > weldstaff.pt > Programadores > Chaves de API) e é um segredo.
-    HOSTINGER_API_TOKEN?: string;
-    // A caixa que envia. Tem de estar no âmbito do token — ver resolverCaixa().
-    HOSTINGER_SENDER?: string;
-    // Só para testes locais contra um servidor falso; em produção fica vazio.
-    HOSTINGER_API_BASE?: string;
+    // Email Sending da Cloudflare: a ligação `send_email` do wrangler.jsonc, que só deixa escrever para o escritório.
+    EMAIL: Correio;
+    // O endereço que aparece como remetente. O domínio tem de estar ligado no Email Sending.
+    EMAIL_SENDER: string;
+    // A caixa do escritório. Tem de estar na lista da ligação EMAIL, senão a Cloudflare recusa.
+    EMAIL_RECIPIENT: string;
+}
+
+// Só o que se usa da ligação: os tipos instalados ainda conhecem apenas a forma antiga.
+interface Correio {
+    send(mensagem: {
+        from: { email: string; name: string };
+        to: string;
+        subject: string;
+        html: string;
+        text: string;
+        attachments?: { filename: string; type: string; disposition: "attachment"; content: Uint8Array }[];
+    }): Promise<{ messageId: string }>;
 }
 
 // Os mesmos limites da interface (job-application-modal.ts): até 3 ficheiros, cada um
 // com menos de 5 MiB. A interface já os impõe; o Worker repete-os porque o pedido
-// pode não vir dela. Em base64 os 15 MiB passam a ~20 MiB, dentro dos 25 MB por anexo
-// e 35 MB por mensagem do plano Starter Business Email do Hostinger.
+// pode não vir dela. Em base64 os 15 MiB passam a ~20,5 MiB, dentro dos 25 MiB por
+// mensagem da Cloudflare e dos 35 MB que a caixa do Hostinger recebe.
 const MAX_FICHEIROS = 3;
 const MAX_BYTES_FICHEIRO = 5 * 1024 * 1024;
 const MAX_BYTES_PEDIDO = MAX_FICHEIROS * MAX_BYTES_FICHEIRO + 256 * 1024;
@@ -28,10 +36,9 @@ const MAX_BYTES_PEDIDO = MAX_FICHEIROS * MAX_BYTES_FICHEIRO + 256 * 1024;
 const MAX_CARACTERES_MENSAGEM = 20_000;
 const MAX_CARACTERES_CAMPO = 300;
 
-// Tipos de anexo aceites, pela extensão. A MESMA lista está em
-// src/app/pages/careers/job-application-modal/job-application-modal.ts (EXTENSOES_ACEITES)
-// e no `accept` do .html — a bateria falha se divergirem. O serviço de envio anterior
-// recusava executáveis por conta própria; o Hostinger não o garante, e o email chega à caixa da empresa COM a
+// Tipos de anexo aceites, pela extensão. A MESMA lista está em site/assets/js/formularios.js
+// (TIPOS) e no `accept` de site/src/producao.mjs — a bateria falha se divergirem. Quem envia
+// o email não garante que recusa executáveis, e o email chega à caixa da empresa COM a
 // própria geral@ como remetente — um .exe ou um .html daqui seria phishing perfeito.
 // A lista é larga de propósito: o `accept` da interface só vale para o seletor, e
 // quem arrasta um ficheiro pode trazer um .jpeg, um .heic do iPhone ou um .odt.
@@ -52,17 +59,16 @@ const TIPOS_ANEXO: Record<string, string> = {
     webp: "image/webp",
 };
 
-const USER_AGENT = "weld-staff-api/1.0 (+https://weldstaff.pt)";
-
 // O contacto é JSON pequeno: 20 000 caracteres de mensagem, mesmo todos de 4 bytes, cabem.
 const MAX_BYTES_CONTACTO = 128 * 1024;
 
-// O nome que aparece como remetente. NÃO pode ser o nome do visitante: a API do
-// Hostinger não aceita Reply-To, por isso o «Responder» do programa de email vai para
-// a própria caixa — e com o nome do candidato à frente parecia ir para ele.
+// O nome que aparece como remetente. NÃO pode ser o nome do visitante: o email vai sem
+// Reply-To (ver enviar()), por isso o «Responder» do programa de email vai para a
+// própria caixa — e com o nome do candidato à frente parecia ir para ele.
 const NOME_REMETENTE = 'Formulário WeldStaff';
 
-type Anexo = { filename: string; contentType: string; bytes: ArrayBuffer };
+// `nome` é o verdadeiro e vai no corpo do email; `filename` é o do anexo (ver nomeSimples()).
+type Anexo = { nome: string; filename: string; contentType: string; bytes: ArrayBuffer };
 
 type Mensagem = {
     subject: string;
@@ -70,8 +76,6 @@ type Mensagem = {
     text: string;
     anexos: Anexo[];
 };
-
-class ErroEnvio extends Error {}
 
 function json(data: unknown, status = 200, headers: HeadersInit = {}) {
     return new Response(JSON.stringify(data), {
@@ -124,6 +128,18 @@ function nomeDeAnexo(original: string, extensao: string) {
     return (base.slice(0, 120).join("") || "anexo") + "." + extensao;
 }
 
+/**
+ * O nome que o anexo leva no email, só com letras simples. Os nomes com acentos, a Cloudflare
+ * escreve-os numa forma (RFC 2231, `filename*0*=`) que a API do Hostinger devolve vazia, e a
+ * Secretária ficava sem o nome do CV. O verdadeiro vai no corpo, em «Anexos».
+ */
+function nomeSimples(nome: string, extensao: string, numero: number) {
+    const base = nome.slice(0, nome.length - extensao.length - 1).normalize("NFKD")
+        .replace(/[\u2010-\u2015]/g, "-").replace(/[^\x20-\x7e]/g, "")
+        .replace(/["\\/]/g, "_").replace(/ +/g, " ").trim().slice(0, 120);
+    return (/[a-z0-9]/i.test(base) ? base : `anexo-${numero}`) + "." + extensao;
+}
+
 function extensaoDe(nome: string) {
     const ponto = nome.lastIndexOf(".");
     return ponto > 0 ? nome.slice(ponto + 1).toLowerCase() : "";
@@ -158,22 +174,6 @@ async function lerCorpoLimitado(request: Request, max: number): Promise<ArrayBuf
 }
 
 /**
- * As moradas de teste só valem para a máquina local. Em produção, um valor posto por
- * engano mandava o token e os CVs para outro sítio — por isso é ignorado.
- */
-function baseDaApi(pedida: string | undefined, oficial: string) {
-    if (!pedida) return oficial;
-    try {
-        const u = new URL(pedida);
-        if (u.protocol === "http:" && (u.hostname === "127.0.0.1" || u.hostname === "localhost")) {
-            return pedida.replace(/\/+$/, "");
-        }
-    } catch { /* cai para a oficial */ }
-    console.warn(`Morada de API ignorada (só localhost é aceite): ${pedida}`);
-    return oficial;
-}
-
-/**
  * mailto: com o endereço do visitante e o assunto já preenchido. As duas metades do
  * endereço são codificadas à parte: um «?» ou um «&» na parte local (o isValidEmail
  * deixa passar) acrescentaria destinatários ao email que o escritório vai escrever.
@@ -186,9 +186,9 @@ function ligacaoResponder(email: string, assunto: string) {
 }
 
 /**
- * O HTML e o texto simples saem dos mesmos dados, para dizerem sempre o mesmo. A API do
- * Hostinger não tem Reply-To: o aviso diz que o «Responder» do programa vai para a
- * própria caixa, e o botão à cabeça leva ao visitante.
+ * O HTML e o texto simples saem dos mesmos dados, para dizerem sempre o mesmo. O email vai
+ * sem Reply-To: o aviso diz que o «Responder» do programa vai para a própria caixa, e o
+ * botão à cabeça leva ao visitante.
  */
 function montarCorpo(opcoes: {
     titulo: string;
@@ -372,8 +372,10 @@ async function handleApply(request: Request, env: Env, allowedOrigin: string): P
     const anexos: Anexo[] = [];
     for (const f of ficheiros) {
         const extensao = extensaoDe(f.name);
+        const nome = nomeDeAnexo(f.name, extensao);
         anexos.push({
-            filename: nomeDeAnexo(f.name, extensao),
+            nome,
+            filename: nomeSimples(nome, extensao, anexos.length + 1),
             contentType: TIPOS_ANEXO[extensao],
             bytes: await f.arrayBuffer(),
         });
@@ -381,7 +383,7 @@ async function handleApply(request: Request, env: Env, allowedOrigin: string): P
 
     const assunto = umaLinha(`[Candidatura] ${jobTitle} - ${name}`);
     const listaAnexos = anexos.length
-        ? anexos.map((a) => `${a.filename} (${(a.bytes.byteLength / 1024 / 1024).toFixed(1)} MB)`).join(", ")
+        ? anexos.map((a) => `${a.nome} (${(a.bytes.byteLength / 1024 / 1024).toFixed(1)} MB)`).join(", ")
         : "nenhum";
 
     return enviar(env, allowedOrigin, {
@@ -405,96 +407,42 @@ async function handleApply(request: Request, env: Env, allowedOrigin: string): P
 }
 
 /**
- * Envia e responde ao browser. Os pormenores de uma falha vão para os logs do Worker
- * e não para a resposta: o erro do Hostinger pode listar as caixas que o token vê.
+ * Envia e responde ao browser, pelo Email Sending da Cloudflare desde 24 dez 2026. Até aí
+ * saía pela API de email do Hostinger, onde a caixa continua. Os Workers de toda a gente
+ * chegam lá pelo mesmo endereço de rede, e o Hostinger pode bloqueá-lo: ora recusa, ora
+ * aceita e não entrega. Por isso também não há segunda via por lá.
+ *
+ * Sem Reply-To de propósito: com o domínio da própria caixa no remetente e um Reply-To de
+ * fora, o filtro do Hostinger manda o email para o Spam. Os anexos vão em bytes: numa
+ * string base64 chegam estragados.
+ *
+ * O motivo de uma falha vai para os logs do Worker e não para a resposta.
  */
-async function enviar(env: Env, allowedOrigin: string, mensagem: Mensagem): Promise<Response> {
+async function enviar(env: Env, allowedOrigin: string, m: Mensagem): Promise<Response> {
     try {
-        await enviarPeloHostinger(env, mensagem);
+        await env.EMAIL.send({
+            from: { email: env.EMAIL_SENDER, name: NOME_REMETENTE },
+            to: env.EMAIL_RECIPIENT,
+            subject: m.subject,
+            html: m.html,
+            text: m.text,
+            ...(m.anexos.length
+                ? {
+                    attachments: m.anexos.map((a) => ({
+                        filename: a.filename,
+                        type: a.contentType,
+                        disposition: "attachment" as const,
+                        content: new Uint8Array(a.bytes),
+                    })),
+                }
+                : {}),
+        });
     } catch (erro) {
-        console.error("Envio falhou:", erro instanceof Error ? erro.message : erro);
+        const codigo = (erro as { code?: string } | null)?.code ?? "";
+        console.error("Envio falhou:", codigo, erro instanceof Error ? erro.message : erro);
         return json({ ok: false, error: "Falha ao enviar email" }, 502, corsHeaders(allowedOrigin));
     }
     return json({ ok: true }, 200, corsHeaders(allowedOrigin));
-}
-
-// Sobrevive entre pedidos enquanto o isolate viver: poupa um GET /me por envio.
-let caixaEmCache: { remetente: string; id: string } | null = null;
-
-/**
- * O id da caixa que envia, emparelhado pelo ENDEREÇO declarado em HOSTINGER_SENDER.
- * Sem atalho de «se o token só vê uma caixa, é essa»: um token de outra encomenda
- * também só vê uma — e mandava os formulários da WeldStaff pela caixa de outro negócio.
- */
-async function resolverCaixa(env: Env, base: string, token: string): Promise<string> {
-    const remetente = (env.HOSTINGER_SENDER || "").trim().toLowerCase();
-    if (!remetente) throw new ErroEnvio("HOSTINGER_SENDER não está definido");
-    if (caixaEmCache?.remetente === remetente) return caixaEmCache.id;
-
-    const resp = await fetch(`${base}/api/v1/me`, {
-        headers: { Authorization: `Bearer ${token}`, Accept: "application/json", "User-Agent": USER_AGENT },
-    });
-    if (!resp.ok) {
-        const texto = await resp.text().catch(() => "");
-        throw new ErroEnvio(`Hostinger GET /me respondeu ${resp.status}: ${texto.slice(0, 300)}`);
-    }
-    const dados = await resp.json<any>().catch(() => null);
-    const caixas: { resourceId?: string; address?: string }[] = Array.isArray(dados?.data?.mailboxes)
-        ? dados.data.mailboxes
-        : [];
-    const caixa = caixas.find((c) => String(c.address ?? "").toLowerCase() === remetente);
-    if (!caixa?.resourceId) {
-        const vistas = caixas.map((c) => c.address).join(", ") || "nenhuma";
-        throw new ErroEnvio(`O token não gere ${remetente}. Caixas que vê: ${vistas}`);
-    }
-    if (caixas.length > 1) {
-        // Não há permissão «só enviar»: este token lê e apaga tudo nestas caixas.
-        console.warn(`O token do Worker abrange ${caixas.length} caixas; basta-lhe ${remetente}. Restringir a chave no hPanel.`);
-    }
-    caixaEmCache = { remetente, id: caixa.resourceId };
-    return caixa.resourceId;
-}
-
-async function enviarPeloHostinger(env: Env, m: Mensagem): Promise<void> {
-    const token = env.HOSTINGER_API_TOKEN;
-    if (!token) throw new ErroEnvio("HOSTINGER_API_TOKEN não está definido");
-    const base = baseDaApi(env.HOSTINGER_API_BASE, "https://api.mail.hostinger.com");
-    const caixa = await resolverCaixa(env, base, token);
-
-    // Sem replyTo nem from: a API não os tem (spec 1.1.0, SDK 1.19.3). O remetente é
-    // sempre a caixa do caminho, e fica uma cópia na pasta Enviados dela.
-    const corpo: Record<string, unknown> = {
-        to: [env.CONTACT_TO_EMAIL],
-        displayName: NOME_REMETENTE,
-        subject: m.subject,
-        html: m.html,
-        text: m.text,
-    };
-    if (m.anexos.length) {
-        corpo.attachments = m.anexos.map((a) => ({
-            filename: a.filename,
-            contentType: a.contentType,
-            content: Buffer.from(a.bytes).toString("base64"),
-        }));
-    }
-
-    const resp = await fetch(`${base}/api/v1/mailboxes/${encodeURIComponent(caixa)}/send`, {
-        method: "POST",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-            Accept: "application/json",
-            "User-Agent": USER_AGENT,
-        },
-        body: JSON.stringify(corpo),
-    });
-
-    if (!resp.ok) {
-        // Token revogado, caixa trocada ou apagada: o id em cache deixa de valer.
-        if (resp.status === 401 || resp.status === 403 || resp.status === 404) caixaEmCache = null;
-        const texto = await resp.text().catch(() => "");
-        throw new ErroEnvio(`Hostinger /send respondeu ${resp.status}: ${texto.slice(0, 500)}`);
-    }
 }
 
 
