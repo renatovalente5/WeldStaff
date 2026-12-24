@@ -59,6 +59,13 @@ O histórico dos passos de DNS está no git, no commit que criou este ficheiro.
    passe a enviar em nome da weldstaff.pt tem de entrar no SPF e assinar com DKIM, senão os
    emails dele vão para o Spam.
 
+6. **Emails dos formulários pela Cloudflare (24 de dezembro de 2026).** A Hostinger bloqueou a rede
+   de onde saem todos os Workers da Cloudflare: recusava os pedidos ou aceitava emails que nunca
+   saíam. O formulário passou para o Email Sending da Cloudflare (publicado, versão `3b61fc09`),
+   que assina com DKIM em nome da weldstaff.pt e usa o `cf-bounce.weldstaff.pt` para o SPF; o
+   DMARC passa. As caixas continuam na Hostinger e os assuntos ficaram iguais. A cópia nos Enviados
+   da `geral@` deixou de existir: fica só o email que chega à Entrada.
+
 ---
 
 ## Decisões de texto que ficaram para ti
