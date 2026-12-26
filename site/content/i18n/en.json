@@ -128,7 +128,7 @@
     "espontanea": "Open application",
     "ficheiros": "CV and certificates",
     "ficheirosAjuda": "Up to 3 files (PDF, Word or photo), 5 MB each.",
-    "consentCand": "I have read the <a href=\"{privacidade}\">Privacy Policy</a> and agree to my application being kept for 12 months.",
+    "consentCand": "I have read the <a href=\"{privacidade}\">Privacy Policy</a> and agree to my application being kept so you can offer me positions.",
     "enviarCand": "Send application",
     "aVerificar": "Checking you're not a robot…",
     "aEnviar": "Sending…",

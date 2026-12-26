@@ -128,7 +128,7 @@
     "espontanea": "Candidatura espontánea",
     "ficheiros": "CV y certificados",
     "ficheirosAjuda": "Hasta 3 archivos (PDF, Word o foto), 5 MB cada uno.",
-    "consentCand": "He leído la <a href=\"{privacidade}\">Política de privacidad</a> y acepto que guarden mi candidatura durante 12 meses.",
+    "consentCand": "He leído la <a href=\"{privacidade}\">Política de privacidad</a> y acepto que guarden mi candidatura para ofrecerme vacantes.",
     "enviarCand": "Enviar candidatura",
     "aVerificar": "Comprobando que no es un robot…",
     "aEnviar": "Enviando…",

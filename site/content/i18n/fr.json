@@ -128,7 +128,7 @@
     "espontanea": "Candidature spontanée",
     "ficheiros": "CV et certificats",
     "ficheirosAjuda": "Jusqu'à 3 fichiers (PDF, Word ou photo), 5 Mo chacun.",
-    "consentCand": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que ma candidature soit conservée pendant 12 mois.",
+    "consentCand": "J'ai lu la <a href=\"{privacidade}\">Politique de confidentialité</a> et j'accepte que ma candidature soit conservée pour me proposer des postes.",
     "enviarCand": "Envoyer la candidature",
     "aVerificar": "Vérification anti-robot en cours…",
     "aEnviar": "Envoi en cours…",
