@@ -25,8 +25,7 @@
      "Responding to contact and quote requests",
      "Processing job applications",
      "Improving website functionality and security"
-    ],
-    "contacto": "To organise emails and applications we use our own tool with artificial intelligence: it summarises messages, reads CVs and suggests people for each job. A person always makes the decision."
+    ]
    },
    {
     "titulo": "4. Legal Basis",
@@ -43,7 +42,7 @@
    {
     "titulo": "6. Data Sharing",
     "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g. website hosting, email service) or when required by law.",
-    "contacto": "The website, its forms and the tool that organises emails and applications run on servers operated by Cloudflare, Inc. (United States), which also uses Turnstile to check whether a request is spam. Your IP address and anything you send us may therefore be processed in the United States. Cloudflare is on the Data Privacy Framework List, covered by the European Commission's adequacy decision of 10 July 2023 (Article 45 of the GDPR)."
+    "contacto": "The website and its forms run on servers operated by Cloudflare, Inc. (United States), which also uses Turnstile to check whether a request is spam. Your IP address and anything you send through the forms may therefore be processed in the United States. Cloudflare is on the Data Privacy Framework List, covered by the European Commission's adequacy decision of 10 July 2023 (Article 45 of the GDPR)."
    },
    {
     "titulo": "7. Data Subject Rights",
