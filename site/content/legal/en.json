@@ -25,11 +25,16 @@
      "Responding to contact and quote requests",
      "Processing job applications",
      "Improving website functionality and security"
-    ]
+    ],
+    "contacto": "To organise emails and applications we use our own tool with artificial intelligence: it summarises messages, reads CVs and suggests people for each job. A person always makes the decision."
    },
    {
     "titulo": "4. Legal Basis",
-    "texto": "The processing of your personal data is based on your explicit consent, given by accepting this policy when submitting forms on our site, in accordance with Article 6(1)(a) of the GDPR."
+    "itens": [
+     "Replying to requests and preparing proposals: at your request, before a contract (Article 6(1)(b) of the GDPR).",
+     "Assessing applications: at your request (point (b)). Keeping them for other vacancies: with the consent you give in the form (point (a)) or, if you wrote to us by email, based on our legitimate interest in finding professionals (point (f)).",
+     "Protecting the website and its forms: based on our legitimate interest (point (f))."
+    ]
    },
    {
     "titulo": "5. Data Retention",
@@ -38,7 +43,7 @@
    {
     "titulo": "6. Data Sharing",
     "texto": "Your personal data is not sold, shared, or transferred to third parties, except when strictly necessary for the services provided (e.g. website hosting, email service) or when required by law.",
-    "contacto": "The website and its forms run on servers operated by Cloudflare, Inc. (United States), which also uses Turnstile to check whether a request is spam. Your IP address and anything you send through the forms may therefore be processed in the United States. Cloudflare is on the Data Privacy Framework List, covered by the European Commission's adequacy decision of 10 July 2023 (Article 45 of the GDPR)."
+    "contacto": "The website, its forms and the tool that organises emails and applications run on servers operated by Cloudflare, Inc. (United States), which also uses Turnstile to check whether a request is spam. Your IP address and anything you send us may therefore be processed in the United States. Cloudflare is on the Data Privacy Framework List, covered by the European Commission's adequacy decision of 10 July 2023 (Article 45 of the GDPR)."
    },
    {
     "titulo": "7. Data Subject Rights",
@@ -74,8 +79,8 @@
   "descricao": "Terms and conditions of use for the WeldStaff website.",
   "seccoes": [
    {
-    "titulo": "1. Acceptance of Terms",
-    "texto": "By accessing and using this website, you agree to comply with and be bound by these Terms and Conditions of Use. If you do not agree with any of these terms, you should not use this site."
+    "titulo": "1. About These Terms",
+    "texto": "These terms explain what this website is for and the rules for using it."
    },
    {
     "titulo": "2. Company Identification",
@@ -94,16 +99,17 @@
     "texto": "You agree to use this website lawfully and appropriately, and not to engage in any conduct that may damage, disable, or overload the site, or to use it for illegal or unauthorised purposes."
    },
    {
-    "titulo": "6. Limitation of Liability",
-    "texto": "WeldStaff is not responsible for any errors, omissions, or outdated content on the website, nor for any direct or indirect damages resulting from the use of, or inability to use, the site. The information presented is general in nature and is not a substitute for professional advice."
+    "titulo": "6. Information on This Website",
+    "texto": "We try to keep the information on this website correct and up to date. If you find a mistake, write to us. The information is general and does not replace a proposal or technical advice. WeldStaff is liable as provided by law."
    },
    {
     "titulo": "7. External Links",
     "texto": "This website may contain links to third-party sites. WeldStaff is not responsible for the content, privacy policies, or practices of these external sites."
    },
    {
-    "titulo": "8. Applicable Law and Jurisdiction",
-    "texto": "These Terms and Conditions are governed by Portuguese law. For the resolution of any disputes, the courts of Santa Maria da Feira shall have exclusive jurisdiction."
+    "titulo": "8. Applicable Law and Disputes",
+    "texto": "These terms are governed by Portuguese law. Disputes are decided by the courts designated by law.",
+    "contacto": "If you are a consumer, you can also go to a consumer arbitration centre: <a href='https://cicap.pt/' target='_blank' rel='noopener noreferrer'>CICAP</a> (Porto Metropolitan Area) or, where there is no regional centre, <a href='https://www.cniacc.pt/' target='_blank' rel='noopener noreferrer'>CNIACC</a>. The list of all centres is on the <a href='https://www.consumidor.gov.pt/resolucaoalternativalitigiosdeconsumo/centros-de-arbitragem2/encontrar-a-entidade-competente/lista-de-contactos' target='_blank' rel='noopener noreferrer'>Portal do Consumidor</a> (in Portuguese)."
    },
    {
     "titulo": "9. Changes to Terms",

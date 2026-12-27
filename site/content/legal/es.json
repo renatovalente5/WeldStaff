@@ -25,11 +25,16 @@
      "Responder a solicitudes de contacto y presupuestos",
      "Procesar candidaturas de empleo",
      "Mejorar el funcionamiento y la seguridad del sitio web"
-    ]
+    ],
+    "contacto": "Para organizar los correos y las candidaturas usamos una herramienta propia con inteligencia artificial: resume los mensajes, lee los currículums y sugiere personas para cada obra. Quien decide es siempre una persona."
    },
    {
     "titulo": "4. Base legal",
-    "texto": "El tratamiento de sus datos personales se basa en su consentimiento explícito, otorgado mediante la aceptación de esta política al enviar los formularios de nuestro sitio, de conformidad con el artículo 6.1.a) del RGPD."
+    "itens": [
+     "Responder a solicitudes y preparar propuestas: a petición suya, antes de un contrato (artículo 6.1.b) del RGPD).",
+     "Evaluar candidaturas: a petición suya (letra b)). Guardarlas para otras vacantes: con el consentimiento que da en el formulario (letra a)) o, si nos escribió por correo electrónico, por nuestro interés legítimo en encontrar profesionales (letra f)).",
+     "Proteger el sitio web y los formularios: por nuestro interés legítimo (letra f))."
+    ]
    },
    {
     "titulo": "5. Conservación de los datos",
@@ -38,7 +43,7 @@
    {
     "titulo": "6. Comunicación de datos",
     "texto": "Sus datos personales no se venden, comparten ni ceden a terceros, excepto cuando sea estrictamente necesario para los servicios prestados (p. ej., alojamiento web, servicio de correo electrónico) o cuando lo exija la ley.",
-    "contacto": "El sitio web y los formularios funcionan en servidores de Cloudflare, Inc. (Estados Unidos), que también comprueba con Turnstile si una solicitud es spam. Por eso, su dirección IP y lo que envía a través de los formularios pueden tratarse en Estados Unidos. Cloudflare figura en la lista del Data Privacy Framework, amparada por la decisión de adecuación de la Comisión Europea de 10 de julio de 2023 (artículo 45 del RGPD)."
+    "contacto": "El sitio web, los formularios y la herramienta que organiza los correos y las candidaturas funcionan en servidores de Cloudflare, Inc. (Estados Unidos), que también comprueba con Turnstile si una solicitud es spam. Por eso, su dirección IP y lo que nos envía pueden tratarse en Estados Unidos. Cloudflare figura en la lista del Data Privacy Framework, amparada por la decisión de adecuación de la Comisión Europea de 10 de julio de 2023 (artículo 45 del RGPD)."
    },
    {
     "titulo": "7. Derechos del interesado",
@@ -74,8 +79,8 @@
   "descricao": "Términos y condiciones de uso del sitio web WeldStaff.",
   "seccoes": [
    {
-    "titulo": "1. Aceptación de los términos",
-    "texto": "Al acceder a este sitio web y utilizarlo, acepta quedar vinculado por estos Términos y Condiciones de Uso y cumplirlos. Si no está de acuerdo con alguno de estos términos, no debe utilizar este sitio."
+    "titulo": "1. Sobre estos términos",
+    "texto": "Estos términos explican para qué sirve este sitio web y las reglas para usarlo."
    },
    {
     "titulo": "2. Identificación de la empresa",
@@ -94,16 +99,17 @@
     "texto": "El usuario se compromete a utilizar este sitio web de forma lícita y adecuada, sin realizar actos que puedan dañar, desactivar o sobrecargar el sitio, ni utilizarlo para fines ilegales o no autorizados."
    },
    {
-    "titulo": "6. Limitación de responsabilidad",
-    "texto": "WeldStaff no se responsabiliza de eventuales errores, omisiones o contenidos desactualizados en el sitio web, ni de daños directos o indirectos resultantes del uso o imposibilidad de uso del sitio. La información presentada es de carácter general y no sustituye el asesoramiento profesional."
+    "titulo": "6. Información del sitio web",
+    "texto": "Procuramos mantener la información de este sitio web correcta y actualizada. Si encuentra un error, escríbanos. La información es general y no sustituye una propuesta ni el asesoramiento técnico. WeldStaff responde en los términos de la ley."
    },
    {
     "titulo": "7. Enlaces externos",
     "texto": "Este sitio web puede contener enlaces a sitios de terceros. WeldStaff no se responsabiliza del contenido, políticas de privacidad o prácticas de esos sitios externos."
    },
    {
-    "titulo": "8. Ley aplicable y jurisdicción",
-    "texto": "Estos Términos y Condiciones se rigen por la legislación portuguesa. Para la resolución de cualquier litigio, son competentes los tribunales de Santa Maria da Feira, con renuncia expresa a cualquier otro fuero."
+    "titulo": "8. Ley aplicable y litigios",
+    "texto": "Estos términos se rigen por la ley portuguesa. Los litigios los deciden los tribunales que indique la ley.",
+    "contacto": "Si es consumidor, también puede acudir a un centro de arbitraje de consumo: el <a href='https://cicap.pt/' target='_blank' rel='noopener noreferrer'>CICAP</a> (Área Metropolitana de Oporto) o, donde no haya un centro regional, el <a href='https://www.cniacc.pt/' target='_blank' rel='noopener noreferrer'>CNIACC</a>. La lista de todos los centros está en el <a href='https://www.consumidor.gov.pt/resolucaoalternativalitigiosdeconsumo/centros-de-arbitragem2/encontrar-a-entidade-competente/lista-de-contactos' target='_blank' rel='noopener noreferrer'>Portal do Consumidor</a> (en portugués)."
    },
    {
     "titulo": "9. Cambios en los términos",

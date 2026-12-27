@@ -25,11 +25,16 @@
      "Répondre aux demandes de contact et de devis",
      "Traiter les candidatures à un emploi",
      "Améliorer le fonctionnement et la sécurité du site web"
-    ]
+    ],
+    "contacto": "Pour organiser les e-mails et les candidatures, nous utilisons notre propre outil avec intelligence artificielle\u00a0: il résume les messages, lit les CV et propose des personnes pour chaque chantier. C'est toujours une personne qui décide."
    },
    {
     "titulo": "4. Base légale",
-    "texto": "Le traitement de vos données personnelles est basé sur votre consentement explicite, donné par l'acceptation de cette politique lors de la soumission des formulaires sur notre site, conformément à l'article 6, paragraphe 1, point a), du RGPD."
+    "itens": [
+     "Répondre aux demandes et préparer des propositions\u00a0: à votre demande, avant un contrat (article 6, paragraphe 1, point b), du RGPD).",
+     "Évaluer les candidatures\u00a0: à votre demande (point b)). Les conserver pour d'autres postes\u00a0: avec le consentement que vous donnez dans le formulaire (point a)) ou, si vous nous avez écrit par e-mail, sur la base de notre intérêt légitime à trouver des professionnels (point f)).",
+     "Protéger le site et ses formulaires\u00a0: sur la base de notre intérêt légitime (point f))."
+    ]
    },
    {
     "titulo": "5. Conservation des données",
@@ -38,7 +43,7 @@
    {
     "titulo": "6. Partage des données",
     "texto": "Vos données personnelles ne sont ni vendues, ni partagées, ni cédées à des tiers, sauf lorsque cela est strictement nécessaire pour les services fournis (ex.\u00a0: hébergement du site web, service de messagerie) ou lorsque la loi l'exige.",
-    "contacto": "Le site et ses formulaires fonctionnent sur les serveurs de Cloudflare, Inc. (États-Unis), qui vérifie aussi, avec Turnstile, si une demande est du spam. Votre adresse IP et ce que vous envoyez par les formulaires peuvent donc être traités aux États-Unis. Cloudflare figure sur la liste du Data Privacy Framework, couverte par la décision d'adéquation de la Commission européenne du 10 juillet 2023 (article 45 du RGPD)."
+    "contacto": "Le site, ses formulaires et l'outil qui organise les e-mails et les candidatures fonctionnent sur les serveurs de Cloudflare, Inc. (États-Unis), qui vérifie aussi, avec Turnstile, si une demande est du spam. Votre adresse IP et ce que vous nous envoyez peuvent donc être traités aux États-Unis. Cloudflare figure sur la liste du Data Privacy Framework, couverte par la décision d'adéquation de la Commission européenne du 10 juillet 2023 (article 45 du RGPD)."
    },
    {
     "titulo": "7. Droits de la personne concernée",
@@ -74,8 +79,8 @@
   "descricao": "Conditions générales d'utilisation du site web WeldStaff.",
   "seccoes": [
    {
-    "titulo": "1. Acceptation des conditions",
-    "texto": "En accédant à ce site web et en l'utilisant, vous acceptez de respecter les présentes Conditions Générales d'Utilisation et d'être lié par celles-ci. Si vous n'acceptez pas l'une de ces conditions, vous ne devez pas utiliser ce site."
+    "titulo": "1. À propos de ces conditions",
+    "texto": "Ces conditions expliquent à quoi sert ce site et les règles pour l'utiliser."
    },
    {
     "titulo": "2. Identification de la société",
@@ -94,16 +99,17 @@
     "texto": "L'utilisateur s'engage à utiliser ce site web de manière licite et appropriée, sans commettre d'actes susceptibles d'endommager, de désactiver ou de surcharger le site, ni l'utiliser à des fins illégales ou non autorisées."
    },
    {
-    "titulo": "6. Limitation de responsabilité",
-    "texto": "WeldStaff décline toute responsabilité pour les erreurs, omissions ou contenus obsolètes du site web, ainsi que pour les dommages directs ou indirects résultant de l'utilisation ou de l'impossibilité d'utiliser le site. Les informations présentées ont un caractère général et ne remplacent pas un conseil professionnel."
+    "titulo": "6. Informations du site",
+    "texto": "Nous nous efforçons de garder les informations de ce site exactes et à jour. Si vous trouvez une erreur, écrivez-nous. Ces informations sont générales et ne remplacent ni une proposition ni un conseil technique. WeldStaff est responsable dans les conditions prévues par la loi."
    },
    {
     "titulo": "7. Liens externes",
     "texto": "Ce site web peut contenir des liens vers des sites tiers. WeldStaff n'est pas responsable du contenu, des politiques de confidentialité ou des pratiques de ces sites externes."
    },
    {
-    "titulo": "8. Droit applicable et juridiction",
-    "texto": "Les présentes Conditions Générales sont régies par le droit portugais. Pour la résolution de tout litige, les tribunaux de Santa Maria da Feira sont seuls compétents, à l'exclusion de tout autre."
+    "titulo": "8. Droit applicable et litiges",
+    "texto": "Ces conditions sont régies par le droit portugais. Les litiges relèvent des tribunaux désignés par la loi.",
+    "contacto": "Si vous êtes consommateur, vous pouvez aussi vous adresser à un centre d'arbitrage de la consommation\u00a0: le <a href='https://cicap.pt/' target='_blank' rel='noopener noreferrer'>CICAP</a> (zone métropolitaine de Porto) ou, en l'absence de centre régional, le <a href='https://www.cniacc.pt/' target='_blank' rel='noopener noreferrer'>CNIACC</a>. La liste de tous les centres se trouve sur le <a href='https://www.consumidor.gov.pt/resolucaoalternativalitigiosdeconsumo/centros-de-arbitragem2/encontrar-a-entidade-competente/lista-de-contactos' target='_blank' rel='noopener noreferrer'>Portal do Consumidor</a> (en portugais)."
    },
    {
     "titulo": "9. Modifications des conditions",

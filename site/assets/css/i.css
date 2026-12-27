@@ -315,7 +315,7 @@ html[data-desceu] .i .topo__marca .logo { height: var(--logo-baixo); }
 .i .legal__data { margin-bottom: 32px; font-size: var(--t-miudo); color: var(--cinza); }
 .i .legal section { margin-top: clamp(36px, 4vw, 56px); }
 .i .legal h2 { margin-bottom: 12px; }
-.i .legal p + p { margin-top: 10px; }
+.i .legal p + p, .i .legal ul + p { margin-top: 10px; }
 .i .legal ul { list-style: disc; padding-left: 22px; display: grid; gap: 6px; margin-top: 8px; color: var(--texto-2); }
 .i .legal a { color: var(--laranja-texto); text-decoration: underline; text-underline-offset: 3px; }
 .i .nao-existe { display: grid; gap: 18px; justify-items: start; }
